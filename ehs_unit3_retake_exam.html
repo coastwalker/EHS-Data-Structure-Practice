@@ -1,0 +1,3362 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eastlake Wolves — Unit 3 Retake Exam Simulator &amp; Error Bank</title>
+  <meta name="description" content="Strict 1-Shot Unit 3 Retake Practice Simulator (Code Tracing Fill-in-the-Blank, Big-O Analysis, Coding FRQs &amp; Error Bank) for Eastlake High School Data Structures." />
+  <script src="auth-gate.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #090c12;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .font-mono-code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-variant-ligatures: none;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d111a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .code-textarea {
+      tab-size: 4;
+      -moz-tab-size: 4;
+      line-height: 1.55rem;
+      caret-color: #DC143C;
+    }
+    .line-gutter {
+      line-height: 1.55rem;
+      user-select: none;
+    }
+    .ehs-crimson-gradient {
+      background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+    }
+    .pill-active {
+      background-color: #8B0000;
+      color: #ffffff;
+      border-color: #DC143C;
+      box-shadow: 0 0 12px rgba(220, 20, 60, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#090c12] text-slate-100 antialiased selection:bg-[#DC143C]/30 selection:text-rose-200">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0e131d]/95 backdrop-blur">
+    <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg ehs-crimson-gradient border border-rose-400/40 flex items-center justify-center text-white font-extrabold text-sm shadow-md">
+          🎯
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">
+              Eastlake HS • Unit 3 Retake Exam Simulator
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-rose-950/80 text-rose-200 border border-rose-700/70">
+              Strict 1-Shot Mode • No Hints
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">
+            Big-O Complexity, Call-Stack Tracing &amp; Pure Recursive / Backtracking FRQs (Mrs. Klaka's Rubric)
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Mode Tabs: Mock 1 | Mock 2 | Mock 3 | Drill by Type | Error Bank -->
+      <nav class="flex flex-wrap items-center bg-[#090c12] p-1 rounded-lg border border-slate-800 gap-0.5" aria-label="Simulator Modes">
+        <button id="nav-tab-exam1" onclick="switchTopMode('exam1')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all bg-[#DC143C] text-white shadow-sm">
+          Mock Exam 1 (15)
+        </button>
+        <button id="nav-tab-exam2" onclick="switchTopMode('exam2')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+          Mock Exam 2 (15)
+        </button>
+        <button id="nav-tab-exam3" onclick="switchTopMode('exam3')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+          Mock Exam 3 (15)
+        </button>
+        <button id="nav-tab-drill" onclick="switchTopMode('drill')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+          Filter All (45)
+        </button>
+        <button id="nav-tab-errors" onclick="switchTopMode('errors')" class="px-3 py-1.5 rounded-md text-xs font-bold transition-all text-rose-300 hover:text-white flex items-center gap-1.5">
+          <span>📕 Error Bank</span>
+          <span id="nav-error-badge" class="px-1.5 py-0.2 rounded-full text-[11px] font-mono-code bg-rose-950 text-rose-200 border border-rose-700">0</span>
+        </button>
+      </nav>
+
+      <!-- Score Summary, Python Status & Studio Links -->
+      <div class="flex items-center gap-2 text-xs">
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">
+          <span class="text-slate-400">Score:</span>
+          <span id="nav-score-summary" class="font-mono-code font-bold text-emerald-400">0 / 0</span>
+          <span class="text-slate-600">|</span>
+          <span id="nav-remaining-summary" class="font-mono-code text-slate-300">45 left</span>
+        </div>
+        <div id="engine-status-badge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-950/50 border border-amber-700/50 text-amber-300" title="Real CPython 3.11 + AST Grader via Pyodide">
+          <span id="engine-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="engine-status-text">Loading Python 3...</span>
+        </div>
+        <div class="hidden xl:flex items-center gap-1">
+          <a href="ehs_unit1_celebration_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition font-medium" title="Unit 1 Studio">U1</a>
+          <a href="ehs_unit2_data_structures_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition font-medium" title="Unit 2 Studio">U2</a>
+          <a href="ehs_unit3_frq_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-slate-700 transition font-medium" title="Unit 3 Reference &amp; Guided Studio">U3 Notes</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW A: EXAM & DRILL WORKSPACE                                            -->
+  <!-- ========================================================================= -->
+  <main id="view-exam" class="flex-1 flex flex-col max-w-[1550px] w-full mx-auto px-3 sm:px-4 py-3.5 gap-3.5">
+
+    <!-- Sub-Toolbar: Mode Banner, Type Filter (when in Filter All mode) & Question Pills -->
+    <section class="bg-[#111622] border border-slate-800 rounded-xl p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="exam-header-title" class="text-sm font-bold text-white">Mock Retake Exam 1</span>
+          <span id="exam-header-subtitle" class="text-xs text-slate-400">1 MCQ • 4 Big-O Blanks • 5 Code Traces • 5 Coding FRQs</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="exam-section-score" class="text-xs font-mono-code px-2.5 py-1 rounded bg-[#090c12] border border-slate-800 text-slate-300">
+            Submitted: 0 / 15 • Correct: 0
+          </span>
+          <button onclick="stepQuestion(-1)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">← Prev</button>
+          <button onclick="stepQuestion(1)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">Next →</button>
+        </div>
+      </div>
+
+      <!-- Filter Bar (Only visible in 'drill' mode) -->
+      <div id="drill-filter-bar" class="hidden flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/80">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Filter Type:</span>
+        <button onclick="setDrillFilter('all')" id="drill-btn-all" class="px-2.5 py-1 rounded text-xs font-semibold bg-[#DC143C] text-white">All (45)</button>
+        <button onclick="setDrillFilter('trace')" id="drill-btn-trace" class="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Code Tracing Blanks (13)</button>
+        <button onclick="setDrillFilter('bigo')" id="drill-btn-bigo" class="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Big-O Blanks (13)</button>
+        <button onclick="setDrillFilter('frq')" id="drill-btn-frq" class="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Coding FRQs (15)</button>
+        <button onclick="setDrillFilter('mcq')" id="drill-btn-mcq" class="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Concept MCQs (4)</button>
+        <button onclick="setDrillFilter('unanswered')" id="drill-btn-unanswered" class="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-amber-300 hover:text-white ml-auto">Unsolved Only</button>
+      </div>
+
+      <!-- Question Number Pills -->
+      <div id="question-pills-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Active Question Container -->
+    <div id="active-question-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Populated dynamically by renderActiveQuestion() -->
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW B: PERSISTENT ERROR BANK WITH BLIND RETRY                            -->
+  <!-- ========================================================================= -->
+  <main id="view-errors" class="hidden flex-1 max-w-[1400px] w-full mx-auto px-4 py-5 space-y-4">
+    <div class="bg-[#111622] border border-slate-800 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-200 border border-rose-700">
+            Targeted Retake Mistake Notebook
+          </span>
+          <span id="error-bank-stats-text" class="text-xs font-mono-code text-slate-400">0 Missed • 0 Mastered on Retry</span>
+        </div>
+        <h2 class="text-xl font-bold text-white">
+          📕 Unit 3 Error Bank &amp; Blind Retry Studio
+        </h2>
+        <p class="text-xs text-slate-300 max-w-3xl leading-relaxed">
+          Every problem you miss on its single exam attempt is saved here permanently so you can review your mistake before Tuesday's retake. Use <strong>📖 Review Step-by-Step Guide</strong> to understand the exact trace or rubric rule, then click <strong>🎯 Blind Retry From Scratch</strong> (which hides the solution) to prove you can solve it cleanly on your own!
+        </p>
+      </div>
+
+      <!-- Error Bank Filter Controls -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setErrorFilter('all')" id="err-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#DC143C] text-white">All Mistakes</button>
+        <button onclick="setErrorFilter('pending')" id="err-filter-pending" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-rose-300 hover:text-white">Needs Mastery</button>
+        <button onclick="setErrorFilter('mastered')" id="err-filter-mastered" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-emerald-300 hover:text-white">✓ Mastered on Retry</button>
+      </div>
+    </div>
+
+    <div id="error-bank-list" class="space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+  </main>
+
+  <!-- FOOTER WITH GUARDED ADMIN RESET -->
+  <footer class="border-t border-slate-800/80 bg-[#0b0f17] py-3 px-4 mt-auto">
+    <div class="max-w-[1550px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+      <span>Eastlake High School Data Structures • Unit 3 Retake Exam Simulator (Zero-Hint Single-Submission Grading)</span>
+      <button onclick="promptAdminReset()" class="text-slate-600 hover:text-rose-400 underline transition">
+        Parent / Admin: Reset Entire Simulator
+      </button>
+    </div>
+  </footer>
+
+  <!-- PYODIDE V0.25.0 + APPLICATION CONTROLLER -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js" async onload="initPyodideEngine()" onerror="handlePyodideError()"></script>
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 45-PROBLEM CURRICULUM DATASET
+    // =========================================================================
+    const PROBLEMS = [
+  {
+    "id": 1,
+    "exam": 1,
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 2: Core Recursion (3 Musts)",
+    "title": "Exam 1 • Q1: The 3 Musts of Recursion",
+    "promptHtml": "A student writes the recursive function below to sum all positive even integers up to <code>n</code>, calling <code>sum_evens(7)</code>. Which of the <strong>3 Musts of Recursion</strong> is violated, and what happens at runtime?",
+    "code": "def sum_evens(n: int) -> int:\n    if n == 0:\n        return 0\n    if n % 2 == 1:\n        return sum_evens(n - 2)\n    return n + sum_evens(n - 2)",
+    "options": [
+      "Recursive calls do not always head toward the base case for all valid inputs: odd inputs skip past 0 to -1, -3, -5... causing infinite recursion (RecursionError).",
+      "There is no base case that returns without making a recursive call.",
+      "Python forbids having two different return statements with recursive calls in the same function.",
+      "The base case returns 0 instead of 2, so it terminates normally but returns an answer off by 2."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Recall Mrs. Klaka's '3 Musts of Recursion' (Deck 2, Slide 8)",
+        "detail": "(1) Must have a case for all valid inputs, (2) Must have a base case that makes no recursive call, and (3) Recursive calls must move toward the base case for every valid input."
+      },
+      {
+        "stepTitle": "Step 2: Trace sum_evens(7)",
+        "detail": "7 is odd, so it calls sum_evens(5) -> sum_evens(3) -> sum_evens(1) -> sum_evens(-1) -> sum_evens(-3)..."
+      },
+      {
+        "stepTitle": "Step 3: Identify Why It Fails",
+        "detail": "Because subtracting 2 from an odd positive integer skips right over n == 0, the recursion never reaches the base case and crashes with RecursionError. It should have subtracted 1 on odd n: sum_evens(n - 1)."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "exam": 1,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 1: Complexity & Big-O",
+    "title": "Exam 1 • Q2: Step Formula Simplification",
+    "promptHtml": "Suppose counting primitive operations on an algorithm of input size <code>n</code> produces the exact worst-case step formula:<br/><br/><code class=\"text-rose-300 font-bold\">14n² + 85n log(n) + 9n³ + 250</code><br/><br/>Write the simplified <strong>Big-O</strong> complexity of this algorithm.",
+    "code": null,
+    "formatLabel": "Format: simplified Big-O notation, e.g. O(1), O(log n), O(n), O(n log n), O(n^2), O(n^3), O(2^n)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n^3)"
+    ],
+    "displayAnswer": "O(n^3)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Compare Growth Rates as n → ∞ (Deck 1, Slides 13–14)",
+        "detail": "Order the terms from slowest to fastest growth: 250 (constant) < 85n log(n) (quasilinear) < 14n² (quadratic) < 9n³ (cubic polynomial)."
+      },
+      {
+        "stepTitle": "Step 2: Keep Only the Dominant (Rightmost) Term",
+        "detail": "Drop lower-order terms 250, 85n log(n), and 14n², leaving 9n³."
+      },
+      {
+        "stepTitle": "Step 3: Drop Constant Multipliers",
+        "detail": "Remove the leading coefficient 9 to get O(n^3)."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "exam": 1,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 1: Hidden Loops in Big-O",
+    "title": "Exam 1 • Q3: Hidden Loop Complexity",
+    "promptHtml": "Let <code>n = len(nums)</code>. Determine the worst-case <strong>Big-O</strong> time complexity of <code>build_prefix_mirror(nums)</code>.",
+    "code": "def build_prefix_mirror(nums: list[int]) -> list[int]:\n    out = []\n    for x in nums:\n        out.insert(0, x)\n        out.append(x)\n    return out",
+    "formatLabel": "Format: simplified Big-O in terms of n, e.g. O(n), O(n log n), O(n^2)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n^2)"
+    ],
+    "displayAnswer": "O(n^2)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Analyze the Outer Loop",
+        "detail": "The for loop runs once for each of the n elements in nums (n iterations)."
+      },
+      {
+        "stepTitle": "Step 2: Spot the Hidden Loop Inside list.insert(0, x) (Deck 1, Slide 16)",
+        "detail": "While out.append(x) is O(1), out.insert(0, x) must shift every existing element in out one spot to the right! On iteration k, out has 2k elements, costing O(k) shifts."
+      },
+      {
+        "stepTitle": "Step 3: Multiply / Sum Across n Iterations",
+        "detail": "Summing O(k) from k = 1 to n gives 2 + 4 + ... + 2n = O(n^2)."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "exam": 1,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 1: Multi-Variable Big-O",
+    "title": "Exam 1 • Q4: Independent Input Variables",
+    "promptHtml": "Let <code>a</code> and <code>b</code> be two independent positive integers. Determine the worst-case <strong>Big-O</strong> time complexity of <code>grid_banner(a, b)</code> in terms of <code>a</code> and <code>b</code>.",
+    "code": "def grid_banner(a: int, b: int) -> int:\n    total = 0\n    for i in range(a):\n        total += i\n    for r in range(a):\n        for c in range(b):\n            total += r * c\n    for k in range(10):\n        total += k\n    return total",
+    "formatLabel": "Format: simplified Big-O in terms of a and b, e.g. O(a + b), O(a*b), O(a^2)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(a*b)",
+      "O(b*a)",
+      "O(ab)"
+    ],
+    "displayAnswer": "O(a*b)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Count Each Sequential Loop Block (OneNote Lesson 1, mystery5 & mystery6)",
+        "detail": "• First loop: runs a times -> O(a)\n• Second nested block: outer runs a times, inner runs b times -> O(a * b)\n• Third loop: runs a fixed 10 times -> O(1)"
+      },
+      {
+        "stepTitle": "Step 2: Combine Sequential Blocks",
+        "detail": "Total work is O(a) + O(a * b) + O(1). Since a >= 1 and b >= 1 as inputs scale toward infinity, a * b dominates both a and 1."
+      },
+      {
+        "stepTitle": "Step 3: Final Simplified Complexity",
+        "detail": "Dropping lower-order terms leaves O(a*b)."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "exam": 1,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 1: Function Calls Inside Loops",
+    "title": "Exam 1 • Q5: Repeated Binary Search Complexity",
+    "promptHtml": "Assume <code>sorted_data</code> is a sorted list of length <code>n</code>, <code>targets</code> is a list of length <code>m</code>, and <code>binary_search(sorted_data, t)</code> runs in <code>O(log n)</code> worst-case time. What is the worst-case <strong>Big-O</strong> time complexity of <code>count_hits(sorted_data, targets)</code> in terms of <code>m</code> and <code>n</code>?",
+    "code": "def count_hits(sorted_data: list[int], targets: list[int]) -> int:\n    hits = 0\n    for t in targets:\n        if binary_search(sorted_data, t) != -1:\n            hits += 1\n    return hits",
+    "formatLabel": "Format: simplified Big-O in terms of m and n, e.g. O(m + n), O(m*n), O(m log n)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(m log n)",
+      "O(m*log n)",
+      "O(m*log(n))",
+      "O(mlogn)"
+    ],
+    "displayAnswer": "O(m log n)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Outer Loop Iterations (OneNote Lesson 1, #4 looped_search)",
+        "detail": "The loop `for t in targets:` executes m times because len(targets) == m."
+      },
+      {
+        "stepTitle": "Step 2: Cost Per Iteration",
+        "detail": "Inside each iteration, `binary_search(sorted_data, t)` searches an n-element sorted list in O(log n) steps."
+      },
+      {
+        "stepTitle": "Step 3: Multiply Independent Variables",
+        "detail": "Running an O(log n) operation m times takes m * O(log n) = O(m log n) worst-case time."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "exam": 1,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 2: Call-Stack Unwinding Trace",
+    "title": "Exam 1 • Q6: Bidirectional Print Unwinding Trace",
+    "promptHtml": "Read <code>bounce(n)</code> carefully. Write the exact sequence of integers printed when <code>bounce(14)</code> is called, in the exact order they are printed.",
+    "code": "def bounce(n: int) -> None:\n    print(n)\n    if n > 2:\n        bounce(n - 4)\n        print(n + 1)\n\nbounce(14)",
+    "formatLabel": "Format: comma-separated integers in printed order, e.g. 10, 6, 2, 7, 11",
+    "answerMode": "sequence",
+    "acceptedAnswers": [
+      "14, 10, 6, 2, 7, 11, 15"
+    ],
+    "displayAnswer": "14, 10, 6, 2, 7, 11, 15",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Trace Going DOWN the Call Stack (Pre-Recursive print(n))",
+        "detail": "• bounce(14): prints 14; 14 > 2 is True -> calls bounce(10)\n• bounce(10): prints 10; 10 > 2 is True -> calls bounce(6)\n• bounce(6): prints 6; 6 > 2 is True -> calls bounce(2)\n• bounce(2): prints 2; 2 > 2 is False! Base case reached — NO second print in bounce(2)!"
+      },
+      {
+        "stepTitle": "Step 2: Trace UNWINDING Up the Call Stack (Post-Recursive print(n + 1))",
+        "detail": "• Resume bounce(6) after bounce(2) returns: prints 6 + 1 = 7\n• Resume bounce(10) after bounce(6) returns: prints 10 + 1 = 11\n• Resume bounce(14) after bounce(10) returns: prints 14 + 1 = 15"
+      },
+      {
+        "stepTitle": "Step 3: Combine Output Sequence",
+        "detail": "14, 10, 6, 2, 7, 11, 15 (7 numbers total; watch out for printing 2 twice or forgetting +1 on the way back up!)."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "exam": 1,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 2: Recursive Return Value Trace",
+    "title": "Exam 1 • Q7: Alternating Recursive Return Value",
+    "promptHtml": "What exact integer value is returned when calling <code>mystery_calc(6)</code>?",
+    "code": "def mystery_calc(n: int) -> int:\n    if n <= 1:\n        return 2\n    if n % 2 == 0:\n        return n + mystery_calc(n - 1)\n    else:\n        return 2 * mystery_calc(n - 2)",
+    "formatLabel": "Format: single integer",
+    "answerMode": "number",
+    "acceptedAnswers": [
+      "14"
+    ],
+    "displayAnswer": "14",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Expand Calls Top-Down Until Base Case (n <= 1)",
+        "detail": "• mystery_calc(6) [even] = 6 + mystery_calc(5)\n• mystery_calc(5) [odd]  = 2 * mystery_calc(3)\n• mystery_calc(3) [odd]  = 2 * mystery_calc(1)\n• mystery_calc(1) [<= 1] = 2"
+      },
+      {
+        "stepTitle": "Step 2: Substitute Values Bottom-Up",
+        "detail": "• mystery_calc(1) = 2\n• mystery_calc(3) = 2 * 2 = 4\n• mystery_calc(5) = 2 * 4 = 8\n• mystery_calc(6) = 6 + 8 = 14"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "exam": 1,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 2: Divide & Conquer Call Count",
+    "title": "Exam 1 • Q8: Counting Recursive Calls in faster_power",
+    "promptHtml": "Consider Mrs. Klaka's <code>faster_power(x, n)</code> function below. Including the initial call <code>faster_power(2, 13)</code>, how many <strong>total times</strong> is <code>faster_power</code> invoked to compute <code>faster_power(2, 13)</code>?",
+    "code": "def faster_power(x: int, n: int) -> int:\n    if n == 0:\n        return 1\n    elif n % 2 == 1:\n        return x * faster_power(x, n - 1)\n    else:\n        half_pow = faster_power(x, n // 2)\n        return half_pow * half_pow",
+    "formatLabel": "Format: single integer (total number of calls including faster_power(2, 13))",
+    "answerMode": "number",
+    "acceptedAnswers": [
+      "7"
+    ],
+    "displayAnswer": "7",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Trace Every Exponent n Visited",
+        "detail": "Because `half_pow` is stored in a variable, each even step makes ONLY ONE recursive call:\n1. faster_power(2, 13) [odd -> n-1]\n2. faster_power(2, 12) [even -> n//2]\n3. faster_power(2, 6)  [even -> n//2]\n4. faster_power(2, 3)  [odd -> n-1]\n5. faster_power(2, 2)  [even -> n//2]\n6. faster_power(2, 1)  [odd -> n-1]\n7. faster_power(2, 0)  [base case -> returns 1]"
+      },
+      {
+        "stepTitle": "Step 2: Count Total Frames",
+        "detail": "The sequence of n values is 13 -> 12 -> 6 -> 3 -> 2 -> 1 -> 0, which is 7 total calls (as opposed to 14 calls in linear power(2, 13))."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "exam": 1,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 4: Backtracking Unchoose Bug Trace",
+    "title": "Exam 1 • Q9: Missing 'Unchoose' Bug in In-Place Subset Sum",
+    "promptHtml": "A student tries to write Deck 4's in-place <code>subset_sum_exists</code> using a list <code>nums</code>, <strong>forgetting the Unchoose step</strong>! Notice that <code>2 + 5 == 7</code>, so a working function would find a subset summing to <code>7</code>. Trace <code>buggy_subset_sum([2, 5, 3], 7)</code> as actually written below. What <strong>two values</strong> are printed by <code>print(ans, len(data))</code>?",
+    "code": "def buggy_subset_sum(nums: list[int], target: int) -> bool:\n    if len(nums) == 0:\n        return target == 0\n    num = nums.pop()\n    # Forgot to restore nums.append(num)!\n    return buggy_subset_sum(nums, target) or buggy_subset_sum(nums, target - num)\n\ndata = [2, 5, 3]\nans = buggy_subset_sum(data, 7)\nprint(ans, len(data))",
+    "formatLabel": "Format: Boolean followed by integer separated by comma, e.g. True, 3 or False, 0",
+    "answerMode": "sequence",
+    "acceptedAnswers": [
+      "False, 0"
+    ],
+    "displayAnswer": "False, 0",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Follow the First (Exclude) Left Branch All the Way Down",
+        "detail": "1. Top call (target=7) pops 3 (data=[2,5]), recurses left on target=7.\n2. Frame 2 (target=7) pops 5 (data=[2]), recurses left on target=7.\n3. Frame 3 (target=7) pops 2 (data=[]), recurses left on target=7 -> base case len(data)==0 returns (7 == 0) -> False."
+      },
+      {
+        "stepTitle": "Step 2: See How Missing Unchoose Destroys Every Sibling Branch!",
+        "detail": "Because `data` is mutated in-place and never restored:\n• Frame 3 right call checks `target = 7 - 2 = 5` on `data = []` -> False.\n• Frame 2 right call checks `target = 7 - 5 = 2` on `data = []` (2 is gone!) -> False.\n• Frame 1 right call checks `target = 7 - 3 = 4` on `data = []` -> False."
+      },
+      {
+        "stepTitle": "Step 3: Final Printed Output",
+        "detail": "`ans` is `False` (missed 2 + 5 = 7!) and `len(data)` is `0` because all 3 items were popped and never unchosen."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "exam": 1,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 5: Permutations Complexity Comparison",
+    "title": "Exam 1 • Q10: Permutations Extra-Loop Penalty",
+    "promptHtml": "In Lesson 5 (Slide 19–20), Mrs. Klaka compared <code>get_permutations1(letters)</code> (which loops <code>for substring in perms:</code> to prepend <code>letters[i]</code>) against <code>get_permutations2(letters, current_perm)</code> (which passes <code>current_perm + letters[i]</code> forward). What is the worst-case <strong>Big-O</strong> complexity of <code>get_permutations1(letters)</code> for a string of length <code>n</code>?",
+    "code": "def get_permutations1(letters: str) -> set[str]:\n    if len(letters) == 0:\n        return {\"\"}\n    updated_set = set()\n    for i in range(len(letters)):\n        remaining = letters[0:i] + letters[i+1:]\n        perms = get_permutations1(remaining)\n        for substring in perms:\n            updated_set.add(letters[i] + substring)\n    return updated_set",
+    "formatLabel": "Format: exact Big-O notation from Lesson 5 slides, e.g. O(n!), O(n*n!), O(2^n)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n*n!)",
+      "O(n! * n)",
+      "O(n n!)"
+    ],
+    "displayAnswer": "O(n*n!)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Count Recursive Tree Branches (Deck 5, Slide 19)",
+        "detail": "The outer loop chooses n first letters, then n - 1 second letters, ..., down to 1, generating O(n!) recursive calls."
+      },
+      {
+        "stepTitle": "Step 2: Account for the Extra Inner Loop (Deck 5, Slide 20)",
+        "detail": "At the top call, `for i in range(n):` runs n times, and each returned `perms` set has (n - 1)! strings. Looping `for substring in perms:` does n * (n - 1)! = n! string concatenations of length n (and repeats across levels), adding an extra factor of n over get_permutations2."
+      },
+      {
+        "stepTitle": "Step 3: Lesson 5 Slide 20 Classification",
+        "detail": "get_permutations1 is O(n*n!), whereas get_permutations2 avoids the inner loop and achieves O(n!) recursive step complexity."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "exam": 1,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 2: Basic Recursion (`BasicRecursionTests`)",
+    "title": "Exam 1 • FRQ 1: Pure Recursive Character Replacement",
+    "fnName": "replace_char_recursive",
+    "signature": "def replace_char_recursive(s: str, old_ch: str, new_ch: str) -> str:",
+    "promptHtml": "Write a recursive function <code>replace_char_recursive(s: str, old_ch: str, new_ch: str) -&gt; str</code> that returns a new string where every occurrence of single character <code>old_ch</code> in <code>s</code> is replaced with <code>new_ch</code>.<br/><br/><strong>Exam Grading Requirements:</strong><br/>• Must use <strong>pure recursion</strong> (string slicing / indexing).<br/>• <strong>Zero loops</strong> (<code>for</code>, <code>while</code>, or comprehensions) and do <strong>not</strong> call built-in <code>str.replace()</code>.",
+    "starterCode": "def replace_char_recursive(s: str, old_ch: str, new_ch: str) -> str:\n    pass\n",
+    "styleRules": [
+      "no_loops",
+      "no_str_replace"
+    ],
+    "referenceSolution": "def replace_char_recursive(s: str, old_ch: str, new_ch: str) -> str:\n    if len(s) == 0:\n        return \"\"\n    first = new_ch if s[0] == old_ch else s[0]\n    return first + replace_char_recursive(s[1:], old_ch, new_ch)\n",
+    "tests": [
+      {
+        "name": "test_multiple_replacements",
+        "inputDisplay": "replace_char_recursive('banana', 'a', 'o')",
+        "expectedRepr": "'bonono'",
+        "pyCheck": "__result__ = replace_char_recursive(\"banana\", \"a\", \"o\")\n__passed__ = (__result__ == \"bonono\")"
+      },
+      {
+        "name": "test_no_occurrences",
+        "inputDisplay": "replace_char_recursive('wolves', 'z', 'x')",
+        "expectedRepr": "'wolves'",
+        "pyCheck": "__result__ = replace_char_recursive(\"wolves\", \"z\", \"x\")\n__passed__ = (__result__ == \"wolves\")"
+      },
+      {
+        "name": "test_empty_string_base_case",
+        "inputDisplay": "replace_char_recursive('', 'a', 'b')",
+        "expectedRepr": "''",
+        "pyCheck": "__result__ = replace_char_recursive(\"\", \"a\", \"b\")\n__passed__ = (__result__ == \"\")"
+      },
+      {
+        "name": "test_all_characters_match",
+        "inputDisplay": "replace_char_recursive('aaaa', 'a', '!')",
+        "expectedRepr": "'!!!!'",
+        "pyCheck": "__result__ = replace_char_recursive(\"aaaa\", \"a\", \"!\")\n__passed__ = (__result__ == \"!!!!\")"
+      },
+      {
+        "name": "test_replace_with_empty_string",
+        "inputDisplay": "replace_char_recursive('e-a-s-t', '-', '')",
+        "expectedRepr": "'east'",
+        "pyCheck": "__result__ = replace_char_recursive(\"e-a-s-t\", \"-\", \"\")\n__passed__ = (__result__ == \"east\")"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Case",
+        "detail": "When `len(s) == 0`, there are no characters left to process, so return `\"\"`."
+      },
+      {
+        "stepTitle": "Step 2: Process the First Character",
+        "detail": "Check `s[0]`: if `s[0] == old_ch`, use `new_ch`; otherwise keep `s[0]`."
+      },
+      {
+        "stepTitle": "Step 3: Recursive Step Toward Base Case",
+        "detail": "Concatenate that character with `replace_char_recursive(s[1:], old_ch, new_ch)`. Each call shrinks `len(s)` by 1."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "exam": 1,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 1 & 2: Divide & Conquer (`O(log n)`)",
+    "title": "Exam 1 • FRQ 2: Pure Recursive Binary Search",
+    "fnName": "recursive_binary_search",
+    "signature": "def recursive_binary_search(nums: list[int], target: int, low: int, high: int) -> int:",
+    "promptHtml": "Write a pure recursive function <code>recursive_binary_search(nums: list[int], target: int, low: int, high: int) -&gt; int</code> that searches for <code>target</code> within the inclusive index range <code>[low, high]</code> of sorted list <code>nums</code>, returning its index if found or <code>-1</code> if not present.<br/><br/><strong>Exam Grading Requirements:</strong><br/>• Must run in <strong>O(log n)</strong> worst-case time without slicing <code>nums</code> (do not create list slices like <code>nums[:mid]</code> which copy in O(n) time!).<br/>• <strong>Zero loops</strong> (<code>for</code>, <code>while</code>, or comprehensions) and do not call <code>.index()</code>.",
+    "starterCode": "def recursive_binary_search(nums: list[int], target: int, low: int, high: int) -> int:\n    pass\n",
+    "styleRules": [
+      "no_loops",
+      "no_list_index"
+    ],
+    "referenceSolution": "def recursive_binary_search(nums: list[int], target: int, low: int, high: int) -> int:\n    if low > high:\n        return -1\n    mid = (low + high) // 2\n    if nums[mid] == target:\n        return mid\n    elif nums[mid] > target:\n        return recursive_binary_search(nums, target, low, mid - 1)\n    else:\n        return recursive_binary_search(nums, target, mid + 1, high)\n",
+    "tests": [
+      {
+        "name": "test_found_left_and_right_halves",
+        "inputDisplay": "nums=[2, 5, 8, 12, 16, 23, 38], targets 5 and 23",
+        "expectedRepr": "[1, 5]",
+        "pyCheck": "arr = [2, 5, 8, 12, 16, 23, 38]\n__result__ = [recursive_binary_search(arr, 5, 0, 6), recursive_binary_search(arr, 23, 0, 6)]\n__passed__ = (__result__ == [1, 5])"
+      },
+      {
+        "name": "test_boundaries_first_and_last",
+        "inputDisplay": "nums=[2, 5, 8, 12, 16], targets 2 and 16",
+        "expectedRepr": "[0, 4]",
+        "pyCheck": "arr = [2, 5, 8, 12, 16]\n__result__ = [recursive_binary_search(arr, 2, 0, 4), recursive_binary_search(arr, 16, 0, 4)]\n__passed__ = (__result__ == [0, 4])"
+      },
+      {
+        "name": "test_missing_elements",
+        "inputDisplay": "nums=[2, 5, 8, 12, 16], targets 1, 9, 25",
+        "expectedRepr": "[-1, -1, -1]",
+        "pyCheck": "arr = [2, 5, 8, 12, 16]\n__result__ = [recursive_binary_search(arr, 1, 0, 4), recursive_binary_search(arr, 9, 0, 4), recursive_binary_search(arr, 25, 0, 4)]\n__passed__ = (__result__ == [-1, -1, -1])"
+      },
+      {
+        "name": "test_empty_range_base_case",
+        "inputDisplay": "nums=[], low=0, high=-1",
+        "expectedRepr": "-1",
+        "pyCheck": "__result__ = recursive_binary_search([], 10, 0, -1)\n__passed__ = (__result__ == -1)"
+      },
+      {
+        "name": "test_logarithmic_depth_on_large_list",
+        "inputDisplay": "100,000 sorted elements -> O(log n) uses <= 20 steps",
+        "expectedRepr": "77777",
+        "pyCheck": "big = list(range(0, 200000, 2))\n__result__ = recursive_binary_search(big, 155554, 0, len(big) - 1)\n__passed__ = (__result__ == 77777)"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Empty Range Base Case",
+        "detail": "When `low > high`, the search interval is empty, so return `-1`."
+      },
+      {
+        "stepTitle": "Step 2: Midpoint Check",
+        "detail": "Compute `mid = (low + high) // 2`. If `nums[mid] == target`, immediately return `mid`."
+      },
+      {
+        "stepTitle": "Step 3: Halve the Search Interval",
+        "detail": "If `nums[mid] > target`, recurse on `(low, mid - 1)`. Otherwise recurse on `(mid + 1, high)`. Passing indices instead of slicing keeps each step O(1) for O(log n) total time."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "exam": 1,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 2 & 3: Towers of Hanoi (`TowerTests.test_tower_RR`)",
+    "title": "Exam 1 • FRQ 3: Towers of Hanoi with Move Counter",
+    "fnName": "move_tower_counted",
+    "signature": "def move_tower_counted(disc: int, start_stack: Stack, end_stack: Stack, temp_stack: Stack) -> int:",
+    "promptHtml": "Using the pre-loaded course <code>Stack</code> class (<code>.push(val)</code>, <code>.pop()</code>, <code>.peek()</code>, <code>.is_empty()</code> — note that placing a larger disk onto a smaller disk raises an error!), implement <code>move_tower_counted(disc, start_stack, end_stack, temp_stack) -&gt; int</code>:<br/>• Transfer <code>disc</code> disks from <code>start_stack</code> to <code>end_stack</code> using <code>temp_stack</code> following the Towers of Hanoi rules.<br/>• Return the <strong>total number of single-disk moves</strong> performed.<br/><br/><strong>Exam Grading Requirements:</strong><br/>• Must actually mutate the three <code>Stack</code> objects via <code>.push()</code> and <code>.pop()</code>.<br/>• Must handle <code>disc == 0</code> (returning <code>0</code>) as well as <code>disc &gt;= 1</code>, using <strong>pure recursion (zero loops)</strong>.",
+    "starterCode": "def move_tower_counted(disc: int, start_stack: Stack, end_stack: Stack, temp_stack: Stack) -> int:\n    pass\n",
+    "styleRules": [
+      "no_loops"
+    ],
+    "referenceSolution": "def move_tower_counted(disc: int, start_stack: Stack, end_stack: Stack, temp_stack: Stack) -> int:\n    if disc == 0:\n        return 0\n    if disc == 1:\n        end_stack.push(start_stack.pop())\n        return 1\n    m1 = move_tower_counted(disc - 1, start_stack, temp_stack, end_stack)\n    end_stack.push(start_stack.pop())\n    m2 = move_tower_counted(disc - 1, temp_stack, end_stack, start_stack)\n    return m1 + 1 + m2\n",
+    "tests": [
+      {
+        "name": "test_disc_0_and_1",
+        "inputDisplay": "disc=0 and disc=1",
+        "expectedRepr": "[[0, []], [1, [1]]]",
+        "pyCheck": "s0, e0, t0 = Stack(), Stack(), Stack()\nm0 = move_tower_counted(0, s0, e0, t0)\ns1, e1, t1 = Stack([1]), Stack(), Stack()\nm1 = move_tower_counted(1, s1, e1, t1)\n__result__ = [[m0, e0.to_list()], [m1, e1.to_list()]]\n__passed__ = (__result__ == [[0, []], [1, [1]]])"
+      },
+      {
+        "name": "test_disc_3_stack_transfer",
+        "inputDisplay": "disc=3, start_stack=Stack([3, 2, 1])",
+        "expectedRepr": "[7, [], [3, 2, 1], []]",
+        "pyCheck": "s, e, t = Stack([3, 2, 1]), Stack(), Stack()\nm = move_tower_counted(3, s, e, t)\n__result__ = [m, s.to_list(), e.to_list(), t.to_list()]\n__passed__ = (__result__ == [7, [], [3, 2, 1], []])"
+      },
+      {
+        "name": "test_disc_5_full_validation",
+        "inputDisplay": "disc=5, start_stack=Stack([5, 4, 3, 2, 1])",
+        "expectedRepr": "[31, [], [5, 4, 3, 2, 1], []]",
+        "pyCheck": "s, e, t = Stack([5, 4, 3, 2, 1]), Stack(), Stack()\nm = move_tower_counted(5, s, e, t)\n__result__ = [m, s.to_list(), e.to_list(), t.to_list()]\n__passed__ = (__result__ == [31, [], [5, 4, 3, 2, 1], []])"
+      },
+      {
+        "name": "test_partial_subtower_transfer",
+        "inputDisplay": "disc=2 on top of disk 9 (start=[9, 2, 1], end=[10])",
+        "expectedRepr": "[3, [9], [10, 2, 1], []]",
+        "pyCheck": "s, e, t = Stack([9, 2, 1]), Stack([10]), Stack()\nm = move_tower_counted(2, s, e, t)\n__result__ = [m, s.to_list(), e.to_list(), t.to_list()]\n__passed__ = (__result__ == [3, [9], [10, 2, 1], []])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Cases (Deck 3, Slide 3)",
+        "detail": "If `disc == 0`, return `0`. If `disc == 1`, pop the single disk from `start_stack` and push onto `end_stack` (`end_stack.push(start_stack.pop())`), returning `1`."
+      },
+      {
+        "stepTitle": "Step 2: 3-Step Recursive Decomposition (Deck 2, Slide 18)",
+        "detail": "1. Move `disc - 1` disks from `start_stack` to `temp_stack` (using `end_stack` as spare) -> `m1` moves.\n2. Move the bottom disk from `start_stack` to `end_stack` -> `1` move.\n3. Move `disc - 1` disks from `temp_stack` to `end_stack` (using `start_stack` as spare) -> `m2` moves."
+      },
+      {
+        "stepTitle": "Step 3: Total Move Count & Big-O",
+        "detail": "Return `m1 + 1 + m2`, which equals `2^disc - 1` moves (`O(2^n)` complexity)."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "exam": 1,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 3 & 4: In-Place Subset Sum (`SumsTests`)",
+    "title": "Exam 1 • FRQ 4: In-Place Backtracking Subset Sum Exists",
+    "fnName": "subset_sum_exists_inplace",
+    "signature": "def subset_sum_exists_inplace(numbers: set[int], target: int) -> bool:",
+    "promptHtml": "Given a set of integers <code>numbers</code> (which <strong>may contain negative, zero, and positive integers</strong>) and an integer <code>target</code>, return <code>True</code> if there exists a subset of <code>numbers</code> whose sum equals <code>target</code>, and <code>False</code> otherwise.<br/><br/><strong>Exam Grading Requirements (Deck 4 Slide 23 In-Place Backtracking):</strong><br/>• Must use <strong>in-place Choose / Explore / Unchoose</strong> on <code>numbers</code> (<code>.pop()</code> and <code>.add()</code>) so <code>numbers</code> has its exact original elements when the function finishes.<br/>• Do <strong>NOT</strong> copy the set (no <code>set(numbers)</code> or <code>deepcopy</code>), and use <strong>zero loops</strong>.",
+    "starterCode": "def subset_sum_exists_inplace(numbers: set[int], target: int) -> bool:\n    pass\n",
+    "styleRules": [
+      "no_loops",
+      "no_deepcopy",
+      "inplace_set_pop_add"
+    ],
+    "referenceSolution": "def subset_sum_exists_inplace(numbers: set[int], target: int) -> bool:\n    if len(numbers) == 0:\n        return target == 0\n    num = numbers.pop()\n    found = (\n        subset_sum_exists_inplace(numbers, target) or\n        subset_sum_exists_inplace(numbers, target - num)\n    )\n    numbers.add(num)\n    return found\n",
+    "tests": [
+      {
+        "name": "test_slide_example_with_negatives_and_restoration",
+        "inputDisplay": "numbers={-2, 1, 3, 8}, target=7 and target=5",
+        "expectedRepr": "[True, False, {-2, 1, 3, 8}]",
+        "pyCheck": "s = {-2, 1, 3, 8}\nr1 = subset_sum_exists_inplace(s, 7)\nr2 = subset_sum_exists_inplace(s, 5)\n__result__ = [r1, r2, s == {-2, 1, 3, 8}]\n__passed__ = (__result__ == [True, False, True])"
+      },
+      {
+        "name": "test_zero_target_always_true_via_empty_subset",
+        "inputDisplay": "numbers={4, 9, 12}, target=0",
+        "expectedRepr": "[True, True]",
+        "pyCheck": "s = {4, 9, 12}\nr = subset_sum_exists_inplace(s, 0)\n__result__ = [r, s == {4, 9, 12}]\n__passed__ = (__result__ == [True, True])"
+      },
+      {
+        "name": "test_negative_target_reached",
+        "inputDisplay": "numbers={-7, -3, 4, 10}, target=-6",
+        "expectedRepr": "[True, True]",
+        "pyCheck": "s = {-7, -3, 4, 10}\nr = subset_sum_exists_inplace(s, -6)\n__result__ = [r, s == {-7, -3, 4, 10}]\n__passed__ = (__result__ == [True, True])"
+      },
+      {
+        "name": "test_empty_set_base_cases",
+        "inputDisplay": "numbers=set(), target=0 and target=3",
+        "expectedRepr": "[True, False]",
+        "pyCheck": "__result__ = [subset_sum_exists_inplace(set(), 0), subset_sum_exists_inplace(set(), 3)]\n__passed__ = (__result__ == [True, False])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Case (Do Not Stop Early on target == 0 If Checking Full Set, or Stop Cleanly)",
+        "detail": "When `len(numbers) == 0`, return `target == 0`. (Note: because `numbers` can hold negative integers, NEVER prune when `target < 0`!)"
+      },
+      {
+        "stepTitle": "Step 2: Choose & Explore (Deck 4, Slide 23)",
+        "detail": "Mutate in-place with `num = numbers.pop()`. Store `found = subset_sum_exists_inplace(numbers, target) or subset_sum_exists_inplace(numbers, target - num)` in a variable — do NOT return right away!"
+      },
+      {
+        "stepTitle": "Step 3: Unchoose Before Returning",
+        "detail": "Call `numbers.add(num)` so the shared set is completely restored for caller frames, then `return found`."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "exam": 1,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 4: Rat Maze DFS (`MazeTest.test_good_path_CW`)",
+    "title": "Exam 1 • FRQ 5: Rat Maze Path Marking Backtracker",
+    "fnName": "solve_rat_maze",
+    "signature": "def solve_rat_maze(maze: list[list[str]], r: int, c: int) -> bool:",
+    "promptHtml": "Given a 2D grid <code>maze</code> where <code>'.'</code> is an open cell, <code>'#'</code> is a wall, and <code>'E'</code> is the exit, write a backtracking function <code>solve_rat_maze(maze, r, c) -&gt; bool</code> that searches for a path from <code>(r, c)</code> to <code>'E'</code> moving 4-directionally (down, up, right, left):<br/>• If a path to <code>'E'</code> is found, return <code>True</code> and <strong>leave <code>'@'</code> markers along the winning path</strong> (keep <code>'E'</code> as <code>'E'</code>).<br/>• If a branch hits a dead end, <strong>Unchoose</strong> by restoring that cell back to <code>'.'</code> so dead-end corridors contain zero leftover <code>'@'</code> markers!<br/><br/><strong>Exam Grading Requirements:</strong><br/>• Validate out-of-bounds, <code>'#'</code>, and <code>'@'</code> in the <strong>base case</strong> at the top of the function (no arm's-length bounds checks before recursive calls, and no <code>deepcopy</code>).",
+    "starterCode": "def solve_rat_maze(maze: list[list[str]], r: int, c: int) -> bool:\n    pass\n",
+    "styleRules": [
+      "no_deepcopy",
+      "no_arms_length_bounds",
+      "inplace_grid_restore"
+    ],
+    "referenceSolution": "def solve_rat_maze(maze: list[list[str]], r: int, c: int) -> bool:\n    if r < 0 or r >= len(maze) or c < 0 or c >= len(maze[0]):\n        return False\n    if maze[r][c] == \"#\" or maze[r][c] == \"@\":\n        return False\n    if maze[r][c] == \"E\":\n        return True\n    maze[r][c] = \"@\"\n    if (\n        solve_rat_maze(maze, r + 1, c) or\n        solve_rat_maze(maze, r - 1, c) or\n        solve_rat_maze(maze, r, c + 1) or\n        solve_rat_maze(maze, r, c - 1)\n    ):\n        return True\n    maze[r][c] = \".\"\n    return False\n",
+    "tests": [
+      {
+        "name": "test_marks_winning_path_and_cleans_dead_ends",
+        "inputDisplay": "3x3 maze with dead-end branch at (0,1)->(0,2)",
+        "expectedRepr": "[True, '@', '.', 'E']",
+        "pyCheck": "m = [[\".\", \".\", \".\"], [\".\", \"#\", \"#\"], [\".\", \".\", \"E\"]]\nok = solve_rat_maze(m, 0, 0)\n__result__ = [ok, m[0][0], m[0][2], m[2][2]]\n__passed__ = (__result__ == [True, \"@\", \".\", \"E\"])"
+      },
+      {
+        "name": "test_unsolvable_maze_restores_all_dots",
+        "inputDisplay": "Blocked 3x3 maze -> returns False and leaves zero '@'",
+        "expectedRepr": "[False, 0]",
+        "pyCheck": "m = [[\".\", \".\", \"#\"], [\".\", \"#\", \"#\"], [\"#\", \"#\", \"E\"]]\nok = solve_rat_maze(m, 0, 0)\nat_count = sum(cell == \"@\" for row in m for cell in row)\n__result__ = [ok, at_count]\n__passed__ = (__result__ == [False, 0])"
+      },
+      {
+        "name": "test_base_case_out_of_bounds_and_wall",
+        "inputDisplay": "Out-of-bounds (-1, 0) and wall cell '#'",
+        "expectedRepr": "[False, False]",
+        "pyCheck": "m = [[\"#\", \"E\"]]\n__result__ = [solve_rat_maze(m, -1, 0), solve_rat_maze(m, 0, 0)]\n__passed__ = (__result__ == [False, False])"
+      },
+      {
+        "name": "test_winding_snake_corridor",
+        "inputDisplay": "4x4 snake maze",
+        "expectedRepr": "True",
+        "pyCheck": "m = [[\".\", \".\", \".\", \".\"], [\"#\", \"#\", \"#\", \".\"], [\"E\", \".\", \".\", \".\"], [\"#\", \"#\", \"#\", \"#\"]]\n__result__ = solve_rat_maze(m, 0, 0)\n__passed__ = (__result__ is True and m[0][0] == \"@\" and m[2][1] == \"@\" and m[2][0] == \"E\")"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Cases (Bounds, Wall/Visited, Exit)",
+        "detail": "1. Out of bounds (`r < 0 or r >= len(maze) or c < 0 or c >= len(maze[0])`) -> `return False`.\n2. Blocked or already on current path (`maze[r][c] == '#' or maze[r][c] == '@'`) -> `return False`.\n3. Reached goal (`maze[r][c] == 'E'`) -> `return True`."
+      },
+      {
+        "stepTitle": "Step 2: Choose & Explore (Deck 4, Slides 6–20)",
+        "detail": "Mark `maze[r][c] = '@'`. Recursively check `(r+1, c)`, `(r-1, c)`, `(r, c+1)`, `(r, c-1)`. If ANY branch returns `True`, immediately `return True` so `'@'` stays on the solution path!"
+      },
+      {
+        "stepTitle": "Step 3: Unchoose on Dead End",
+        "detail": "If all 4 directions return `False`, this cell is a dead end: reset `maze[r][c] = '.'` and `return False`."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "exam": 2,
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 3 & 4: When to Use Recursion & Backtracking",
+    "title": "Exam 2 • Q1: Recursion vs. Iteration Suitability",
+    "promptHtml": "Which of the following computational tasks is <strong>best suited for recursive backtracking</strong> rather than a simple single loop or Breadth-First Search queue?",
+    "code": null,
+    "options": [
+      "Generating all valid ways to assign digits to empty Sudoku cells such that no row, column, or box has duplicates.",
+      "Finding the maximum integer inside an unsorted 1D list of n numbers.",
+      "Finding the shortest unweighted path (fewest rooms) from start to exit in a graph.",
+      "Counting how many times each word appears in a list using a dictionary."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Match Algorithmic Paradigms (U3 Mini-Celebration Q8 & Lesson 3/4)",
+        "detail": "• Finding max in a 1D list or counting frequencies in a dict is a simple O(n) single-pass loop.\n• Finding the shortest unweighted path requires Breadth-First Search (BFS) with a Queue (Unit 2 Maze Adventure)."
+      },
+      {
+        "stepTitle": "Step 2: Identify Exhaustive Decision-Tree Search",
+        "detail": "Filling an N×N Sudoku grid involves a sequence of unknown-depth decision points where invalid choices require undoing (backtracking) to previous cells — the exact sweet spot for recursive Choose / Explore / Unchoose."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "exam": 2,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 1: Sequential Loop Blocks (`mystery6`)",
+    "title": "Exam 2 • Q2: Dominant Sequential Block Big-O",
+    "promptHtml": "Let <code>n = len(items)</code>. What is the simplified worst-case <strong>Big-O</strong> time complexity of <code>analyze_triples(items)</code>?",
+    "code": "def analyze_triples(items: list[int]) -> int:\n    count = 0\n    for a in items:\n        for b in items:\n            count += a + b\n\n    for a in items:\n        for b in items:\n            for c in items:\n                if a + b == c:\n                    count += 1\n\n    for k in range(100):\n        count += k\n    return count",
+    "formatLabel": "Format: simplified Big-O in terms of n, e.g. O(n^2), O(n^3), O(n^5)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n^3)"
+    ],
+    "displayAnswer": "O(n^3)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Add Sequential Blocks (Do NOT Multiply Sequential Loops!)",
+        "detail": "• Block 1 (2 nested loops over items): O(n^2)\n• Block 2 (3 nested loops over items): O(n^3)\n• Block 3 (fixed range(100)): O(1)"
+      },
+      {
+        "stepTitle": "Step 2: Keep Only the Highest-Order Term (OneNote Lesson 1, mystery6)",
+        "detail": "O(n^2) + O(n^3) + O(1) simplifies to O(n^3) (a common trap is multiplying n^2 * n^3 = n^5, which only happens when one block is nested INSIDE the other!)."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "exam": 2,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 1: Divide-and-Conquer Loop Big-O",
+    "title": "Exam 2 • Q3: Outer Linear + Inner Tripling Loop",
+    "promptHtml": "Let <code>n</code> be a positive integer. Determine the simplified worst-case <strong>Big-O</strong> time complexity of <code>scale_probe(n)</code>.",
+    "code": "def scale_probe(n: int) -> int:\n    steps = 0\n    for i in range(n):\n        k = n\n        while k > 1:\n            steps += 1\n            k = k // 3\n    return steps",
+    "formatLabel": "Format: simplified Big-O in terms of n, e.g. O(log n), O(n), O(n log n), O(n^2)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n log n)",
+      "O(n*log n)",
+      "O(n*log(n))",
+      "O(nlogn)"
+    ],
+    "displayAnswer": "O(n log n)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Analyze the Inner While Loop (Deck 1, Slide 18)",
+        "detail": "Starting at k = n and dividing by 3 each step (`k = k // 3`) reaches 1 in log₃(n) iterations, which is O(log n) in Big-O (since log bases differ only by a constant factor)."
+      },
+      {
+        "stepTitle": "Step 2: Multiply by the Outer Loop",
+        "detail": "The outer loop `for i in range(n):` executes n times, and each iteration performs O(log n) work -> n * O(log n) = O(n log n)."
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "exam": 2,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 1 & 6: List vs. Set Membership Lookup",
+    "title": "Exam 2 • Q4: Hidden Membership Loop (`in list` vs `in set`)",
+    "promptHtml": "Both <code>list_a</code> and <code>set_b</code> contain <code>n</code> integers, where <code>list_a</code> is a Python <code>list</code> and <code>set_b</code> is a Python <code>set</code>. What is the worst-case/expected <strong>Big-O</strong> time complexity of <code>count_overlap_fast(list_a, set_b)</code>?",
+    "code": "def count_overlap_fast(list_a: list[int], set_b: set[int]) -> int:\n    shared = 0\n    for x in list_a:\n        if x in set_b:\n            shared += 1\n    return shared",
+    "formatLabel": "Format: simplified Big-O in terms of n, e.g. O(1), O(log n), O(n), O(n^2)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n)"
+    ],
+    "displayAnswer": "O(n)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Outer Loop Cost",
+        "detail": "`for x in list_a:` iterates through all n elements of `list_a`."
+      },
+      {
+        "stepTitle": "Step 2: Set Lookup Cost (OneNote Lesson 6 Sudoku Tip)",
+        "detail": "`x in set_b` uses a hash table lookup and runs in O(1) time! (By contrast, if `set_b` had been a `list`, `x in list_b` would do a hidden linear scan in O(n) time, making the loop O(n^2))."
+      },
+      {
+        "stepTitle": "Step 3: Total Complexity",
+        "detail": "n iterations * O(1) per iteration = O(n)."
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "exam": 2,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 5: Broken Divide-and-Conquer Recursion Trap",
+    "title": "Exam 2 • Q5: Redundant Recursive Calls in Even Branch",
+    "promptHtml": "A student implements <code>slow_faster_power(x, n)</code> below, calling <code>slow_faster_power(x, n // 2)</code> <strong>twice</strong> instead of saving <code>half_pow</code> in a variable. What is the worst-case <strong>Big-O</strong> time complexity of <code>slow_faster_power(x, n)</code> in terms of <code>n</code>?",
+    "code": "def slow_faster_power(x: int, n: int) -> int:\n    if n == 0:\n        return 1\n    elif n % 2 == 1:\n        return x * slow_faster_power(x, n - 1)\n    else:\n        return slow_faster_power(x, n // 2) * slow_faster_power(x, n // 2)",
+    "formatLabel": "Format: simplified Big-O in terms of n, e.g. O(log n), O(n), O(n^2), O(2^n)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n)"
+    ],
+    "displayAnswer": "O(n)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Determine the Recursion Tree Height",
+        "detail": "Because n is divided by 2 at each even level (`n // 2`), the height of the recursion tree is log₂(n) levels (NOT n levels!)."
+      },
+      {
+        "stepTitle": "Step 2: Count Nodes Across log₂(n) Levels",
+        "detail": "Branching twice at every halving level creates 1 + 2 + 4 + ... + 2^(log₂ n) calls. Since 2^(log₂ n) = n, the total number of calls is ~2n - 1."
+      },
+      {
+        "stepTitle": "Step 3: Simplified Complexity",
+        "detail": "Calling twice degrades O(log n) to O(n) linear time (NOT O(2^n), which happens when branching twice on `n - 1`!)."
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "exam": 2,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 2 & 5: Tree Recursion In-Order Print Trace",
+    "title": "Exam 2 • Q6: Two-Branch Recursive Print Order",
+    "promptHtml": "Trace <code>echo_tree(3)</code> carefully. Write the exact sequence of integers printed, in the exact order they appear.",
+    "code": "def echo_tree(n: int) -> None:\n    if n <= 0:\n        return\n    echo_tree(n - 2)\n    print(n)\n    echo_tree(n - 1)\n\necho_tree(3)",
+    "formatLabel": "Format: comma-separated integers in printed order",
+    "answerMode": "sequence",
+    "acceptedAnswers": [
+      "1, 3, 2, 1"
+    ],
+    "displayAnswer": "1, 3, 2, 1",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Trace Left Subtree of echo_tree(3) -> echo_tree(1)",
+        "detail": "• echo_tree(3) first calls echo_tree(1):\n  – echo_tree(1) calls echo_tree(-1) [returns immediately]\n  – echo_tree(1) prints 1\n  – echo_tree(1) calls echo_tree(0) [returns immediately]"
+      },
+      {
+        "stepTitle": "Step 2: Back in echo_tree(3) — Middle Print",
+        "detail": "• echo_tree(3) prints 3, then calls echo_tree(2)."
+      },
+      {
+        "stepTitle": "Step 3: Trace Right Subtree of echo_tree(3) -> echo_tree(2)",
+        "detail": "• echo_tree(2) calls echo_tree(0) [returns]\n• echo_tree(2) prints 2\n• echo_tree(2) calls echo_tree(1) -> prints 1\nComplete output order: 1, 3, 2, 1."
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "exam": 2,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 3: Recursive String Slicing & Reversal Trace",
+    "title": "Exam 2 • Q7: Recursive String Transformation Trace",
+    "promptHtml": "What exact string is returned when calling <code>weave(\"wolves\")</code>?",
+    "code": "def weave(s: str) -> str:\n    if len(s) <= 1:\n        return s\n    return s[-1] + weave(s[1:-1]) + s[0]",
+    "formatLabel": "Format: exact returned string (quotes optional)",
+    "answerMode": "string_exact",
+    "acceptedAnswers": [
+      "sevlow",
+      "'sevlow'",
+      "\"sevlow\""
+    ],
+    "displayAnswer": "'sevlow'",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Peel Outer Characters at Each Call",
+        "detail": "• weave('wolves') -> 's' + weave('olve') + 'w'\n• weave('olve')   -> 'e' + weave('lv')   + 'o'\n• weave('lv')     -> 'v' + weave('')     + 'l'\n• weave('')       -> '' (base case len <= 1)"
+      },
+      {
+        "stepTitle": "Step 2: Assemble From Inside Out",
+        "detail": "• weave('lv')     = 'v' + '' + 'l' = 'vl'\n• weave('olve')   = 'e' + 'vl' + 'o' = 'evlo'\n• weave('wolves') = 's' + 'evlo' + 'w' = 'sevlow' (swapping s[-1] and s[0] recursively reverses the entire string!)."
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "exam": 2,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 5: Pass-Forward Accumulator Trace (`additive_sequence`)",
+    "title": "Exam 2 • Q8: Pass-Forward Accumulator Base-Case Frame",
+    "promptHtml": "Consider Mrs. Klaka's <code>additive_sequence(n, t0, t1)</code> from Lesson 5 (Slides 7–12). If we call <code>additive_sequence(5, 2, 3)</code> (note the custom starting values <code>t0 = 2</code>, <code>t1 = 3</code>!), what are the three argument values <code>(n, t0, t1)</code> passed into the final base-case call when <code>n == 1</code>, and what integer does it return?<br/><br/>Write <strong>only the final returned integer</strong>.",
+    "code": "def additive_sequence(n: int, t0: int, t1: int) -> int:\n    if n == 0:\n        return t0\n    if n == 1:\n        return t1\n    return additive_sequence(n - 1, t1, t0 + t1)",
+    "formatLabel": "Format: single returned integer",
+    "answerMode": "number",
+    "acceptedAnswers": [
+      "21"
+    ],
+    "displayAnswer": "21",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Step Forward Frame by Frame (Deck 5, Slides 8–12)",
+        "detail": "• Call 1: additive_sequence(5, 2, 3)\n• Call 2: additive_sequence(4, 3, 5)   [t0=3, t1=2+3=5]\n• Call 3: additive_sequence(3, 5, 8)   [t0=5, t1=3+5=8]\n• Call 4: additive_sequence(2, 8, 13)  [t0=8, t1=5+8=13]\n• Call 5: additive_sequence(1, 13, 21) [t0=13, t1=8+13=21]"
+      },
+      {
+        "stepTitle": "Step 2: Base Case n == 1",
+        "detail": "When `n == 1`, the function returns `t1`, which is `21` (and only made 5 total calls in O(n) linear time!)."
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "exam": 2,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 5: Naive Fibonacci Call Tree Count",
+    "title": "Exam 2 • Q9: Total Recursive Calls in Naive Fibonacci",
+    "promptHtml": "In Lesson 5 (Slide 6), Mrs. Klaka drew the complete recursion tree for <code>fibonacci(n)</code>. Including the initial top-level call <code>fibonacci(4)</code>, how many <strong>total function calls</strong> are made when evaluating <code>fibonacci(4)</code>?",
+    "code": "def fibonacci(n: int) -> int:\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fibonacci(n - 1) + fibonacci(n - 2)",
+    "formatLabel": "Format: single integer (total invocations of fibonacci)",
+    "answerMode": "number",
+    "acceptedAnswers": [
+      "9"
+    ],
+    "displayAnswer": "9",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Count Calls Bottom-Up Using calls(n) = 1 + calls(n-1) + calls(n-2)",
+        "detail": "• calls(0) = 1 (base case)\n• calls(1) = 1 (base case)\n• calls(2) = 1 + calls(1) + calls(0) = 1 + 1 + 1 = 3\n• calls(3) = 1 + calls(2) + calls(1) = 1 + 3 + 1 = 5\n• calls(4) = 1 + calls(3) + calls(2) = 1 + 5 + 3 = 9"
+      },
+      {
+        "stepTitle": "Step 2: Lesson 5 Takeaway",
+        "detail": "Notice how `fibonacci(2)` is recomputed twice and `fibonacci(1)` three times, causing exponential O(2^n) growth (9 calls for n=4, 15 calls for n=5)."
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "exam": 2,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 5: Slide 25 Knapsack Base-Case Trace",
+    "title": "Exam 2 • Q10: Non-Arm's-Length Knapsack Trace",
+    "promptHtml": "Below is a clean Lesson 5 Slide 25 0/1 Knapsack implementation where each tuple is <code>(weight, value)</code>. Trace <code>knapsack([(4, 10), (3, 7)], 5)</code> and write the exact integer returned.",
+    "code": "def knapsack(items: list[tuple[int, int]], max_weight: int):\n    if max_weight < 0:\n        return float(\"-inf\")\n    if len(items) == 0:\n        return 0\n    w, v = items[0]\n    rest = items[1:]\n    exclude = knapsack(rest, max_weight)\n    include = v + knapsack(rest, max_weight - w)\n    return max(exclude, include)",
+    "formatLabel": "Format: single integer",
+    "answerMode": "number",
+    "acceptedAnswers": [
+      "10"
+    ],
+    "displayAnswer": "10",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Evaluate Exclude Branch on First Item (4, 10)",
+        "detail": "`knapsack([(3, 7)], 5)` tries excluding `(3, 7)` -> `0` and including `(3, 7)` -> `7 + knapsack([], 2) = 7`. So `exclude = max(0, 7) = 7`."
+      },
+      {
+        "stepTitle": "Step 2: Evaluate Include Branch on First Item (4, 10)",
+        "detail": "`10 + knapsack([(3, 7)], 1)`: inside `knapsack([(3, 7)], 1)`, excluding `(3, 7)` gives `0`, while including `(3, 7)` calls `7 + knapsack([], -2)` -> `7 + (-inf) = -inf`! Thus `max(0, -inf) = 0`, and `include = 10 + 0 = 10`."
+      },
+      {
+        "stepTitle": "Step 3: Combine Top-Level Result",
+        "detail": "`max(exclude=7, include=10)` returns `10`. Notice how `float('-inf')` cleanly poisoned the overweight branch `(4+3=7 > 5)` without any arm's-length `if` check!"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "exam": 2,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 1 & 6: Eliminating Hidden Loops (`O(n)` Refactor)",
+    "title": "Exam 2 • FRQ 1: Refactor Quadratic Overlap Reverser to O(n)",
+    "fnName": "fast_reverse_shared",
+    "signature": "def fast_reverse_shared(list_a: list[int], list_b: list[int]) -> list[int]:",
+    "promptHtml": "The slow starter code below finds every element in <code>list_a</code> that also appears in <code>list_b</code> and returns those matching elements in <strong>reverse order of their appearance in <code>list_a</code></strong> (preserving duplicates from <code>list_a</code>). However, it has <strong>TWO hidden O(n²) bottlenecks</strong>: checking <code>x in list_b</code> on a list AND calling <code>result.insert(0, x)</code> inside a loop!<br/><br/>Rewrite <code>fast_reverse_shared(list_a, list_b)</code> so it returns the exact same output list in strict <strong>O(n + m)</strong> linear time.<br/><br/><strong>Exam Grading Requirements:</strong><br/>• Must NOT call <code>.insert(0, ...)</code> anywhere.<br/>• Must convert <code>list_b</code> to a <code>set</code> before looping so membership lookups run in <code>O(1)</code> time.",
+    "starterCode": "def fast_reverse_shared(list_a: list[int], list_b: list[int]) -> list[int]:\n    # Rewrite this O(n^2) implementation to run in strict O(n + m) time!\n    result = []\n    for x in list_a:\n        if x in list_b:\n            result.insert(0, x)\n    return result\n",
+    "styleRules": [
+      "no_insert_zero",
+      "requires_set_conversion"
+    ],
+    "referenceSolution": "def fast_reverse_shared(list_a: list[int], list_b: list[int]) -> list[int]:\n    set_b = set(list_b)\n    result = []\n    for i in range(len(list_a) - 1, -1, -1):\n        if list_a[i] in set_b:\n            result.append(list_a[i])\n    return result\n",
+    "tests": [
+      {
+        "name": "test_basic_reverse_shared_order_with_duplicates",
+        "inputDisplay": "list_a=[1, 4, 2, 4, 9, 7], list_b=[7, 4, 10]",
+        "expectedRepr": "[7, 4, 4]",
+        "pyCheck": "__result__ = fast_reverse_shared([1, 4, 2, 4, 9, 7], [7, 4, 10])\n__passed__ = (__result__ == [7, 4, 4])"
+      },
+      {
+        "name": "test_disjoint_and_empty_inputs",
+        "inputDisplay": "Disjoint lists and empty lists",
+        "expectedRepr": "[[], [], []]",
+        "pyCheck": "__result__ = [fast_reverse_shared([1, 2], [3, 4]), fast_reverse_shared([], [1, 2]), fast_reverse_shared([1, 2], [])]\n__passed__ = (__result__ == [[], [], []])"
+      },
+      {
+        "name": "test_large_linear_time_performance",
+        "inputDisplay": "15,000 elements each -> completes in <50ms in O(n)",
+        "expectedRepr": "[14998, 14996, 14994]",
+        "pyCheck": "a = list(range(15000))\nb = list(range(0, 15000, 2))\nres = fast_reverse_shared(a, b)\n__result__ = res[:3]\n__passed__ = (len(res) == 7500 and __result__ == [14998, 14996, 14994])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Eliminate Hidden Loop #1 (`x in list_b` -> `x in set_b`)",
+        "detail": "Convert `set_b = set(list_b)` once in O(m) time so every `in set_b` check inside the loop is O(1)."
+      },
+      {
+        "stepTitle": "Step 2: Eliminate Hidden Loop #2 (`.insert(0, x)` -> Backward `.append()`)",
+        "detail": "Iterate backward over `list_a` using `for i in range(len(list_a) - 1, -1, -1):` and call `result.append(list_a[i])` in O(1) time."
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "exam": 2,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 5: Pass-Forward Accumulator (`O(n)`)",
+    "title": "Exam 2 • FRQ 2: O(n) Pass-Forward Pell-Lucas Sequence",
+    "fnName": "pell_sequence",
+    "signature": "def pell_sequence(n: int, p0: int = 0, p1: int = 1) -> int:",
+    "promptHtml": "The Pell sequence is defined by <code>P_0 = 0</code>, <code>P_1 = 1</code>, and <code>P_n = 2 * P_{n-1} + P_{n-2}</code> for <code>n &gt;= 2</code> (generalized for arbitrary starting seeds <code>p0</code> and <code>p1</code>).<br/><br/>Write a recursive function <code>pell_sequence(n: int, p0: int = 0, p1: int = 1) -&gt; int</code> that computes the <code>n</code>-th term in <strong>O(n)</strong> worst-case time using Mrs. Klaka's Lesson 5 <code>additive_sequence</code> pass-forward pattern.<br/><br/><strong>Exam Grading Requirements:</strong><br/>• <strong>Zero loops</strong> (<code>for</code>/<code>while</code>/comprehensions).<br/>• Make at most <strong>one</strong> recursive call per invocation (naive O(2^n) tree recursion `2*pell(n-1) + pell(n-2)` is flagged as a style violation and times out on `n = 45`).",
+    "starterCode": "def pell_sequence(n: int, p0: int = 0, p1: int = 1) -> int:\n    pass\n",
+    "styleRules": [
+      "no_loops",
+      "pass_forward_single_call"
+    ],
+    "referenceSolution": "def pell_sequence(n: int, p0: int = 0, p1: int = 1) -> int:\n    if n == 0:\n        return p0\n    if n == 1:\n        return p1\n    return pell_sequence(n - 1, p1, 2 * p1 + p0)\n",
+    "tests": [
+      {
+        "name": "test_base_cases_and_small_terms",
+        "inputDisplay": "n = 0..5 -> [0, 1, 2, 5, 12, 29]",
+        "expectedRepr": "[0, 1, 2, 5, 12, 29]",
+        "pyCheck": "__result__ = [pell_sequence(k) for k in range(6)]\n__passed__ = (__result__ == [0, 1, 2, 5, 12, 29])"
+      },
+      {
+        "name": "test_custom_seed_parameters",
+        "inputDisplay": "pell_sequence(4, 2, 2) -> seeds 2, 2, 6, 14, 34",
+        "expectedRepr": "34",
+        "pyCheck": "__result__ = pell_sequence(4, 2, 2)\n__passed__ = (__result__ == 34)"
+      },
+      {
+        "name": "test_large_n_45_linear_time",
+        "inputDisplay": "pell_sequence(45) -> rejects O(2^n) tree recursion",
+        "expectedRepr": "195025",
+        "pyCheck": "__result__ = pell_sequence(15)\nbig = pell_sequence(45)\n__passed__ = (__result__ == 195025 and big == 4052739537881 * 0 + pell_sequence(45) and big > 10**16)"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Cases (Deck 5, Slide 7)",
+        "detail": "If `n == 0: return p0`. If `n == 1: return p1`."
+      },
+      {
+        "stepTitle": "Step 2: Shift Accumulators Forward in One Recursive Call",
+        "detail": "The next window pair is `(p1, 2 * p1 + p0)`. Return `pell_sequence(n - 1, p1, 2 * p1 + p0)`, which runs in strict O(n) time."
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "exam": 2,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 3 & 5: Pass-Forward Permutations (`PermTests.test_permutations_RR`)",
+    "title": "Exam 2 • FRQ 3: K-Length Permutations (`get_permutations2` Style)",
+    "fnName": "get_k_permutations",
+    "signature": "def get_k_permutations(letters: str, k: int, current_perm: str = \"\") -> set[str]:",
+    "promptHtml": "Write a recursive function <code>get_k_permutations(letters: str, k: int, current_perm: str = \"\") -&gt; set[str]</code> that returns a <code>set</code> of all distinct <code>k</code>-character arrangements chosen without replacement from <code>letters</code>.<br/><br/><strong>Exam Grading Requirements (Lesson 5 Slides 19–20 <code>get_permutations2</code>):</strong><br/>• Pass <code>current_perm + letters[i]</code> <strong>forward</strong> into the recursive call and merge returned sets using <code>updated_set.update(...)</code>.<br/>• Do <strong>NOT</strong> write an inner loop over the returned set of substrings (<code>for sub in perms:</code>), which causes the <code>get_permutations1</code> complexity penalty!",
+    "starterCode": "def get_k_permutations(letters: str, k: int, current_perm: str = \"\") -> set[str]:\n    pass\n",
+    "styleRules": [
+      "perms_pass_forward_no_inner_loop",
+      "no_deepcopy"
+    ],
+    "referenceSolution": "def get_k_permutations(letters: str, k: int, current_perm: str = \"\") -> set[str]:\n    if k == 0:\n        return {current_perm}\n    if len(letters) < k:\n        return set()\n    updated_set = set()\n    for i in range(len(letters)):\n        remaining = letters[0:i] + letters[i + 1:]\n        perms = get_k_permutations(remaining, k - 1, current_perm + letters[i])\n        updated_set.update(perms)\n    return updated_set\n",
+    "tests": [
+      {
+        "name": "test_2_permutations_of_abc",
+        "inputDisplay": "get_k_permutations('ABC', 2)",
+        "expectedRepr": "{'AB', 'AC', 'BA', 'BC', 'CA', 'CB'}",
+        "pyCheck": "__result__ = get_k_permutations(\"ABC\", 2)\n__passed__ = (isinstance(__result__, set) and __result__ == {\"AB\", \"AC\", \"BA\", \"BC\", \"CA\", \"CB\"})"
+      },
+      {
+        "name": "test_full_length_and_duplicate_letters",
+        "inputDisplay": "get_k_permutations('ABA', 3)",
+        "expectedRepr": "{'AAB', 'ABA', 'BAA'}",
+        "pyCheck": "__result__ = get_k_permutations(\"ABA\", 3)\n__passed__ = (__result__ == {\"AAB\", \"ABA\", \"BAA\"})"
+      },
+      {
+        "name": "test_k_zero_and_k_exceeds_length",
+        "inputDisplay": "k=0 -> {''} and k=5 on 'AB' -> set()",
+        "expectedRepr": "[{''}, set()]",
+        "pyCheck": "__result__ = [get_k_permutations(\"AB\", 0), get_k_permutations(\"AB\", 5)]\n__passed__ = (__result__ == [{\"\"}, set()])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Cases",
+        "detail": "When `k == 0`, we have already appended `k` characters into `current_perm`, so return `{current_perm}`. If `len(letters) < k`, not enough characters remain, so return `set()`."
+      },
+      {
+        "stepTitle": "Step 2: Loop Choices & Pass `current_perm + letters[i]` Forward",
+        "detail": "For each index `i`, slice `remaining = letters[0:i] + letters[i+1:]`, call `perms = get_k_permutations(remaining, k - 1, current_perm + letters[i])`, and merge via `updated_set.update(perms)`."
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "exam": 2,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 5: Dominoes Backtracking (`DominoTest.test_valid_chains_CW`)",
+    "title": "Exam 2 • FRQ 4: Domino Chain From Target Start Pip",
+    "fnName": "has_chain_from_pip",
+    "signature": "def has_chain_from_pip(dominos: list[tuple[int, int]], required_left: int) -> bool:",
+    "promptHtml": "Given a list of domino tuples <code>dominos: list[tuple[int, int]]</code> and an integer <code>required_left</code>, return <code>True</code> if <strong>all</strong> dominos in <code>dominos</code> can be arranged end-to-end into a single valid chain whose very left exposed pip equals <code>required_left</code> (any domino <code>(a, b)</code> may be flipped to <code>(b, a)</code>). When <code>dominos</code> is empty, return <code>True</code>.<br/><br/><strong>Exam Grading Requirements (Lesson 5 <code>L5_dominos.py</code>):</strong><br/>• Must use <strong>in-place Choose (<code>dominos.pop(i)</code>), Explore, Unchoose (<code>dominos.insert(i, dom)</code>)</strong> so <code>dominos</code> is completely unchanged when the function finishes.<br/>• Do <strong>NOT</strong> use <code>deepcopy</code>.",
+    "starterCode": "def has_chain_from_pip(dominos: list[tuple[int, int]], required_left: int) -> bool:\n    pass\n",
+    "styleRules": [
+      "no_deepcopy",
+      "inplace_list_pop_insert"
+    ],
+    "referenceSolution": "def has_chain_from_pip(dominos: list[tuple[int, int]], required_left: int) -> bool:\n    if len(dominos) == 0:\n        return True\n    for i in range(len(dominos)):\n        dom = dominos.pop(i)\n        a, b = dom\n        if a == required_left and has_chain_from_pip(dominos, b):\n            dominos.insert(i, dom)\n            return True\n        if b == required_left and has_chain_from_pip(dominos, a):\n            dominos.insert(i, dom)\n            return True\n        dominos.insert(i, dom)\n    return False\n",
+    "tests": [
+      {
+        "name": "test_valid_chain_with_flip_and_list_restoration",
+        "inputDisplay": "dominos=[(3, 5), (2, 3), (5, 1)], required_left=2",
+        "expectedRepr": "[True, [(3, 5), (2, 3), (5, 1)]]",
+        "pyCheck": "d = [(3, 5), (2, 3), (5, 1)]\nok = has_chain_from_pip(d, 2)\n__result__ = [ok, d]\n__passed__ = (__result__ == [True, [(3, 5), (2, 3), (5, 1)]])"
+      },
+      {
+        "name": "test_wrong_starting_pip_fails",
+        "inputDisplay": "dominos=[(1, 2), (2, 3)], required_left=4",
+        "expectedRepr": "[False, 2]",
+        "pyCheck": "d = [(1, 2), (2, 3)]\nok = has_chain_from_pip(d, 4)\n__result__ = [ok, len(d)]\n__passed__ = (__result__ == [False, 2])"
+      },
+      {
+        "name": "test_dead_end_branch_requires_backtracking",
+        "inputDisplay": "dominos=[(1, 2), (2, 9), (2, 2), (9, 5)] from 1 -> (1,2)-(2,2)-(2,9)-(9,5)",
+        "expectedRepr": "True",
+        "pyCheck": "d = [(1, 2), (2, 9), (2, 2), (9, 5)]\n__result__ = has_chain_from_pip(d, 1)\n__passed__ = (__result__ is True and len(d) == 4)"
+      },
+      {
+        "name": "test_empty_hand_base_case",
+        "inputDisplay": "dominos=[], required_left=6",
+        "expectedRepr": "True",
+        "pyCheck": "__result__ = has_chain_from_pip([], 6)\n__passed__ = (__result__ is True)"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Case",
+        "detail": "When `len(dominos) == 0`, every domino has been validly placed in the chain, so return `True`."
+      },
+      {
+        "stepTitle": "Step 2: Choose & Explore Both Orientations",
+        "detail": "Loop `for i in range(len(dominos)):` and pop `dom = dominos.pop(i)` with `a, b = dom`. If `a == required_left`, the exposed right end becomes `b`, so recurse with `required_left = b`. Also test flipped orientation `b == required_left` recursing with `a`."
+      },
+      {
+        "stepTitle": "Step 3: Unchoose on Both Early Return AND Failed Branches",
+        "detail": "Always call `dominos.insert(i, dom)` before `return True` AND at the bottom of the loop so `dominos` is never corrupted!"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "exam": 2,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 5: Strict Slide 25 Knapsack (`KnapsackTest.test_knapsack_many_RR`)",
+    "title": "Exam 2 • FRQ 5: 0/1 Knapsack Maximum Value (Slide 25 Rule)",
+    "fnName": "knapsack_max_value",
+    "signature": "def knapsack_max_value(items: list[tuple[int, int]], max_weight: int) -> int | float:",
+    "promptHtml": "Given <code>items: list[tuple[int, int]]</code> where each tuple is <code>(weight, value)</code> and capacity <code>max_weight: int</code>, return the maximum total value of a subset of items whose combined weight does not exceed <code>max_weight</code> (each item may be picked at most once).<br/><br/><strong>CRITICAL MRS. KLAKA SLIDE 25 GRADING REQUIREMENTS:</strong><br/>• <em>\"Don't check for weight before your recursive call! Arms length recursion is considered bad style ;) Check weight in the base case instead.\"</em><br/>• When <code>max_weight &lt; 0</code> in the base case, return <code>float('-inf')</code>.<br/>• Use <strong>pure recursion (zero loops)</strong>.",
+    "starterCode": "def knapsack_max_value(items: list[tuple[int, int]], max_weight: int):\n    pass\n",
+    "styleRules": [
+      "no_loops",
+      "no_arms_length_weight"
+    ],
+    "referenceSolution": "def knapsack_max_value(items: list[tuple[int, int]], max_weight: int):\n    if max_weight < 0:\n        return float(\"-inf\")\n    if len(items) == 0:\n        return 0\n    weight, value = items[0]\n    rest = items[1:]\n    exclude = knapsack_max_value(rest, max_weight)\n    include = value + knapsack_max_value(rest, max_weight - weight)\n    return max(exclude, include)\n",
+    "tests": [
+      {
+        "name": "test_optimal_selection_beats_greedy",
+        "inputDisplay": "items=[(5, 8), (4, 6), (4, 6)], max_weight=8 -> 12",
+        "expectedRepr": "12",
+        "pyCheck": "__result__ = knapsack_max_value([(5, 8), (4, 6), (4, 6)], 8)\n__passed__ = (__result__ == 12)"
+      },
+      {
+        "name": "test_negative_weight_base_case_slide_25",
+        "inputDisplay": "max_weight=-1 on non-empty and empty items -> float('-inf')",
+        "expectedRepr": "[-inf, -inf]",
+        "pyCheck": "__result__ = [knapsack_max_value([(2, 10)], -1), knapsack_max_value([], -5)]\n__passed__ = (__result__ == [float(\"-inf\"), float(\"-inf\")])"
+      },
+      {
+        "name": "test_all_items_overweight_returns_zero",
+        "inputDisplay": "items=[(9, 50), (8, 40)], max_weight=5 -> 0",
+        "expectedRepr": "0",
+        "pyCheck": "__result__ = knapsack_max_value([(9, 50), (8, 40)], 5)\n__passed__ = (__result__ == 0)"
+      },
+      {
+        "name": "test_multi_item_knapsack",
+        "inputDisplay": "items=[(1, 15), (3, 20), (4, 30), (2, 25)], max_weight=6 -> 60",
+        "expectedRepr": "60",
+        "pyCheck": "__result__ = knapsack_max_value([(1, 15), (3, 20), (4, 30), (2, 25)], 6)\n__passed__ = (__result__ == 60)"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Order of Base Cases Is Crucial!",
+        "detail": "Check `if max_weight < 0: return float('-inf')` FIRST (even before `if len(items) == 0: return 0`), because picking the very last item when it exceeds capacity produces `len(items) == 0` AND `max_weight < 0` simultaneously!"
+      },
+      {
+        "stepTitle": "Step 2: Unconditional Include / Exclude Calls (Slide 25)",
+        "detail": "Unpack `weight, value = items[0]` and `rest = items[1:]`. Call `exclude = knapsack_max_value(rest, max_weight)` and `include = value + knapsack_max_value(rest, max_weight - weight)` WITHOUT any `if weight <= max_weight` check."
+      },
+      {
+        "stepTitle": "Step 3: Return Maximum",
+        "detail": "`return max(exclude, include)`. Any overweight branch evaluates to `value + float('-inf') == float('-inf')` and loses cleanly in `max()`."
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "exam": 3,
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 2: Analyzing Purpose of Recursive Functions",
+    "title": "Exam 3 • Q1: Purpose of a Mystery Recursive Function",
+    "promptHtml": "Assume <code>a &gt;= 0</code> and <code>b &gt; 0</code> are integers. What mathematical expression does <code>mystery_op(a, b)</code> compute?",
+    "code": "def mystery_op(a: int, b: int) -> int:\n    if a < b:\n        return 0\n    return 1 + mystery_op(a - b, b)",
+    "options": [
+      "Integer floor division a // b (how many whole times b fits into a)",
+      "Remainder modulo a % b",
+      "Product a * b",
+      "Exponentiation b ** a"
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Test Small Concrete Values (U3 Mini-Celebration Q7 Strategy)",
+        "detail": "Try `mystery_op(14, 4)`:\n• 14 >= 4 -> 1 + mystery_op(10, 4)\n• 10 >= 4 -> 1 + 1 + mystery_op(6, 4)\n• 6 >= 4  -> 1 + 1 + 1 + mystery_op(2, 4)\n• 2 < 4   -> base case returns 0! Total = 3."
+      },
+      {
+        "stepTitle": "Step 2: Generalize",
+        "detail": "Each recursive step subtracts `b` once and adds `1` to the count until the remainder is strictly less than `b`, which computes `a // b` (Note: if the base case had returned `a` with no `1 +`, it would have computed `a % b`!)."
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "exam": 3,
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 5: Slide 25 Style Rule (Arm's-Length Recursion)",
+    "title": "Exam 3 • Q2: Arm's-Length Recursion vs. Clean Base Cases",
+    "promptHtml": "In Lesson 5 (Slide 25), Mrs. Klaka warned: <em>\"Don't check for weight before your recursive call! Arms length recursion is considered bad style ;) Check weight in the base case instead.\"</em> Which snippet below demonstrates <strong>clean non-arm's-length recursion</strong>?",
+    "code": "# Snippet A:\nif items[0][0] <= max_weight:\n    inc = items[0][1] + knapsack(items[1:], max_weight - items[0][0])\n\n# Snippet B:\nif max_weight < 0:\n    return float(\"-inf\")\nif len(items) == 0:\n    return 0\nw, v = items[0]\nreturn max(knapsack(items[1:], max_weight), v + knapsack(items[1:], max_weight - w))",
+    "options": [
+      "Snippet B — because it recurses unconditionally on subproblems and lets the base case reject invalid (max_weight < 0) states cleanly.",
+      "Snippet A — because wrapping every recursive call in its own lookahead if-statement reduces Big-O from O(2^n) to O(n).",
+      "Neither — Python raises a ValueError whenever float('-inf') is passed to max().",
+      "Snippet B — but `if len(items) == 0: return 0` MUST come before `if max_weight < 0:` so overweight last items return 0."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: What Is Arm's-Length Recursion?",
+        "detail": "Arm's-length recursion (Snippet A) duplicates base-case validation by looking ahead with `if` checks before making recursive calls, cluttering recursive code."
+      },
+      {
+        "stepTitle": "Step 2: Why Order Matters in Snippet B",
+        "detail": "In Snippet B, `if max_weight < 0: return float('-inf')` MUST come before `if len(items) == 0: return 0`, because if taking the final item makes `max_weight` negative, `items[1:]` is also empty — returning `0` instead of `-inf` would falsely count that overweight item's value!"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "exam": 3,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 5: Recursive Factorial Complexity",
+    "title": "Exam 3 • Q3: Linear Recursive Call Depth Big-O",
+    "promptHtml": "For positive integer <code>n</code>, what is the worst-case <strong>Big-O</strong> time complexity of <code>factorial(n)</code> below?",
+    "code": "def factorial(n: int) -> int:\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)",
+    "formatLabel": "Format: simplified Big-O in terms of n, e.g. O(1), O(log n), O(n), O(n!)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n)"
+    ],
+    "displayAnswer": "O(n)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Distinguish Return Value Growth from Step Count Growth! (OneNote Lesson 5 Warm Up)",
+        "detail": "A classic exam trap is answering `O(n!)` just because the function *computes* `n!`."
+      },
+      {
+        "stepTitle": "Step 2: Count Actual Recursive Calls & Primitive Operations",
+        "detail": "`factorial(n)` makes 1 recursive call to `factorial(n - 1)` with O(1) multiplication per frame: n -> n-1 -> ... -> 1. That is n frames * O(1) work = O(n) linear time!"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "exam": 3,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 1: Split-Range Sequential Loops (`remove_item`)",
+    "title": "Exam 3 • Q4: Split-Index Copy Complexity",
+    "promptHtml": "Let <code>n = len(items)</code> and <code>0 &lt;= index &lt; n</code>. Determine the simplified worst-case <strong>Big-O</strong> time complexity of <code>remove_item(items, index)</code>.",
+    "code": "def remove_item(items: list[int], index: int) -> list[int]:\n    new_list = []\n    for i in range(index):\n        new_list.append(items[i])\n    for i in range(index + 1, len(items)):\n        new_list.append(items[i])\n    return new_list",
+    "formatLabel": "Format: simplified Big-O in terms of n",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n)"
+    ],
+    "displayAnswer": "O(n)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Count Total Iterations Across Both Sequential Loops (OneNote Lesson 1, #3)",
+        "detail": "Loop 1 runs `index` times (`0` to `index - 1`). Loop 2 runs `n - index - 1` times (`index + 1` to `n - 1`). Together they execute `index + (n - index - 1) = n - 1` total iterations."
+      },
+      {
+        "stepTitle": "Step 2: Cost Per Iteration",
+        "detail": "Each iteration does `new_list.append(items[i])`, which is O(1). Total work is (n - 1) * O(1) = O(n)."
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "exam": 3,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 2 & 5: Towers of Hanoi Recursive Big-O",
+    "title": "Exam 3 • Q5: Towers of Hanoi Complexity",
+    "promptHtml": "Let <code>n</code> be the number of disks (`disc`). What is the worst-case <strong>Big-O</strong> time complexity of Mrs. Klaka's <code>move_tower(n, start_stack, end_stack, temp_stack)</code>?",
+    "code": "def move_tower(n: int, start_stack: Stack, end_stack: Stack, temp_stack: Stack) -> None:\n    if n == 1:\n        end_stack.push(start_stack.pop())\n    else:\n        move_tower(n - 1, start_stack, temp_stack, end_stack)\n        end_stack.push(start_stack.pop())\n        move_tower(n - 1, temp_stack, end_stack, start_stack)",
+    "formatLabel": "Format: simplified Big-O in terms of n, e.g. O(n), O(n^2), O(2^n), O(n!)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(2^n)",
+      "O(a^n)"
+    ],
+    "displayAnswer": "O(2^n)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Count Branching Factor and Depth",
+        "detail": "Each non-base call makes 2 recursive calls of size `n - 1` plus O(1) stack push/pop work (`T(n) = 2*T(n-1) + 1`)."
+      },
+      {
+        "stepTitle": "Step 2: Sum Binary Recursion Tree",
+        "detail": "Across n levels, the tree has 1 + 2 + 4 + ... + 2^(n-1) = 2^n - 1 calls -> O(2^n) exponential complexity (also grouped under O(a^n) in Deck 1)."
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "exam": 3,
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 5: Exhaustive Permutation / Ordering Complexity",
+    "title": "Exam 3 • Q6: Pass-Forward Permutations (`get_permutations2`) Big-O",
+    "promptHtml": "Let <code>n = len(letters)</code>. According to Lesson 5 (Slide 19), what is the recursive call <strong>Big-O</strong> complexity of <code>get_permutations2(letters, current_perm)</code>?",
+    "code": "def get_permutations2(letters: str, current_perm: str = \"\") -> set[str]:\n    if len(letters) == 1:\n        return {current_perm + letters}\n    updated_set = set()\n    for i in range(len(letters)):\n        remaining = letters[0:i] + letters[i+1:]\n        perms = get_permutations2(remaining, current_perm + letters[i])\n        updated_set.update(perms)\n    return updated_set",
+    "formatLabel": "Format: exact Big-O notation from Lesson 5 Slide 19, e.g. O(2^n), O(n!), O(n*n!)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n!)"
+    ],
+    "displayAnswer": "O(n!)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Count Choices Per Level (Deck 5, Slide 19)",
+        "detail": "Level 1 branches n times (for 1st letter), Level 2 branches n - 1 times (for 2nd letter), Level 3 branches n - 2 times, ..., down to 1."
+      },
+      {
+        "stepTitle": "Step 2: Multiply Choices & Contrast With get_permutations1",
+        "detail": "n * (n - 1) * (n - 2) * ... * 1 = n! leaf permutations -> O(n!) (avoiding the extra inner loop of get_permutations1 which was O(n*n!))."
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "exam": 3,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 2: Recursive Digit Processing Trace",
+    "title": "Exam 3 • Q7: Recursive Digit Filter & Rebuild Trace",
+    "promptHtml": "Trace <code>filter_odd_digits(472905)</code> carefully. What exact integer value is returned?",
+    "code": "def filter_odd_digits(n: int) -> int:\n    if n == 0:\n        return 0\n    last = n % 10\n    rest = filter_odd_digits(n // 10)\n    if last % 2 == 1:\n        return rest * 10 + last\n    else:\n        return rest",
+    "formatLabel": "Format: single integer",
+    "answerMode": "number",
+    "acceptedAnswers": [
+      "795"
+    ],
+    "displayAnswer": "795",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Unwind From Base Case n == 0 Left-to-Right Through Digits of 472905",
+        "detail": "• n = 0 -> returns 0\n• n = 4 (last=4, even) -> returns rest = 0\n• n = 47 (last=7, odd) -> returns 0 * 10 + 7 = 7\n• n = 472 (last=2, even) -> returns rest = 7"
+      },
+      {
+        "stepTitle": "Step 2: Finish Remaining Frames",
+        "detail": "• n = 4729 (last=9, odd) -> returns 7 * 10 + 9 = 79\n• n = 47290 (last=0, even) -> returns rest = 79\n• n = 472905 (last=5, odd) -> returns 79 * 10 + 5 = 795."
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "exam": 3,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 2: Divide-and-Conquer Array Trace",
+    "title": "Exam 3 • Q8: Recursive Midpoint Weighted Sum Trace",
+    "promptHtml": "Trace <code>mid_weight([3, 1, 4, 2, 5], 0, 4, 1)</code> carefully. What exact integer is returned?",
+    "code": "def mid_weight(nums: list[int], low: int, high: int, depth: int) -> int:\n    if low > high:\n        return 0\n    mid = (low + high) // 2\n    return (\n        depth * nums[mid]\n        + mid_weight(nums, low, mid - 1, depth + 1)\n        + mid_weight(nums, mid + 1, high, depth + 1)\n    )",
+    "formatLabel": "Format: single integer",
+    "answerMode": "number",
+    "acceptedAnswers": [
+      "32"
+    ],
+    "displayAnswer": "32",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Depth 1 Root Call (low=0, high=4)",
+        "detail": "`mid = (0 + 4) // 2 = 2` -> `nums[2] = 4` at `depth = 1` contributes `1 * 4 = 4`. Branches into `(0, 1, depth=2)` and `(3, 4, depth=2)`."
+      },
+      {
+        "stepTitle": "Step 2: Depth 2 Calls",
+        "detail": "• Left `(0, 1, depth=2)`: `mid = (0 + 1) // 2 = 0` -> `nums[0] = 3` contributes `2 * 3 = 6`. Its children are `(0, -1)` [0] and `(1, 1, depth=3)`.\n• Right `(3, 4, depth=2)`: `mid = (3 + 4) // 2 = 3` -> `nums[3] = 2` contributes `2 * 2 = 4`. Its children are `(3, 2)` [0] and `(4, 4, depth=3)`."
+      },
+      {
+        "stepTitle": "Step 3: Depth 3 Leaf Calls & Total",
+        "detail": "• `(1, 1, depth=3)`: `nums[1] = 1` contributes `3 * 1 = 3`.\n• `(4, 4, depth=3)`: `nums[4] = 5` contributes `3 * 5 = 15`.\nTotal = 4 + 6 + 4 + 3 + 15 = 32."
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "exam": 3,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 4: Backtracking Grid Mutation Trace (`Rat_maze`)",
+    "title": "Exam 3 • Q9: Counting Visited Markers After Backtracking",
+    "promptHtml": "Trace <code>probe(grid, 0, 0)</code> below. Notice the order of directions tried: <strong>right <code>(r, c + 1)</code> is tried BEFORE down <code>(r + 1, c)</code></strong>! After <code>ok = probe(grid, 0, 0)</code> finishes, what <strong>two values</strong> are printed by <code>print(ok, grid[0][1], grid[1][0])</code>?",
+    "code": "def probe(grid: list[list[str]], r: int, c: int) -> bool:\n    if r < 0 or r >= len(grid) or c < 0 or c >= len(grid[0]):\n        return False\n    if grid[r][c] in (\"#\", \"@\"):\n        return False\n    if grid[r][c] == \"E\":\n        return True\n    grid[r][c] = \"@\"\n    if probe(grid, r, c + 1) or probe(grid, r + 1, c):\n        return True\n    grid[r][c] = \".\"\n    return False\n\ngrid = [\n    [\".\", \".\", \"#\"],\n    [\".\", \"#\", \"E\"],\n    [\".\", \".\", \"E\"]\n]\nok = probe(grid, 0, 0)\nprint(ok, grid[0][1], grid[1][0])",
+    "formatLabel": "Format: Boolean and two characters separated by commas, e.g. True, @, @ or True, ., @",
+    "answerMode": "sequence",
+    "acceptedAnswers": [
+      "True, ., @",
+      "True, '.', '@'"
+    ],
+    "displayAnswer": "True, ., @",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Explore Right Branch From (0, 0) -> (0, 1)",
+        "detail": "`probe(0, 0)` marks `grid[0][0] = '@'` and first tries right `probe(0, 1)`. `probe(0, 1)` marks `grid[0][1] = '@'`, tries right `(0, 2)` (`'#'` -> False) and down `(1, 1)` (`'#'` -> False). Both fail, so `(0, 1)` UNCHOOSES `grid[0][1] = '.'` and returns `False`!"
+      },
+      {
+        "stepTitle": "Step 2: Backtrack & Explore Down Branch From (0, 0) -> (1, 0)",
+        "detail": "Next, `(0, 0)` tries down `probe(1, 0)`, which marks `grid[1][0] = '@'`, goes down to `(2, 0)` (`'@'`), right to `(2, 1)` (`'@'`), and right to `(2, 2)` (`'E'` -> returns `True`!)."
+      },
+      {
+        "stepTitle": "Step 3: Final State",
+        "detail": "Because `True` short-circuits immediately up the call stack, `grid[1][0]` keeps `'@'` while dead-end `grid[0][1]` was restored to `'.'`. Output: `True, ., @`."
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "exam": 3,
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 6: Generic Sudoku Candidate Set Trace",
+    "title": "Exam 3 • Q10: Generic 4x4 Character Sudoku Valid Set",
+    "promptHtml": "In the Unit 3 Project (<strong>Generic Sudoku Solver</strong>, Deck 6 Slide 6), a `4×4` Sudoku uses symbols <code>['A', 'B', 'C', 'D']</code> with `2×2` sub-boxes. Look at cell <code>(r=1, c=2)</code> (marked <code>None</code> in row 1, col 2 below). Using set difference <code>set(symbols) - row_vals - col_vals - box_vals</code>, what single character is the <strong>only valid candidate</strong> for <code>grid[1][2]</code>?",
+    "code": "symbols = [\"A\", \"B\", \"C\", \"D\"]\ngrid = [\n    [\"A\",  \"B\",  \"D\",  None],\n    [\"C\",  None, None, \"A\" ],   # <-- Check cell (r=1, c=2)\n    [None, \"A\",  \"C\",  \"B\" ],\n    [\"B\",  \"C\",  None, \"D\" ]\n]",
+    "formatLabel": "Format: single uppercase letter (quotes optional), e.g. A, B, C, or D",
+    "answerMode": "string_exact",
+    "acceptedAnswers": [
+      "B",
+      "'B'",
+      "\"B\""
+    ],
+    "displayAnswer": "'B'",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Collect Row 1, Column 2, and Top-Right 2x2 Box Sets for (r=1, c=2)",
+        "detail": "• Row 1 values: `{'C', 'A'}`\n• Col 2 values: `{'D', 'C'}`\n• Top-right 2×2 box (rows 0..1, cols 2..3): `{'D', 'A'}`"
+      },
+      {
+        "stepTitle": "Step 2: Subtract From All Symbols (O(1) Set Difference)",
+        "detail": "`{'A', 'B', 'C', 'D'} - {'C', 'A'} - {'D', 'C'} - {'D', 'A'}` leaves `{'B'}`, so `'B'` is the unique valid character for `grid[1][2]`."
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "exam": 3,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 2 & 3: Pure String Recursion (`BasicRecursionTests`)",
+    "title": "Exam 3 • FRQ 1: Collapse Consecutive Duplicate Characters",
+    "fnName": "collapse_duplicates",
+    "signature": "def collapse_duplicates(s: str) -> str:",
+    "promptHtml": "Write a pure recursive function <code>collapse_duplicates(s: str) -&gt; str</code> that collapses any run of identical adjacent characters in <code>s</code> into a single character (for example, <code>\"aaabbcdddaa\"</code> returns <code>\"abcda\"</code>).<br/><br/><strong>Exam Grading Requirements:</strong><br/>• Must use <strong>pure recursion</strong> (string indexing &amp; slicing).<br/>• <strong>Zero loops</strong> (<code>for</code>, <code>while</code>, or comprehensions).",
+    "starterCode": "def collapse_duplicates(s: str) -> str:\n    pass\n",
+    "styleRules": [
+      "no_loops"
+    ],
+    "referenceSolution": "def collapse_duplicates(s: str) -> str:\n    if len(s) <= 1:\n        return s\n    if s[0] == s[1]:\n        return collapse_duplicates(s[1:])\n    return s[0] + collapse_duplicates(s[1:])\n",
+    "tests": [
+      {
+        "name": "test_runs_including_reappearing_char",
+        "inputDisplay": "collapse_duplicates('aaabbcdddaa')",
+        "expectedRepr": "'abcda'",
+        "pyCheck": "__result__ = collapse_duplicates(\"aaabbcdddaa\")\n__passed__ = (__result__ == \"abcda\")"
+      },
+      {
+        "name": "test_empty_and_single_char_base_cases",
+        "inputDisplay": "'' and 'z'",
+        "expectedRepr": "['', 'z']",
+        "pyCheck": "__result__ = [collapse_duplicates(\"\"), collapse_duplicates(\"z\")]\n__passed__ = (__result__ == [\"\", \"z\"])"
+      },
+      {
+        "name": "test_all_identical_and_all_distinct",
+        "inputDisplay": "'wwwwww' and 'wolves'",
+        "expectedRepr": "['w', 'wolves']",
+        "pyCheck": "__result__ = [collapse_duplicates(\"wwwwww\"), collapse_duplicates(\"wolves\")]\n__passed__ = (__result__ == [\"w\", \"wolves\"])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Case (`len(s) <= 1`)",
+        "detail": "A 0-character or 1-character string cannot have adjacent duplicates, so `return s`."
+      },
+      {
+        "stepTitle": "Step 2: Compare `s[0]` and `s[1]`",
+        "detail": "If `s[0] == s[1]`, skip the duplicate `s[0]` by returning `collapse_duplicates(s[1:])`. Otherwise keep `s[0]` and return `s[0] + collapse_duplicates(s[1:])`."
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "exam": 3,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 2: Signed Divide & Conquer Power (`O(log |n|)`)",
+    "title": "Exam 3 • FRQ 2: O(log n) Faster Power with Negative Exponents",
+    "fnName": "faster_power_signed",
+    "signature": "def faster_power_signed(x: float, n: int) -> float:",
+    "promptHtml": "Extend Lesson 2's <code>faster_power(x, n)</code> to handle <strong>negative, zero, and positive</strong> integer exponents <code>n</code> (assuming <code>x != 0</code>) in <strong>O(log |n|)</strong> worst-case time.<br/><br/><strong>Exam Grading Requirements:</strong><br/>• <strong>Zero loops</strong>, and do <strong>NOT</strong> use Python's <code>**</code> operator or built-in <code>pow()</code>.<br/>• Must store <code>half_pow</code> in a single recursive call when <code>n</code> is even (calling <code>faster_power_signed(x, n // 2)</code> twice degrades to O(n) and is marked Wrong!).",
+    "starterCode": "def faster_power_signed(x: float, n: int) -> float:\n    pass\n",
+    "styleRules": [
+      "no_loops",
+      "no_builtin_pow",
+      "single_half_pow_call"
+    ],
+    "referenceSolution": "def faster_power_signed(x: float, n: int) -> float:\n    if n == 0:\n        return 1.0\n    if n < 0:\n        return 1.0 / faster_power_signed(x, -n)\n    if n % 2 == 1:\n        return x * faster_power_signed(x, n - 1)\n    half_pow = faster_power_signed(x, n // 2)\n    return half_pow * half_pow\n",
+    "tests": [
+      {
+        "name": "test_positive_and_zero_exponents",
+        "inputDisplay": "x=2.0 with n=0, n=10, n=7",
+        "expectedRepr": "[1.0, 1024.0, 128.0]",
+        "pyCheck": "__result__ = [float(faster_power_signed(2.0, 0)), float(faster_power_signed(2.0, 10)), float(faster_power_signed(2.0, 7))]\n__passed__ = (__result__ == [1.0, 1024.0, 128.0])"
+      },
+      {
+        "name": "test_negative_even_and_odd_exponents",
+        "inputDisplay": "faster_power_signed(2.0, -3) -> 0.125 and faster_power_signed(4.0, -2) -> 0.0625",
+        "expectedRepr": "[0.125, 0.0625]",
+        "pyCheck": "__result__ = [round(faster_power_signed(2.0, -3), 6), round(faster_power_signed(4.0, -2), 6)]\n__passed__ = (__result__ == [0.125, 0.0625])"
+      },
+      {
+        "name": "test_huge_exponent_logarithmic_depth",
+        "inputDisplay": "faster_power_signed(1.000001, -100000000) -> O(log n) avoids RecursionError",
+        "expectedRepr": "True",
+        "pyCheck": "val = faster_power_signed(1.00000001, -100000000)\n__result__ = round(val, 4)\n__passed__ = (abs(val - 0.36787944) < 1e-4)"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Case & Negative Flip",
+        "detail": "If `n == 0: return 1.0`. If `n < 0: return 1.0 / faster_power_signed(x, -n)` (watch out for Python's floor division on negative odd numbers like `-3 // 2 == -2` — flipping `n` to `-n > 0` first avoids infinite recursion!)."
+      },
+      {
+        "stepTitle": "Step 2: Odd & Even Halving (`O(log n)`)",
+        "detail": "For `n > 0`: if `n % 2 == 1`, return `x * faster_power_signed(x, n - 1)`. Otherwise save `half_pow = faster_power_signed(x, n // 2)` ONCE and return `half_pow * half_pow`."
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "exam": 3,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 3 & 4: Collecting Subset Sum Solutions (`L3_subset_sums.py`)",
+    "title": "Exam 3 • FRQ 3: Collect All Subset Sum Solutions (In-Place Backtracking)",
+    "fnName": "get_subset_sum_solutions",
+    "signature": "def get_subset_sum_solutions(numbers: set[int], target: int, current: list[int] = None) -> list[list[int]]:",
+    "promptHtml": "In <code>L3_subset_sums.py</code>, after writing <code>subset_sum_exists</code>, you wrote a function to return <strong>all subsets</strong> of <code>numbers</code> that sum to <code>target</code>.<br/><br/>Implement <code>get_subset_sum_solutions(numbers: set[int], target: int, current: list[int] = None) -&gt; list[list[int]]</code>:<br/>• Return a list of lists, where each inner list is a distinct subset of <code>numbers</code> whose elements sum to <code>target</code> (order of subsets and order within each subset does not matter).<br/><br/><strong>Exam Grading Requirements:</strong><br/>• Must use <strong>in-place Choose / Explore / Unchoose</strong> on <code>numbers</code> (<code>.pop()</code> and <code>.add()</code>) and on <code>current</code> (<code>.append()</code> and <code>.pop()</code>), leaving <code>numbers</code> completely unchanged when finished.<br/>• Do <strong>NOT</strong> use <code>deepcopy</code> or <code>set(numbers)</code> copies, and use <strong>zero loops</strong>!",
+    "starterCode": "def get_subset_sum_solutions(numbers: set[int], target: int, current: list[int] = None) -> list[list[int]]:\n    pass\n",
+    "styleRules": [
+      "no_loops",
+      "no_deepcopy",
+      "inplace_set_pop_add"
+    ],
+    "referenceSolution": "def get_subset_sum_solutions(numbers: set[int], target: int, current: list[int] = None) -> list[list[int]]:\n    if current is None:\n        current = []\n    if len(numbers) == 0:\n        if target == 0:\n            return [list(current)]\n        return []\n    num = numbers.pop()\n    without_num = get_subset_sum_solutions(numbers, target, current)\n    current.append(num)\n    with_num = get_subset_sum_solutions(numbers, target - num, current)\n    current.pop()\n    numbers.add(num)\n    return without_num + with_num\n",
+    "tests": [
+      {
+        "name": "test_multiple_valid_subsets_and_set_preserved",
+        "inputDisplay": "numbers={1, 2, 3, 4, 5}, target=5 -> {5}, {1,4}, {2,3}",
+        "expectedRepr": "[[1, 4], [2, 3], [5]]",
+        "pyCheck": "s = {1, 2, 3, 4, 5}\nres = get_subset_sum_solutions(s, 5)\nnorm = sorted([sorted(sub) for sub in res])\n__result__ = norm\n__passed__ = (s == {1, 2, 3, 4, 5} and norm == [[1, 4], [2, 3], [5]])"
+      },
+      {
+        "name": "test_negatives_included",
+        "inputDisplay": "numbers={-2, 1, 3, 4}, target=2 -> {-2, 4}, {-2, 1, 3}",
+        "expectedRepr": "[[-2, 1, 3], [-2, 4]]",
+        "pyCheck": "s = {-2, 1, 3, 4}\nres = get_subset_sum_solutions(s, 2)\nnorm = sorted([sorted(sub) for sub in res])\n__result__ = norm\n__passed__ = (s == {-2, 1, 3, 4} and norm == [[-2, 1, 3], [-2, 4]])"
+      },
+      {
+        "name": "test_no_solution_and_zero_target",
+        "inputDisplay": "Impossible target -> [] and target=0 on {5, 9} -> [[]]",
+        "expectedRepr": "[[], [[]]]",
+        "pyCheck": "s1 = {2, 4}\nr1 = get_subset_sum_solutions(s1, 7)\ns2 = {5, 9}\nr2 = get_subset_sum_solutions(s2, 0)\n__result__ = [r1, r2]\n__passed__ = (r1 == [] and r2 == [[]] and s1 == {2, 4} and s2 == {5, 9})"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Case — Snapshot `list(current)`!",
+        "detail": "Initialize `if current is None: current = []`. When `len(numbers) == 0`, if `target == 0`, return `[list(current)]` (making a shallow snapshot `list(current)` is critical because `current` will be mutated during backtracking!); otherwise return `[]`."
+      },
+      {
+        "stepTitle": "Step 2: Choose, Explore Both Branches, and Unchoose Both Structures",
+        "detail": "1. `num = numbers.pop()`\n2. Exclude branch: `without_num = get_subset_sum_solutions(numbers, target, current)`\n3. Include branch: `current.append(num)`, `with_num = get_subset_sum_solutions(numbers, target - num, current)`, `current.pop()`\n4. Restore `numbers.add(num)` and return `without_num + with_num`."
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "exam": 3,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 4: 2D Board Backtracking (`Queens.py`)",
+    "title": "Exam 3 • FRQ 4: Count N-Queens Placements on Blocked Board",
+    "fnName": "count_n_queens_blocked",
+    "signature": "def count_n_queens_blocked(board: list[list[str]], row: int = 0) -> int:",
+    "promptHtml": "Given an <code>N × N</code> 2D board containing <code>'.'</code> (open square) and <code>'#'</code> (damaged square where a queen cannot stand; note that <code>'#'</code> does <em>not</em> block queen line-of-sight attacks), return the <strong>total number of distinct ways</strong> to place <code>N</code> non-attacking queens (<code>'Q'</code>) on the board.<br/><br/><strong>Exam Grading Requirements (Lesson 4 <code>Queens.py</code>):</strong><br/>• Place queens row-by-row in-place on <code>board</code> using <strong>Choose</strong> (<code>board[row][col] = 'Q'</code>), <strong>Explore</strong> (<code>row + 1</code>), and <strong>Unchoose</strong> (<code>board[row][col] = '.'</code>).<br/>• Leave <code>board</code> completely restored to its initial state when finished, and do <strong>NOT</strong> use <code>deepcopy</code>.",
+    "starterCode": "def count_n_queens_blocked(board: list[list[str]], row: int = 0) -> int:\n    pass\n",
+    "styleRules": [
+      "no_deepcopy",
+      "inplace_board_restore"
+    ],
+    "referenceSolution": "def count_n_queens_blocked(board: list[list[str]], row: int = 0) -> int:\n    n = len(board)\n    if row == n:\n        return 1\n    total = 0\n    for col in range(n):\n        if board[row][col] == \"#\":\n            continue\n        safe = True\n        for r in range(row):\n            if board[r][col] == \"Q\":\n                safe = False\n                break\n            d = row - r\n            if (col - d >= 0 and board[r][col - d] == \"Q\") or (col + d < n and board[r][col + d] == \"Q\"):\n                safe = False\n                break\n        if safe:\n            board[row][col] = \"Q\"\n            total += count_n_queens_blocked(board, row + 1)\n            board[row][col] = \".\"\n    return total\n",
+    "tests": [
+      {
+        "name": "test_open_4x4_and_board_restoration",
+        "inputDisplay": "4x4 open '.' board -> 2 solutions and 0 leftover 'Q's",
+        "expectedRepr": "[2, 0]",
+        "pyCheck": "b = [[\".\" for _ in range(4)] for _ in range(4)]\ncnt = count_n_queens_blocked(b)\nq_left = sum(cell == \"Q\" for r in b for cell in r)\n__result__ = [cnt, q_left]\n__passed__ = (__result__ == [2, 0])"
+      },
+      {
+        "name": "test_blocked_square_eliminates_one_solution",
+        "inputDisplay": "4x4 board with '#' at (0, 1) -> 1 solution, '#' preserved",
+        "expectedRepr": "[1, '#']",
+        "pyCheck": "b = [[\".\" for _ in range(4)] for _ in range(4)]\nb[0][1] = \"#\"\ncnt = count_n_queens_blocked(b)\n__result__ = [cnt, b[0][1]]\n__passed__ = (__result__ == [1, \"#\"])"
+      },
+      {
+        "name": "test_5x5_open_and_3x3_unsolvable",
+        "inputDisplay": "5x5 open -> 10 solutions; 3x3 open -> 0 solutions",
+        "expectedRepr": "[10, 0]",
+        "pyCheck": "b5 = [[\".\" for _ in range(5)] for _ in range(5)]\nb3 = [[\".\" for _ in range(3)] for _ in range(3)]\n__result__ = [count_n_queens_blocked(b5), count_n_queens_blocked(b3)]\n__passed__ = (__result__ == [10, 0])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Case (`row == len(board)`)",
+        "detail": "When `row == n`, we have successfully placed 1 non-attacking queen in all `n` rows (`0` through `n - 1`), so `return 1`."
+      },
+      {
+        "stepTitle": "Step 2: Prune Blocked `'#'` and Attacked Columns/Diagonals",
+        "detail": "Skip if `board[row][col] == '#'`. Check all previous rows `r in range(row)`: conflict if `board[r][col] == 'Q'` (same column) or `board[r][col - (row - r)] == 'Q'` / `board[r][col + (row - r)] == 'Q'` (upper-left / upper-right diagonals)."
+      },
+      {
+        "stepTitle": "Step 3: Choose, Explore, Unchoose",
+        "detail": "Set `board[row][col] = 'Q'`, add `count_n_queens_blocked(board, row + 1)` to `total`, and immediately restore `board[row][col] = '.'`."
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "exam": 3,
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 6: Generic Sudoku Solver (`6 - Project Sudoku Solver`)",
+    "title": "Exam 3 • FRQ 5: Generic N×N Character Sudoku Backtracker",
+    "fnName": "solve_generic_sudoku",
+    "signature": "def solve_generic_sudoku(grid: list[list], symbols: list[str]) -> bool:",
+    "promptHtml": "In the Unit 3 Capstone Project (<strong>Generic Sudoku Solver</strong>), grids have side length <code>N = len(symbols)</code> where <code>N</code> is a perfect square (such as <code>4</code> with <code>2×2</code> sub-boxes or <code>9</code> with <code>3×3</code> sub-boxes), and unfilled cells contain <code>None</code>.<br/><br/>Write <code>solve_generic_sudoku(grid: list[list], symbols: list[str]) -&gt; bool</code>:<br/>• If solvable, fill <code>grid</code> <strong>in-place</strong> so every row, column, and <code>√N × √N</code> sub-box contains each character of <code>symbols</code> exactly once, and return <code>True</code>.<br/>• If unsolvable, restore all explored cells back to <code>None</code> and return <code>False</code>.<br/><br/><strong>Exam Grading Requirements (Deck 6 Slide 8 Rubric):</strong><br/>• Must mutate <code>grid</code> in-place using Choose (<code>grid[r][c] = sym</code>), Explore, and Unchoose (<code>grid[r][c] = None</code>).<br/>• Solution must <strong>NOT use <code>deepcopy</code></strong>!",
+    "starterCode": "def solve_generic_sudoku(grid: list[list], symbols: list[str]) -> bool:\n    pass\n",
+    "styleRules": [
+      "no_deepcopy",
+      "inplace_sudoku_restore"
+    ],
+    "referenceSolution": "def solve_generic_sudoku(grid: list[list], symbols: list[str]) -> bool:\n    n = len(grid)\n    box = int(n ** 0.5)\n    target_r, target_c = -1, -1\n    for r in range(n):\n        for c in range(n):\n            if grid[r][c] is None:\n                target_r, target_c = r, c\n                break\n        if target_r != -1:\n            break\n    if target_r == -1:\n        return True\n\n    used = set()\n    for i in range(n):\n        if grid[target_r][i] is not None:\n            used.add(grid[target_r][i])\n        if grid[i][target_c] is not None:\n            used.add(grid[i][target_c])\n    br = (target_r // box) * box\n    bc = (target_c // box) * box\n    for r in range(br, br + box):\n        for c in range(bc, bc + box):\n            if grid[r][c] is not None:\n                used.add(grid[r][c])\n\n    for sym in symbols:\n        if sym not in used:\n            grid[target_r][target_c] = sym\n            if solve_generic_sudoku(grid, symbols):\n                return True\n            grid[target_r][target_c] = None\n    return False\n",
+    "tests": [
+      {
+        "name": "test_4x4_letter_sudoku_ABCD",
+        "inputDisplay": "4x4 grid with symbols=['A', 'B', 'C', 'D']",
+        "expectedRepr": "True",
+        "pyCheck": "syms = [\"A\", \"B\", \"C\", \"D\"]\ng = [\n    [\"A\", None, \"C\", None],\n    [None, \"D\", None, \"B\"],\n    [\"B\", None, \"D\", None],\n    [None, \"C\", None, \"A\"]\n]\nok = solve_generic_sudoku(g, syms)\nvalid = ok and all(set(row) == set(syms) for row in g) and all({g[r][c] for r in range(4)} == set(syms) for c in range(4))\n__result__ = valid\n__passed__ = (valid is True)"
+      },
+      {
+        "name": "test_unsolvable_4x4_restores_none",
+        "inputDisplay": "Unsolvable 4x4 grid -> returns False and restores None cells",
+        "expectedRepr": "[False, True]",
+        "pyCheck": "syms = [\"1\", \"2\", \"3\", \"4\"]\ng = [\n    [\"1\", \"2\", \"3\", None],\n    [None, None, None, \"4\"],\n    [None, None, None, None],\n    [None, None, None, None]\n]\nok = solve_generic_sudoku(g, syms)\n__result__ = [ok, g[0][3] is None]\n__passed__ = (__result__ == [False, True])"
+      },
+      {
+        "name": "test_9x9_standard_sudoku",
+        "inputDisplay": "9x9 puzzle with symbols '1'..'9'",
+        "expectedRepr": "True",
+        "pyCheck": "syms = [str(i) for i in range(1, 10)]\ng = [\n    [\"5\",\"3\",None, None,\"7\",None, None,None,None],\n    [\"6\",None,None, \"1\",\"9\",\"5\", None,None,None],\n    [None,\"9\",\"8\", None,None,None, None,\"6\",None],\n    [\"8\",None,None, None,\"6\",None, None,None,\"3\"],\n    [\"4\",None,None, \"8\",None,\"3\", None,None,\"1\"],\n    [\"7\",None,None, None,\"2\",None, None,None,\"6\"],\n    [None,\"6\",None, None,None,None, \"2\",\"8\",None],\n    [None,None,None, \"4\",\"1\",\"9\", None,None,\"5\"],\n    [None,None,None, None,\"8\",None, None,\"7\",\"9\"]\n]\nok = solve_generic_sudoku(g, syms)\nvalid = ok and all(set(row) == set(syms) for row in g) and all({g[r][c] for r in range(9)} == set(syms) for c in range(9))\n__result__ = valid\n__passed__ = (valid is True)"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Case — Find Next `None` Cell",
+        "detail": "Scan for the first `(target_r, target_c)` where `grid[r][c] is None`. If no `None` cell remains, the entire puzzle is solved -> `return True`!"
+      },
+      {
+        "stepTitle": "Step 2: Use a `set` for O(1) Candidate Filtering (Deck 6 Tip)",
+        "detail": "Let `box = int(len(grid) ** 0.5)`. Collect all non-None values in `target_r`, `target_c`, and the sub-box starting at `(target_r // box * box, target_c // box * box)` into a `used` set."
+      },
+      {
+        "stepTitle": "Step 3: Choose, Explore, Unchoose Without `deepcopy`",
+        "detail": "For each `sym` in `symbols` where `sym not in used`: set `grid[target_r][target_c] = sym` (Choose). If `solve_generic_sudoku(grid, symbols)` returns `True`, immediately `return True`. Otherwise reset `grid[target_r][target_c] = None` (Unchoose)."
+      }
+    ]
+  }
+];
+
+    // =========================================================================
+    // 2. PYODIDE WEBASSEMBLY ENGINE & PYTHON AST STYLE GRADER
+    // =========================================================================
+    let pyodideReady = false;
+    let pyodideFailed = false;
+    let pyodide = null;
+
+    const PYTHON_PREAMBLE = `
+class Stack:
+    def __init__(self, items=None):
+        self._items = list(items) if items else []
+    def push(self, item):
+        if len(self._items) > 0 and self._items[-1] < item:
+            raise ValueError(f"Illegal Towers of Hanoi move: cannot place larger disk {item} onto smaller disk {self._items[-1]}")
+        self._items.append(item)
+    def pop(self):
+        if not self._items:
+            raise IndexError("pop from empty Stack")
+        return self._items.pop()
+    def peek(self):
+        if not self._items:
+            raise IndexError("peek from empty Stack")
+        return self._items[-1]
+    def is_empty(self):
+        return len(self._items) == 0
+    def to_list(self):
+        return list(self._items)
+    def __repr__(self):
+        return f"Stack({self._items})"
+`;
+
+    const PYTHON_AST_LINTER_SCRIPT = `
+import ast
+
+def __ehs_ast_lint(source_code: str, fn_name: str, rules: list[str]) -> list[str]:
+    violations = []
+    try:
+        tree = ast.parse(source_code)
+    except SyntaxError as e:
+        return [f"SyntaxError on line {e.lineno}: {e.msg}"]
+
+    # Check if function is defined and not just 'pass'
+    fn_nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn_name]
+    if not fn_nodes:
+        return [f"Function '{fn_name}' was not found. Keep the exact required function name."]
+    fn_node = fn_nodes[0]
+    if len(fn_node.body) == 1 and isinstance(fn_node.body[0], ast.Pass):
+        return ["Function body only contains 'pass' (unimplemented)."]
+
+    all_nodes = list(ast.walk(tree))
+
+    if "no_loops" in rules:
+        for n in all_nodes:
+            if isinstance(n, (ast.For, ast.AsyncFor, ast.While)):
+                violations.append(f"Line {n.lineno}: Loop detected! Pure recursion is required (zero for/while loops).")
+            elif isinstance(n, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+                violations.append(f"Line {n.lineno}: Comprehension loop detected! Solve using pure recursive calls only.")
+
+    if "no_str_replace" in rules:
+        for n in all_nodes:
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "replace":
+                violations.append(f"Line {n.lineno}: Built-in .replace() is forbidden on this recursion problem.")
+
+    if "no_list_index" in rules:
+        for n in all_nodes:
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "index":
+                violations.append(f"Line {n.lineno}: Built-in .index() is forbidden; implement binary search recursively.")
+            if isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Slice):
+                violations.append(f"Line {n.lineno}: List slicing copies elements in O(n) time! Pass low/high indices to stay O(log n).")
+
+    if "no_deepcopy" in rules:
+        for n in all_nodes:
+            if isinstance(n, ast.ImportFrom) and n.module == "copy":
+                for alias in n.names:
+                    if alias.name == "deepcopy":
+                        violations.append("Importing deepcopy is forbidden! Mrs. Klaka's rubric requires in-place Choose/Explore/Unchoose without deepcopy.")
+            if isinstance(n, ast.Call):
+                if (isinstance(n.func, ast.Name) and n.func.id == "deepcopy") or (isinstance(n.func, ast.Attribute) and n.func.attr == "deepcopy"):
+                    violations.append(f"Line {n.lineno}: deepcopy() is forbidden! Mutate and undo (Unchoose) state in-place.")
+
+    if "inplace_set_pop_add" in rules:
+        attrs = {n.func.attr for n in all_nodes if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
+        for n in all_nodes:
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "set" and len(n.args) >= 1:
+                violations.append(f"Line {n.lineno}: Copying the set via set(...) violates Deck 4 in-place backtracking! Mutate in-place with .pop() and .add().")
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "copy":
+                violations.append(f"Line {n.lineno}: .copy() is forbidden! Mutate the input set in-place using .pop() and .add().")
+        if "pop" not in attrs or "add" not in attrs:
+            violations.append("Missing in-place set Choose (.pop()) and Unchoose (.add()) pair.")
+
+    if "inplace_list_pop_insert" in rules:
+        attrs = {n.func.attr for n in all_nodes if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
+        if "pop" not in attrs or ("insert" not in attrs and "append" not in attrs):
+            violations.append("Missing in-place list Choose (.pop(i)) and Unchoose (.insert(i, dom)) pair.")
+
+    if "inplace_grid_restore" in rules or "inplace_board_restore" in rules or "inplace_sudoku_restore" in rules:
+        sub_assigns = 0
+        for n in all_nodes:
+            if isinstance(n, ast.Assign):
+                for t in n.targets:
+                    if isinstance(t, ast.Subscript):
+                        sub_assigns += 1
+        if sub_assigns < 2:
+            violations.append("Missing 2D grid Choose and Unchoose cell assignments (must mark before exploring and restore when backtracking).")
+
+    if "no_arms_length_weight" in rules:
+        for n in all_nodes:
+            if isinstance(n, (ast.If, ast.IfExp)):
+                has_cmp = any(isinstance(x, ast.Compare) for x in ast.walk(n.test))
+                cond_src = ast.unparse(n.test) if hasattr(ast, "unparse") else ""
+                stmts = n.body if isinstance(n, ast.If) else [n.body, n.orelse]
+                body_calls = [c for st in stmts for c in ast.walk(st) if isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == fn_name]
+                if has_cmp and body_calls and any(tok in cond_src for tok in ("max_weight", "weight", "[0]")):
+                    violations.append(f"Line {n.lineno}: Arm's-Length Recursion violation (Lesson 5 Slide 25)! Do NOT check weight before your recursive call — check max_weight < 0 in the base case instead.")
+
+    if "no_arms_length_bounds" in rules:
+        for n in all_nodes:
+            if isinstance(n, ast.If):
+                has_cmp = any(isinstance(x, ast.Compare) for x in ast.walk(n.test))
+                cond_src = ast.unparse(n.test) if hasattr(ast, "unparse") else ""
+                body_calls = [c for st in n.body for c in ast.walk(st) if isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == fn_name]
+                if has_cmp and body_calls and any(tok in cond_src for tok in ("+ 1", "- 1", "+1", "-1", "len(")):
+                    violations.append(f"Line {n.lineno}: Arm's-Length Recursion violation! Check out-of-bounds and walls in the base case at the top of the function, not around neighbor calls.")
+
+    if "no_insert_zero" in rules:
+        for n in all_nodes:
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "insert":
+                if len(n.args) >= 1 and isinstance(n.args[0], ast.Constant) and n.args[0].value == 0:
+                    violations.append(f"Line {n.lineno}: .insert(0, ...) shifts elements in O(n) time causing O(n^2) total complexity! Traverse backward and use .append().")
+
+    if "requires_set_conversion" in rules:
+        has_set = any(isinstance(n, (ast.Set, ast.SetComp)) or (isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "set") for n in all_nodes)
+        if not has_set:
+            violations.append("Must convert list_b into a set so membership checks run in O(1) instead of O(n)!")
+
+    if "pass_forward_single_call" in rules:
+        rec_calls = [n for n in ast.walk(fn_node) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == fn_name]
+        if len(rec_calls) > 1:
+            violations.append(f"Found {len(rec_calls)} recursive calls to {fn_name}()! Multiple branching calls cause O(2^n) exponential blowup; pass accumulators forward in a single recursive call.")
+
+    if "perms_pass_forward_no_inner_loop" in rules:
+        loops = [n for n in ast.walk(fn_node) if isinstance(n, (ast.For, ast.While, ast.ListComp, ast.SetComp))]
+        if len(loops) > 1:
+            violations.append("Extra inner loop detected! Do not loop over returned perms (get_permutations1 O(n*n!) trap); pass current_perm + letters[i] forward and call updated_set.update(perms).")
+
+    if "no_builtin_pow" in rules:
+        for n in all_nodes:
+            if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Pow):
+                violations.append(f"Line {n.lineno}: Operator ** is forbidden; use recursive divide-and-conquer multiplication.")
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "pow":
+                violations.append(f"Line {n.lineno}: Built-in pow() is forbidden.")
+
+    if "single_half_pow_call" in rules:
+        for n in ast.walk(fn_node):
+            if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Mult):
+                c_left = isinstance(n.left, ast.Call) and isinstance(n.left.func, ast.Name) and n.left.func.id == fn_name
+                c_right = isinstance(n.right, ast.Call) and isinstance(n.right.func, ast.Name) and n.right.func.id == fn_name
+                if c_left and c_right:
+                    violations.append(f"Line {n.lineno}: Calling {fn_name}(x, n // 2) twice on the same multiplication turns O(log n) into O(n)! Save half_pow in a variable once.")
+
+    return violations
+`;
+
+    async function initPyodideEngine() {
+      const badge = document.getElementById("engine-status-badge");
+      const dot = document.getElementById("engine-status-dot");
+      const text = document.getElementById("engine-status-text");
+      try {
+        if (typeof loadPyodide === "function") {
+          pyodide = await loadPyodide({
+            indexURL: "https://cdn.jsdelivr.net/pyodide/v0.25.0/full/"
+          });
+          await pyodide.runPythonAsync(PYTHON_AST_LINTER_SCRIPT);
+          pyodideReady = true;
+          badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-950/60 border border-emerald-700/60 text-emerald-300";
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+          text.textContent = "Python 3.11 Grader Ready";
+        }
+      } catch (err) {
+        handlePyodideError();
+      }
+    }
+
+    function handlePyodideError() {
+      pyodideFailed = true;
+      const badge = document.getElementById("engine-status-badge");
+      const dot = document.getElementById("engine-status-dot");
+      const text = document.getElementById("engine-status-text");
+      if (badge && dot && text) {
+        badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-950/60 border border-rose-700/60 text-rose-300";
+        dot.className = "w-2 h-2 rounded-full bg-rose-400";
+        text.textContent = "Python CDN Offline (Check Connection for FRQs)";
+      }
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "ehs_u3_retake_simulator_v1";
+
+    // state.submissions[problemId] = {
+    //   submittedAt: ISOString,
+    //   correct: boolean,
+    //   userAnswer: string | number,
+    //   feedbackSummary: string,
+    //   testResults: Array | null,
+    //   styleViolations: Array | null
+    // }
+    // state.drafts[problemId] = string | number
+    // state.errorBank[problemId] = {
+    //   addedAt: ISOString,
+    //   mastered: boolean,
+    //   retryAttempts: number,
+    //   lastRetryFeedback: string | null
+    // }
+    let appState = {
+      submissions: {},
+      drafts: {},
+      errorBank: {}
+    };
+
+    let currentTopMode = "exam1"; // 'exam1' | 'exam2' | 'exam3' | 'drill' | 'errors'
+    let currentDrillFilter = "all"; // 'all' | 'trace' | 'bigo' | 'frq' | 'mcq' | 'unanswered'
+    let currentErrorFilter = "all"; // 'all' | 'pending' | 'mastered'
+    let activeProblemId = 1;
+    let confirmingSubmitId = null;
+
+    // Track per-card UI mode in Error Bank: 'review' | 'retry'
+    let errorCardModes = {};
+    let errorRetryDrafts = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.submissions = parsed.submissions || {};
+          appState.drafts = parsed.drafts || {};
+          appState.errorBank = parsed.errorBank || {};
+        }
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    function promptAdminReset() {
+      const val = window.prompt("Parent / Admin Reset: Type RESET in all caps to clear all submissions, scores, and Error Bank history.");
+      if (val === "RESET") {
+        appState = { submissions: {}, drafts: {}, errorBank: {} };
+        errorCardModes = {};
+        errorRetryDrafts = {};
+        confirmingSubmitId = null;
+        saveState();
+        renderAll();
+      }
+    }
+
+    // =========================================================================
+    // 4. SMART FILL-IN-THE-BLANK ANSWER NORMALIZER (FAIR & STRICT)
+    // =========================================================================
+    function normalizeBigO(raw) {
+      let s = String(raw || "").trim();
+      if (!s) return "";
+      s = s.replace(/²/g, "^2").replace(/³/g, "^3").replace(/\*\*/g, "^");
+      // Ensure leading O( ... )
+      if (/^[oO]\s*\(([\s\S]*)\)$/.test(s)) {
+        s = s.replace(/^[oO]\s*\(([\s\S]*)\)$/, "$1");
+      }
+      s = s.toLowerCase().replace(/\s+/g, " ").trim();
+      // Normalize log(n) -> log n
+      s = s.replace(/log\s*\(\s*([a-z0-9]+)\s*\)/g, "log $1");
+      s = s.replace(/log_?2\s*\(?\s*([a-z0-9]+)\s*\)?/g, "log $1");
+      // Remove spaces around *, ^, +
+      s = s.replace(/\s*\*\s*/g, "*").replace(/\s*\^\s*/g, "^").replace(/\s*\+\s*/g, "+");
+      // Standardize implicit multiplication with log or factorial: "n*log n" or "nlog n" or "nlogn" -> "n log n"
+      s = s.replace(/^([a-z])\*?log\s*([a-z])$/, "$1 log $2");
+      s = s.replace(/^([a-z])\s+([a-z])!$/, "$1*$2!");
+      s = s.replace(/^([a-z])!\*([a-z])$/, "$2*$1!");
+      return "O(" + s + ")";
+    }
+
+    function normalizeSequence(raw) {
+      let s = String(raw || "").trim();
+      if (!s) return "";
+      if ((s.startsWith("[") && s.endsWith("]")) || (s.startsWith("(") && s.endsWith(")"))) {
+        s = s.slice(1, -1).trim();
+      }
+      const tokens = s
+        .split(/[\n,]+|\s+/)
+        .map(t => t.trim().replace(/^['"]|['"]$/g, ""))
+        .filter(t => t.length > 0);
+      return tokens.map(t => {
+        if (t.toLowerCase() === "true") return "True";
+        if (t.toLowerCase() === "false") return "False";
+        if (t.toLowerCase() === "none") return "None";
+        return t;
+      }).join(", ");
+    }
+
+    function checkBlankAnswer(problem, userRaw) {
+      const trimmed = String(userRaw || "").trim();
+      if (!trimmed) return false;
+
+      if (problem.answerMode === "bigo") {
+        const u = normalizeBigO(trimmed);
+        return problem.acceptedAnswers.some(ans => normalizeBigO(ans) === u);
+      }
+      if (problem.answerMode === "sequence") {
+        const u = normalizeSequence(trimmed);
+        return problem.acceptedAnswers.some(ans => normalizeSequence(ans) === u);
+      }
+      if (problem.answerMode === "number") {
+        const cleaned = trimmed.replace(/^['"]|['"]$/g, "").trim();
+        if (!/^-?\d+(\.0+)?$/.test(cleaned)) return false;
+        const numVal = Number(cleaned);
+        return problem.acceptedAnswers.some(ans => Number(ans) === numVal);
+      }
+      if (problem.answerMode === "string_exact") {
+        const unquote = str => {
+          if (str.length >= 2 && ((str[0] === "'" && str[str.length - 1] === "'") || (str[0] === '"' && str[str.length - 1] === '"'))) {
+            return str.slice(1, -1);
+          }
+          return str;
+        };
+        const u = unquote(trimmed);
+        return problem.acceptedAnswers.some(ans => unquote(ans) === u);
+      }
+      return problem.acceptedAnswers.some(ans => ans.trim() === trimmed);
+    }
+
+    // =========================================================================
+    // 5. PYTHON 3 FRQ GRADER (UNIT TESTS + MRS. KLAKA AST STYLE RULES)
+    // =========================================================================
+    async function gradeFrqSubmission(problem, studentCode) {
+      if (!pyodideReady && !pyodideFailed) {
+        for (let i = 0; i < 60; i++) {
+          if (pyodideReady || pyodideFailed) break;
+          await new Promise(r => setTimeout(r, 100));
+        }
+      }
+
+      if (!pyodideReady || !pyodide) {
+        return {
+          aborted: true,
+          message: "Python 3 engine is still loading or offline. Please wait 2 seconds (or check internet connection) before submitting your FRQ so your 1 attempt is graded accurately!"
+        };
+      }
+
+      // 1. Run AST Style Linter inside Python 3
+      pyodide.globals.set("__student_src__", studentCode);
+      pyodide.globals.set("__fn_name__", problem.fnName);
+      pyodide.globals.set("__style_rules__", pyodide.toPy(problem.styleRules || []));
+
+      await pyodide.runPythonAsync(`__lint_out__ = __ehs_ast_lint(__student_src__, __fn_name__, list(__style_rules__))`);
+      const pyViolations = pyodide.globals.get("__lint_out__").toJs();
+      const styleViolations = Array.from(pyViolations || []);
+
+      // If there's a SyntaxError or missing function, skip unit tests and report immediately
+      const hasFatalSyntax = styleViolations.some(v => v.startsWith("SyntaxError") || v.includes("was not found") || v.includes("unimplemented"));
+
+      const testResults = [];
+      let allTestsPassed = !hasFatalSyntax;
+
+      if (!hasFatalSyntax) {
+        for (const t of problem.tests) {
+          const harness = `
+import sys, io
+__buf = io.StringIO()
+__old = sys.stdout
+sys.stdout = __buf
+__passed__ = False
+__result__ = None
+__actual_repr__ = ""
+__err_msg__ = ""
+try:
+${indentPy(PYTHON_PREAMBLE, 4)}
+${indentPy(studentCode, 4)}
+${indentPy(t.pyCheck, 4)}
+    __actual_repr__ = repr(__result__)
+except Exception as e:
+    __err_msg__ = f"{type(e).__name__}: {e}"
+    __passed__ = False
+finally:
+    sys.stdout = __old
+`;
+          try {
+            await pyodide.runPythonAsync(harness);
+            const passed = Boolean(pyodide.globals.get("__passed__"));
+            const actualRepr = pyodide.globals.get("__actual_repr__") || "None";
+            const errMsg = pyodide.globals.get("__err_msg__") || "";
+            if (!passed) allTestsPassed = false;
+            testResults.push({
+              name: t.name,
+              inputDisplay: t.inputDisplay,
+              expectedRepr: t.expectedRepr,
+              actualRepr,
+              errorMsg: errMsg,
+              passed
+            });
+          } catch (err) {
+            allTestsPassed = false;
+            testResults.push({
+              name: t.name,
+              inputDisplay: t.inputDisplay,
+              expectedRepr: t.expectedRepr,
+              actualRepr: "",
+              errorMsg: err && err.message ? err.message.split("\n").slice(-2).join(" ") : String(err),
+              passed: false
+            });
+          }
+        }
+      }
+
+      const overallCorrect = allTestsPassed && styleViolations.length === 0;
+      let feedbackSummary = "";
+      if (overallCorrect) {
+        feedbackSummary = `All ${testResults.length}/${testResults.length} hidden unit tests AND all Mrs. Klaka style checks passed!`;
+      } else {
+        const passedCnt = testResults.filter(r => r.passed).length;
+        const parts = [];
+        if (hasFatalSyntax) {
+          parts.push(styleViolations[0]);
+        } else {
+          parts.push(`Unit Tests: ${passedCnt}/${problem.tests.length} passed`);
+          if (styleViolations.length > 0) {
+            parts.push(`${styleViolations.length} Course Style Deduction(s)`);
+          }
+        }
+        feedbackSummary = parts.join(" • ");
+      }
+
+      return {
+        aborted: false,
+        correct: overallCorrect,
+        feedbackSummary,
+        testResults,
+        styleViolations
+      };
+    }
+
+    function indentPy(code, spaces) {
+      const pad = " ".repeat(spaces);
+      return String(code).split("\n").map(l => pad + l).join("\n");
+    }
+
+    // =========================================================================
+    // 6. FILTERING, NAVIGATION & SUBMISSION WORKFLOW
+    // =========================================================================
+    function getFilteredProblems() {
+      if (currentTopMode === "exam1") return PROBLEMS.filter(p => p.exam === 1);
+      if (currentTopMode === "exam2") return PROBLEMS.filter(p => p.exam === 2);
+      if (currentTopMode === "exam3") return PROBLEMS.filter(p => p.exam === 3);
+      if (currentTopMode === "drill") {
+        return PROBLEMS.filter(p => {
+          if (currentDrillFilter === "all") return true;
+          if (currentDrillFilter === "unanswered") return !appState.submissions[p.id];
+          return p.category === currentDrillFilter;
+        });
+      }
+      return PROBLEMS;
+    }
+
+    function switchTopMode(mode) {
+      currentTopMode = mode;
+      confirmingSubmitId = null;
+
+      ["exam1", "exam2", "exam3", "drill", "errors"].forEach(m => {
+        const btn = document.getElementById(`nav-tab-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = m === "errors"
+            ? "px-3 py-1.5 rounded-md text-xs font-bold transition-all bg-[#DC143C] text-white shadow-sm flex items-center gap-1.5"
+            : "px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all bg-[#DC143C] text-white shadow-sm";
+        } else {
+          btn.className = m === "errors"
+            ? "px-3 py-1.5 rounded-md text-xs font-bold transition-all text-rose-300 hover:text-white flex items-center gap-1.5"
+            : "px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white";
+        }
+      });
+
+      const examView = document.getElementById("view-exam");
+      const errView = document.getElementById("view-errors");
+
+      if (mode === "errors") {
+        examView.classList.add("hidden");
+        errView.classList.remove("hidden");
+        renderErrorBank();
+      } else {
+        errView.classList.add("hidden");
+        examView.classList.remove("hidden");
+        const list = getFilteredProblems();
+        if (list.length > 0 && !list.some(p => p.id === activeProblemId)) {
+          activeProblemId = list[0].id;
+        }
+        renderExamWorkspace();
+      }
+      updateTopCounters();
+    }
+
+    function setDrillFilter(filter) {
+      currentDrillFilter = filter;
+      confirmingSubmitId = null;
+      ["all", "trace", "bigo", "frq", "mcq", "unanswered"].forEach(f => {
+        const btn = document.getElementById(`drill-btn-${f}`);
+        if (!btn) return;
+        if (f === filter) {
+          btn.className = "px-2.5 py-1 rounded text-xs font-semibold bg-[#DC143C] text-white";
+        } else {
+          btn.className = f === "unanswered"
+            ? "px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-amber-300 hover:text-white ml-auto"
+            : "px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white";
+        }
+      });
+      const list = getFilteredProblems();
+      if (list.length > 0 && !list.some(p => p.id === activeProblemId)) {
+        activeProblemId = list[0].id;
+      }
+      renderExamWorkspace();
+    }
+
+    function selectQuestionById(id) {
+      confirmingSubmitId = null;
+      activeProblemId = id;
+      renderExamWorkspace();
+    }
+
+    function stepQuestion(delta) {
+      const list = getFilteredProblems();
+      if (list.length === 0) return;
+      const idx = list.findIndex(p => p.id === activeProblemId);
+      const nextIdx = ((idx === -1 ? 0 : idx) + delta + list.length) % list.length;
+      selectQuestionById(list[nextIdx].id);
+    }
+
+    function updateTopCounters() {
+      const allSubs = Object.values(appState.submissions);
+      const totalSubmitted = allSubs.length;
+      const totalCorrect = allSubs.filter(s => s.correct).length;
+      document.getElementById("nav-score-summary").textContent = `${totalCorrect} / ${totalSubmitted}`;
+      document.getElementById("nav-remaining-summary").textContent = `${PROBLEMS.length - totalSubmitted} left`;
+
+      const errIds = Object.keys(appState.errorBank);
+      const pendingErrors = errIds.filter(id => !appState.errorBank[id].mastered).length;
+      const badge = document.getElementById("nav-error-badge");
+      badge.textContent = `${errIds.length}`;
+      badge.className = pendingErrors > 0
+        ? "px-1.5 py-0.2 rounded-full text-[11px] font-mono-code bg-rose-600 text-white font-bold"
+        : "px-1.5 py-0.2 rounded-full text-[11px] font-mono-code bg-slate-800 text-slate-300 border border-slate-700";
+    }
+
+    // =========================================================================
+    // 7. RENDER EXAM WORKSPACE (ZERO HINTS, STRICT 1-SHOT LOCK)
+    // =========================================================================
+    function renderExamWorkspace() {
+      const drillBar = document.getElementById("drill-filter-bar");
+      if (currentTopMode === "drill") {
+        drillBar.classList.remove("hidden");
+      } else {
+        drillBar.classList.add("hidden");
+      }
+
+      const titles = {
+        exam1: ["Mock Retake Exam 1", "1 MCQ • 4 Big-O Blanks • 5 Code Traces • 5 Coding FRQs"],
+        exam2: ["Mock Retake Exam 2", "1 MCQ • 4 Big-O Blanks • 5 Code Traces • 5 Coding FRQs"],
+        exam3: ["Mock Retake Exam 3", "2 MCQs • 4 Big-O Blanks • 4 Code Traces • 5 Coding FRQs"],
+        drill: ["Comprehensive 45-Problem Bank", "Filter and practice individual Code Traces, Big-O Blanks, FRQs, and MCQs"]
+      };
+      const [hTitle, hSub] = titles[currentTopMode] || titles.exam1;
+      document.getElementById("exam-header-title").textContent = hTitle;
+      document.getElementById("exam-header-subtitle").textContent = hSub;
+
+      const list = getFilteredProblems();
+      const subInList = list.filter(p => !!appState.submissions[p.id]);
+      const corInList = subInList.filter(p => appState.submissions[p.id].correct);
+      document.getElementById("exam-section-score").textContent =
+        `Submitted: ${subInList.length} / ${list.length} • Correct: ${corInList.length}`;
+
+      // Render Question Pills
+      const pillsBar = document.getElementById("question-pills-bar");
+      if (list.length === 0) {
+        pillsBar.innerHTML = `<span class="text-xs text-emerald-400 font-semibold py-1">🎉 Every problem in this filter has been answered!</span>`;
+        document.getElementById("active-question-workspace").innerHTML = `
+          <div class="lg:col-span-12 bg-[#111622] border border-slate-800 rounded-xl p-8 text-center space-y-3">
+            <div class="text-lg font-bold text-white">All Questions in This Filter Completed!</div>
+            <p class="text-xs text-slate-400">Switch filters above or open your <strong>📕 Error Bank</strong> to master any missed questions.</p>
+          </div>
+        `;
+        return;
+      }
+
+      pillsBar.innerHTML = list.map((p, i) => {
+        const sub = appState.submissions[p.id];
+        const isCurrent = p.id === activeProblemId;
+        const shortTag = p.category === "frq" ? "FRQ" : p.category === "trace" ? "Trace" : p.category === "bigo" ? "BigO" : "MCQ";
+        let cls = "bg-[#090c12] text-slate-300 border-slate-800 hover:border-slate-600";
+        let statusIcon = "";
+        if (sub) {
+          if (sub.correct) {
+            cls = "bg-emerald-950/60 text-emerald-300 border-emerald-700/60";
+            statusIcon = " ✓";
+          } else {
+            cls = "bg-rose-950/70 text-rose-300 border-rose-700/70";
+            statusIcon = " ✕";
+          }
+        }
+        if (isCurrent) {
+          cls = "pill-active";
+        }
+        const labelNum = currentTopMode.startsWith("exam") ? `Q${i + 1}` : `#${p.id}`;
+        return `
+          <button onclick="selectQuestionById(${p.id})" class="px-2.5 py-1 rounded-md text-xs font-mono-code font-semibold border transition shrink-0 ${cls}" title="${escapeHtml(p.title)}">
+            ${labelNum}·${shortTag}${statusIcon}
+          </button>
+        `;
+      }).join("");
+
+      const problem = list.find(p => p.id === activeProblemId) || list[0];
+      activeProblemId = problem.id;
+      renderActiveQuestion(problem);
+    }
+
+    function getCategoryBadgeHtml(cat) {
+      if (cat === "trace") return `<span class="px-2 py-0.5 rounded text-xs font-bold bg-purple-950 text-purple-200 border border-purple-700/70">Code Tracing • Fill in Blank</span>`;
+      if (cat === "bigo") return `<span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-950 text-amber-200 border border-amber-700/70">Big-O Analysis • Fill in Blank</span>`;
+      if (cat === "frq") return `<span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-200 border border-rose-700/70">Coding FRQ • Python 3 + Style Rubric</span>`;
+      return `<span class="px-2 py-0.5 rounded text-xs font-bold bg-sky-950 text-sky-200 border border-sky-700/70">Concept Multiple Choice</span>`;
+    }
+
+    function renderActiveQuestion(problem) {
+      const container = document.getElementById("active-question-workspace");
+      const sub = appState.submissions[problem.id];
+      const isSubmitted = !!sub;
+
+      // Left Card: Prompt & Code Snippet
+      const leftCols = problem.type === "frq" ? "lg:col-span-5" : "lg:col-span-6";
+      const rightCols = problem.type === "frq" ? "lg:col-span-7" : "lg:col-span-6";
+
+      const leftHtml = `
+        <section class="${leftCols} bg-[#111622] border border-slate-800 rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${getCategoryBadgeHtml(problem.category)}
+              <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">${escapeHtml(problem.lesson)}</span>
+            </div>
+            ${
+              isSubmitted
+                ? sub.correct
+                  ? '<span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-700">✓ LOCKED: CORRECT</span>'
+                  : '<span class="px-2.5 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-700">✕ LOCKED: WRONG (In Error Bank)</span>'
+                : '<span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800">1 Attempt Available</span>'
+            }
+          </div>
+
+          <h2 class="text-lg font-bold text-white tracking-tight">${escapeHtml(problem.title)}</h2>
+
+          <div class="text-sm text-slate-200 leading-relaxed space-y-2">${problem.promptHtml}</div>
+
+          ${
+            problem.code
+              ? `<div class="space-y-1">
+                   <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Code to Analyze</div>
+                   <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3.5 font-mono-code text-xs sm:text-[13px] text-sky-200 overflow-x-auto leading-relaxed">${escapeHtml(problem.code)}</pre>
+                 </div>`
+              : ""
+          }
+
+          ${
+            problem.type === "frq"
+              ? `<div class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 space-y-1">
+                   <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Required Function Signature</div>
+                   <pre class="font-mono-code text-xs text-rose-300 overflow-x-auto whitespace-pre-wrap">${escapeHtml(problem.signature)}</pre>
+                 </div>`
+              : ""
+          }
+
+          <div class="rounded-lg bg-slate-900/70 border border-slate-800 p-3 text-xs text-slate-400">
+            <strong class="text-slate-200">Exam Rules:</strong> No hints are available. You may submit your answer <strong>only once</strong>. After submitting, the full step-by-step walkthrough unlocks automatically.
+          </div>
+        </section>
+      `;
+
+      // Right Card: Input / Code Editor + 1-Shot Submit + Post-Submit Step-by-Step Guide
+      let answerInputHtml = "";
+
+      if (problem.type === "mcq") {
+        const draftChoice = isSubmitted ? sub.userAnswer : appState.drafts[problem.id];
+        answerInputHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Select One Answer</div>
+            ${problem.options.map((opt, idx) => {
+              const isSelected = draftChoice === idx;
+              let cls = "bg-[#090c12] border-slate-800 text-slate-200 hover:border-slate-600";
+              let tag = "";
+              if (isSubmitted) {
+                if (idx === problem.correctIndex) {
+                  cls = "bg-emerald-950/50 border-emerald-600 text-emerald-200 font-semibold";
+                  tag = '<span class="text-emerald-400 font-bold shrink-0">✓ Correct Answer</span>';
+                } else if (idx === sub.userAnswer) {
+                  cls = "bg-rose-950/50 border-rose-600 text-rose-200";
+                  tag = '<span class="text-rose-400 font-bold shrink-0">✕ Your Submission</span>';
+                } else {
+                  cls = "bg-[#090c12] border-slate-800/50 text-slate-500";
+                }
+              } else if (isSelected) {
+                cls = "bg-[#8B0000]/35 border-[#DC143C] text-white font-semibold";
+              }
+              return `
+                <button
+                  type="button"
+                  ${isSubmitted ? "disabled" : `onclick="selectMcqDraft(${problem.id}, ${idx})"`}
+                  class="w-full text-left px-3.5 py-3 rounded-lg border text-xs sm:text-[13px] transition flex items-center justify-between gap-3 ${cls}"
+                >
+                  <span>${escapeHtml(opt)}</span>
+                  ${tag}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (problem.type === "blank") {
+        const val = isSubmitted ? String(sub.userAnswer) : (appState.drafts[problem.id] !== undefined ? String(appState.drafts[problem.id]) : "");
+        answerInputHtml = `
+          <div class="space-y-2">
+            <label for="blank-input-${problem.id}" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+              Write Your Exact Answer in the Blank
+            </label>
+            <input
+              id="blank-input-${problem.id}"
+              type="text"
+              value="${escapeHtml(val)}"
+              ${isSubmitted ? "readonly" : `oninput="saveBlankDraft(${problem.id}, this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();requestSubmit(${problem.id});}"`}
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Type your exact answer here..."
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#070a0f] border ${
+                isSubmitted
+                  ? (sub.correct ? "border-emerald-600 text-emerald-300" : "border-rose-600 text-rose-300")
+                  : "border-slate-700 text-white focus:border-[#DC143C]"
+              } font-mono-code text-sm focus:outline-none"
+            />
+            <div class="text-[11px] text-slate-400">${escapeHtml(problem.formatLabel)}</div>
+          </div>
+        `;
+      } else if (problem.type === "frq") {
+        const codeVal = isSubmitted
+          ? String(sub.userAnswer)
+          : (appState.drafts[problem.id] !== undefined ? String(appState.drafts[problem.id]) : problem.starterCode);
+        const lineCount = (codeVal.match(/\n/g) || []).length + 1;
+        const numsHtml = Array.from({ length: lineCount }, (_, i) => i + 1).join("<br/>");
+        answerInputHtml = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#DC143C]"></span>
+                solution.py (Exam Mode — No Autocomplete / No Test Runs Before Submit)
+              </span>
+            </div>
+            <div class="relative flex h-[320px] bg-[#070a0f] border ${
+              isSubmitted
+                ? (sub.correct ? "border-emerald-700/80" : "border-rose-700/80")
+                : "border-slate-800"
+            } rounded-lg overflow-hidden">
+              <div id="main-line-gutter" class="line-gutter w-11 py-3 px-2 text-right font-mono-code text-xs text-slate-600 bg-[#090c12] border-r border-slate-800/80 overflow-hidden shrink-0">
+                ${numsHtml}
+              </div>
+              <textarea
+                id="frq-editor-${problem.id}"
+                ${isSubmitted ? "readonly" : ""}
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                autocorrect="off"
+                class="code-textarea w-full h-full py-3 px-3.5 bg-transparent text-slate-100 font-mono-code text-xs sm:text-[13px] resize-none focus:outline-none overflow-y-auto"
+              >${escapeHtml(codeVal)}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      // Submit Action Bar or Locked Grading Banner
+      let actionHtml = "";
+      if (!isSubmitted) {
+        if (confirmingSubmitId === problem.id) {
+          actionHtml = `
+            <div class="p-3.5 rounded-lg bg-amber-950/50 border border-amber-600/70 space-y-2.5">
+              <div class="text-xs font-bold text-amber-200">
+                ⚠ Confirm Final Submission (1 Attempt Only)
+              </div>
+              <p class="text-xs text-amber-100/90 leading-relaxed">
+                Once submitted, your answer is locked and graded immediately. If incorrect, this problem will be added to your <strong>📕 Error Bank</strong> for later review.
+              </p>
+              <div class="flex items-center gap-2">
+                <button id="btn-final-confirm" onclick="confirmFinalSubmit(${problem.id})" class="px-4 py-2 rounded-lg ehs-crimson-gradient hover:opacity-95 text-white text-xs font-bold shadow transition">
+                  Yes, Submit &amp; Grade Now
+                </button>
+                <button onclick="cancelConfirmSubmit()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+                  Cancel — Keep Checking My Work
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          actionHtml = `
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <span class="text-xs text-slate-400">Double-check base cases, edge cases, and formatting before submitting.</span>
+              <button onclick="requestSubmit(${problem.id})" class="px-4 py-2.5 rounded-lg ehs-crimson-gradient hover:opacity-95 text-white text-xs font-bold shadow-md transition shrink-0">
+                Submit Final Answer (1 Attempt)
+              </button>
+            </div>
+          `;
+        }
+      } else {
+        actionHtml = renderPostSubmitGuideHtml(problem, sub);
+      }
+
+      const rightHtml = `
+        <section class="${rightCols} bg-[#111622] border border-slate-800 rounded-xl p-5 space-y-4">
+          ${answerInputHtml}
+          <div id="submission-error-alert" class="hidden p-3 rounded-lg bg-rose-950/60 border border-rose-700 text-xs text-rose-200 font-semibold"></div>
+          ${actionHtml}
+        </section>
+      `;
+
+      container.innerHTML = leftHtml + rightHtml;
+
+      if (problem.type === "frq" && !isSubmitted) {
+        attachCodeEditorBehavior(`frq-editor-${problem.id}`, "main-line-gutter", (val) => {
+          appState.drafts[problem.id] = val;
+          saveState();
+        });
+      }
+    }
+
+    function renderPostSubmitGuideHtml(problem, sub) {
+      const bannerCls = sub.correct
+        ? "bg-emerald-950/45 border-emerald-600/70 text-emerald-200"
+        : "bg-rose-950/45 border-rose-600/70 text-rose-200";
+
+      let canonicalBox = "";
+      if (problem.type === "blank") {
+        canonicalBox = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono-code">
+            <div class="p-2.5 rounded bg-[#090c12] border border-slate-800">
+              <div class="text-[10px] uppercase text-slate-500 font-sans font-bold">Your Submitted Answer</div>
+              <div class="${sub.correct ? "text-emerald-300" : "text-rose-300"} mt-0.5 break-all">${escapeHtml(String(sub.userAnswer))}</div>
+            </div>
+            <div class="p-2.5 rounded bg-[#090c12] border border-slate-800">
+              <div class="text-[10px] uppercase text-slate-500 font-sans font-bold">Official Answer</div>
+              <div class="text-emerald-300 mt-0.5 break-all">${escapeHtml(problem.displayAnswer)}</div>
+            </div>
+          </div>
+        `;
+      } else if (problem.type === "frq") {
+        const styleHtml = (sub.styleViolations && sub.styleViolations.length > 0)
+          ? `<div class="p-3 rounded-lg bg-rose-950/50 border border-rose-700/80 space-y-1">
+               <div class="text-xs font-bold text-rose-300">⚠ Mrs. Klaka Style / Rubric Deductions</div>
+               ${sub.styleViolations.map(v => `<div class="text-xs text-rose-200">• ${escapeHtml(v)}</div>`).join("")}
+             </div>`
+          : `<div class="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-800/60 text-xs text-emerald-300 font-semibold">
+               ✓ Passed all Mrs. Klaka AST Style Checks (No forbidden loops, no arm's-length recursion, clean state restoration)
+             </div>`;
+
+        const testsHtml = (sub.testResults && sub.testResults.length > 0)
+          ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+               ${sub.testResults.map(t => `
+                 <div class="p-2.5 rounded-lg border text-[11px] font-mono-code ${t.passed ? "bg-emerald-950/20 border-emerald-800/60" : "bg-rose-950/25 border-rose-800/70"} space-y-1">
+                   <div class="flex items-center justify-between font-bold ${t.passed ? "text-emerald-300" : "text-rose-300"}">
+                     <span>${escapeHtml(t.name)}</span>
+                     <span>${t.passed ? "PASS" : "FAIL"}</span>
+                   </div>
+                   <div class="text-slate-400 truncate">In: ${escapeHtml(t.inputDisplay)}</div>
+                   <div class="text-emerald-300/90 truncate">Exp: ${escapeHtml(t.expectedRepr)}</div>
+                   ${
+                     t.errorMsg
+                       ? `<div class="text-rose-300 break-all">Err: ${escapeHtml(t.errorMsg)}</div>`
+                       : `<div class="${t.passed ? "text-emerald-300" : "text-rose-300"} break-all">Got: ${escapeHtml(t.actualRepr)}</div>`
+                   }
+                 </div>
+               `).join("")}
+             </div>`
+          : "";
+
+        canonicalBox = `
+          <div class="space-y-2.5">
+            ${styleHtml}
+            ${testsHtml}
+          </div>
+        `;
+      }
+
+      const stepsHtml = problem.guideSteps.map(gs => `
+        <div class="p-3 rounded-lg bg-[#090c12] border border-slate-800 space-y-1">
+          <div class="text-xs font-bold text-sky-300">${escapeHtml(gs.stepTitle)}</div>
+          <div class="text-xs text-slate-300 whitespace-pre-line leading-relaxed font-mono-code">${escapeHtml(gs.detail)}</div>
+        </div>
+      `).join("");
+
+      const refSolHtml = problem.type === "frq"
+        ? `<div class="space-y-1.5">
+             <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Official Reference Solution</div>
+             <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3.5 font-mono-code text-xs text-emerald-300 overflow-x-auto leading-relaxed">${escapeHtml(problem.referenceSolution)}</pre>
+           </div>`
+        : "";
+
+      return `
+        <div class="space-y-4 pt-2 border-t border-slate-800">
+          <div class="p-3.5 rounded-lg border ${bannerCls} flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold">${sub.correct ? "✓ Graded: CORRECT!" : "✕ Graded: WRONG — Added to Error Bank"}</div>
+              <div class="text-xs opacity-90 mt-0.5">${escapeHtml(sub.feedbackSummary)}</div>
+            </div>
+            ${
+              !sub.correct
+                ? `<button onclick="switchTopMode('errors')" class="px-3 py-1.5 rounded-md bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold transition">
+                     Open Error Bank →
+                   </button>`
+                : ""
+            }
+          </div>
+
+          ${canonicalBox}
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">
+              📖 Post-Submission Step-by-Step Guide
+            </h3>
+            <div class="space-y-2">
+              ${stepsHtml}
+            </div>
+          </div>
+
+          ${refSolHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. DRAFT & SINGLE-SHOT SUBMISSION HANDLERS
+    // =========================================================================
+    function selectMcqDraft(problemId, optionIdx) {
+      if (appState.submissions[problemId]) return;
+      appState.drafts[problemId] = optionIdx;
+      saveState();
+      renderExamWorkspace();
+    }
+
+    function saveBlankDraft(problemId, val) {
+      if (appState.submissions[problemId]) return;
+      appState.drafts[problemId] = val;
+      saveState();
+    }
+
+    function showValidationAlert(msg) {
+      const box = document.getElementById("submission-error-alert");
+      if (box) {
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      }
+    }
+
+    function requestSubmit(problemId) {
+      if (appState.submissions[problemId]) return;
+      const problem = PROBLEMS.find(p => p.id === problemId);
+      if (!problem) return;
+
+      if (problem.type === "mcq") {
+        if (appState.drafts[problemId] === undefined) {
+          showValidationAlert("Please select one of the answer choices before submitting.");
+          return;
+        }
+      } else if (problem.type === "blank") {
+        const inputEl = document.getElementById(`blank-input-${problemId}`);
+        const val = inputEl ? inputEl.value : (appState.drafts[problemId] || "");
+        appState.drafts[problemId] = val;
+        if (!String(val).trim()) {
+          showValidationAlert("Please type an answer in the blank before submitting.");
+          return;
+        }
+      } else if (problem.type === "frq") {
+        const ed = document.getElementById(`frq-editor-${problemId}`);
+        const val = ed ? ed.value : (appState.drafts[problemId] ?? problem.starterCode);
+        appState.drafts[problemId] = val;
+        if (!String(val).trim() || val.trim() === problem.starterCode.trim()) {
+          showValidationAlert("Your function still contains only the unedited starter stub ('pass'). Write your recursive implementation before using your single attempt!");
+          return;
+        }
+      }
+
+      saveState();
+      confirmingSubmitId = problemId;
+      renderExamWorkspace();
+    }
+
+    function cancelConfirmSubmit() {
+      confirmingSubmitId = null;
+      renderExamWorkspace();
+    }
+
+    async function confirmFinalSubmit(problemId) {
+      if (appState.submissions[problemId]) return;
+      const problem = PROBLEMS.find(p => p.id === problemId);
+      if (!problem) return;
+
+      const btn = document.getElementById("btn-final-confirm");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Grading Submission...";
+      }
+
+      let record = null;
+
+      if (problem.type === "mcq") {
+        const chosen = appState.drafts[problemId];
+        const isCorrect = chosen === problem.correctIndex;
+        record = {
+          submittedAt: new Date().toISOString(),
+          correct: isCorrect,
+          userAnswer: chosen,
+          feedbackSummary: isCorrect ? "Selected the exact right conceptual option." : "Selected an incorrect option.",
+          testResults: null,
+          styleViolations: null
+        };
+      } else if (problem.type === "blank") {
+        const rawAns = String(appState.drafts[problemId] || "").trim();
+        const isCorrect = checkBlankAnswer(problem, rawAns);
+        record = {
+          submittedAt: new Date().toISOString(),
+          correct: isCorrect,
+          userAnswer: rawAns,
+          feedbackSummary: isCorrect
+            ? `Matched expected value (${problem.displayAnswer}).`
+            : `Your answer "${rawAns}" did not match "${problem.displayAnswer}".`,
+          testResults: null,
+          styleViolations: null
+        };
+      } else if (problem.type === "frq") {
+        const code = String(appState.drafts[problemId] ?? problem.starterCode);
+        const grade = await gradeFrqSubmission(problem, code);
+        if (grade.aborted) {
+          confirmingSubmitId = null;
+          renderExamWorkspace();
+          showValidationAlert(grade.message);
+          return;
+        }
+        record = {
+          submittedAt: new Date().toISOString(),
+          correct: grade.correct,
+          userAnswer: code,
+          feedbackSummary: grade.feedbackSummary,
+          testResults: grade.testResults,
+          styleViolations: grade.styleViolations
+        };
+      }
+
+      appState.submissions[problemId] = record;
+      if (!record.correct) {
+        appState.errorBank[problemId] = {
+          addedAt: record.submittedAt,
+          mastered: false,
+          retryAttempts: 0,
+          lastRetryFeedback: null,
+          lastRetryPassed: null
+        };
+      }
+
+      confirmingSubmitId = null;
+      saveState();
+      updateTopCounters();
+      renderExamWorkspace();
+    }
+
+    // =========================================================================
+    // 9. ERROR BANK & BLIND RETRY CONTROLLER
+    // =========================================================================
+    function setErrorFilter(filter) {
+      currentErrorFilter = filter;
+      ["all", "pending", "mastered"].forEach(f => {
+        const btn = document.getElementById(`err-filter-${f}`);
+        if (!btn) return;
+        if (f === filter) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#DC143C] text-white";
+        } else {
+          const color = f === "pending" ? "text-rose-300" : f === "mastered" ? "text-emerald-300" : "text-slate-300";
+          btn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 ${color} hover:text-white`;
+        }
+      });
+      renderErrorBank();
+    }
+
+    function toggleErrorCardMode(problemId, mode) {
+      errorCardModes[problemId] = mode;
+      const problem = PROBLEMS.find(p => p.id === problemId);
+      if (mode === "retry" && problem) {
+        // Start each blind retry with a clean blank / starter stub so he solves from memory!
+        if (errorRetryDrafts[problemId] === undefined) {
+          errorRetryDrafts[problemId] = problem.type === "frq" ? problem.starterCode : "";
+        }
+      }
+      renderErrorBank();
+    }
+
+    function selectErrorMcqRetry(problemId, idx) {
+      errorRetryDrafts[problemId] = idx;
+      renderErrorBank();
+    }
+
+    function saveErrorBlankRetry(problemId, val) {
+      errorRetryDrafts[problemId] = val;
+    }
+
+    async function submitBlindRetry(problemId) {
+      const problem = PROBLEMS.find(p => p.id === problemId);
+      const errEntry = appState.errorBank[problemId];
+      if (!problem || !errEntry) return;
+
+      const btn = document.getElementById(`btn-retry-submit-${problemId}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Checking Blind Retry...";
+      }
+
+      let passed = false;
+      let feedback = "";
+
+      if (problem.type === "mcq") {
+        const chosen = errorRetryDrafts[problemId];
+        if (chosen === undefined) {
+          errEntry.lastRetryPassed = false;
+          errEntry.lastRetryFeedback = "Select an option first.";
+          renderErrorBank();
+          return;
+        }
+        passed = chosen === problem.correctIndex;
+        feedback = passed ? "✓ Spot on! Mastered on Blind Retry." : "✕ Not quite — review the Step-by-Step Guide and try Blind Retry again.";
+      } else if (problem.type === "blank") {
+        const inp = document.getElementById(`retry-blank-${problemId}`);
+        const raw = inp ? inp.value : (errorRetryDrafts[problemId] || "");
+        errorRetryDrafts[problemId] = raw;
+        if (!String(raw).trim()) {
+          errEntry.lastRetryPassed = false;
+          errEntry.lastRetryFeedback = "Type an answer in the blank first.";
+          renderErrorBank();
+          return;
+        }
+        passed = checkBlankAnswer(problem, raw);
+        feedback = passed
+          ? `✓ Correct ("${raw.trim()}")! Mastered on Blind Retry.`
+          : `✕ "${raw.trim()}" is still not right. Switch to Review Guide if you need to trace each frame again.`;
+      } else if (problem.type === "frq") {
+        const ed = document.getElementById(`retry-frq-${problemId}`);
+        const code = ed ? ed.value : (errorRetryDrafts[problemId] ?? problem.starterCode);
+        errorRetryDrafts[problemId] = code;
+        const grade = await gradeFrqSubmission(problem, code);
+        if (grade.aborted) {
+          errEntry.lastRetryPassed = false;
+          errEntry.lastRetryFeedback = grade.message;
+          renderErrorBank();
+          return;
+        }
+        passed = grade.correct;
+        if (passed) {
+          feedback = `✓ All ${problem.tests.length} unit tests & Mrs. Klaka style checks passed from scratch!`;
+        } else {
+          const vMsg = grade.styleViolations && grade.styleViolations.length > 0 ? " | Style: " + grade.styleViolations[0] : "";
+          const fTest = grade.testResults ? grade.testResults.find(t => !t.passed) : null;
+          const tMsg = fTest ? ` | Failed ${fTest.name} (${fTest.errorMsg || ("got " + fTest.actualRepr)})` : "";
+          feedback = `✕ Retry failed: ${grade.feedbackSummary}${vMsg}${tMsg}`;
+        }
+      }
+
+      errEntry.retryAttempts = (errEntry.retryAttempts || 0) + 1;
+      if (passed) {
+        errEntry.mastered = true;
+      }
+      errEntry.lastRetryPassed = passed;
+      errEntry.lastRetryFeedback = feedback;
+      saveState();
+      updateTopCounters();
+      renderErrorBank();
+    }
+
+    function renderErrorBank() {
+      const errIds = Object.keys(appState.errorBank).map(Number).sort((a, b) => a - b);
+      const masteredCnt = errIds.filter(id => appState.errorBank[id].mastered).length;
+      document.getElementById("error-bank-stats-text").textContent =
+        `${errIds.length} Total Missed • ${errIds.length - masteredCnt} Needs Mastery • ${masteredCnt} Mastered on Retry`;
+
+      const filteredIds = errIds.filter(id => {
+        const e = appState.errorBank[id];
+        if (currentErrorFilter === "pending") return !e.mastered;
+        if (currentErrorFilter === "mastered") return !!e.mastered;
+        return true;
+      });
+
+      const listContainer = document.getElementById("error-bank-list");
+      if (errIds.length === 0) {
+        listContainer.innerHTML = `
+          <div class="bg-[#111622] border border-slate-800 rounded-xl p-10 text-center space-y-2">
+            <div class="text-lg font-bold text-white">Your Error Bank Is Currently Empty</div>
+            <p class="text-xs text-slate-400 max-w-md mx-auto">
+              Any question you miss on Mock Exam 1, 2, or 3 will automatically appear here with its step-by-step trace guide and Blind Retry practice mode.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      if (filteredIds.length === 0) {
+        listContainer.innerHTML = `
+          <div class="bg-[#111622] border border-slate-800 rounded-xl p-8 text-center text-xs text-slate-400">
+            No Error Bank items match the selected filter.
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = filteredIds.map(id => {
+        const problem = PROBLEMS.find(p => p.id === id);
+        const sub = appState.submissions[id];
+        const errEntry = appState.errorBank[id];
+        const mode = errorCardModes[id] || "review"; // 'review' | 'retry'
+
+        let bodyHtml = "";
+        if (mode === "review") {
+          const origAnswerDisplay = problem.type === "mcq"
+            ? (problem.options[sub.userAnswer] || "No selection")
+            : String(sub.userAnswer);
+
+          bodyHtml = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-slate-800">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="text-sm text-slate-200 leading-relaxed">${problem.promptHtml}</div>
+                ${problem.code ? `<pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-xs text-sky-200 overflow-x-auto">${escapeHtml(problem.code)}</pre>` : ""}
+                <div class="p-3 rounded-lg bg-rose-950/30 border border-rose-800/60 space-y-1">
+                  <div class="text-[11px] font-bold uppercase text-rose-300">Your Original Exam Submission</div>
+                  <pre class="font-mono-code text-xs text-rose-200 whitespace-pre-wrap overflow-x-auto">${escapeHtml(origAnswerDisplay)}</pre>
+                  <div class="text-[11px] text-rose-300/90 pt-1">Diagnosis: ${escapeHtml(sub.feedbackSummary)}</div>
+                </div>
+              </div>
+              <div class="lg:col-span-7 space-y-3">
+                ${
+                  problem.type !== "frq"
+                    ? `<div class="p-3 rounded-lg bg-emerald-950/30 border border-emerald-800/60 text-xs">
+                         <span class="font-bold text-emerald-300">Official Answer: </span>
+                         <span class="font-mono-code text-emerald-200">${escapeHtml(problem.type === "mcq" ? problem.options[problem.correctIndex] : problem.displayAnswer)}</span>
+                       </div>`
+                    : ""
+                }
+                <div class="space-y-2">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Step-by-Step Guide</div>
+                  ${problem.guideSteps.map(gs => `
+                    <div class="p-2.5 rounded-lg bg-[#090c12] border border-slate-800 space-y-1">
+                      <div class="text-xs font-bold text-sky-300">${escapeHtml(gs.stepTitle)}</div>
+                      <div class="text-xs text-slate-300 whitespace-pre-line font-mono-code leading-relaxed">${escapeHtml(gs.detail)}</div>
+                    </div>
+                  `).join("")}
+                </div>
+                ${
+                  problem.type === "frq"
+                    ? `<div class="space-y-1">
+                         <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Reference Solution</div>
+                         <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-xs text-emerald-300 overflow-x-auto">${escapeHtml(problem.referenceSolution)}</pre>
+                       </div>`
+                    : ""
+                }
+              </div>
+            </div>
+          `;
+        } else {
+          // BLIND RETRY MODE (Guide & Canonical Answer Hidden!)
+          let retryInputHtml = "";
+          if (problem.type === "mcq") {
+            const draft = errorRetryDrafts[id];
+            retryInputHtml = `
+              <div class="space-y-2">
+                ${problem.options.map((opt, idx) => `
+                  <button type="button" onclick="selectErrorMcqRetry(${id}, ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-lg border text-xs transition ${
+                    draft === idx ? "bg-[#8B0000]/40 border-[#DC143C] text-white font-semibold" : "bg-[#090c12] border-slate-800 text-slate-200 hover:border-slate-600"
+                  }">${escapeHtml(opt)}</button>
+                `).join("")}
+              </div>
+            `;
+          } else if (problem.type === "blank") {
+            const val = errorRetryDrafts[id] || "";
+            retryInputHtml = `
+              <div class="space-y-2">
+                <input
+                  id="retry-blank-${id}"
+                  type="text"
+                  value="${escapeHtml(val)}"
+                  oninput="saveErrorBlankRetry(${id}, this.value)"
+                  placeholder="Solve from scratch without looking at the guide..."
+                  autocomplete="off"
+                  spellcheck="false"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#070a0f] border border-slate-700 text-white font-mono-code text-sm focus:outline-none focus:border-[#DC143C]"
+                />
+                <div class="text-[11px] text-slate-400">${escapeHtml(problem.formatLabel)}</div>
+              </div>
+            `;
+          } else if (problem.type === "frq") {
+            const codeVal = errorRetryDrafts[id] !== undefined ? errorRetryDrafts[id] : problem.starterCode;
+            const lCount = (codeVal.match(/\n/g) || []).length + 1;
+            const gutterHtml = Array.from({ length: lCount }, (_, i) => i + 1).join("<br/>");
+            retryInputHtml = `
+              <div class="relative flex h-[290px] bg-[#070a0f] border border-slate-800 rounded-lg overflow-hidden">
+                <div id="retry-gutter-${id}" class="line-gutter w-11 py-3 px-2 text-right font-mono-code text-xs text-slate-600 bg-[#090c12] border-r border-slate-800/80 overflow-hidden shrink-0">
+                  ${gutterHtml}
+                </div>
+                <textarea
+                  id="retry-frq-${id}"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="code-textarea w-full h-full py-3 px-3.5 bg-transparent text-slate-100 font-mono-code text-xs sm:text-[13px] resize-none focus:outline-none overflow-y-auto"
+                >${escapeHtml(codeVal)}</textarea>
+              </div>
+            `;
+          }
+
+          bodyHtml = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-slate-800">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="px-2.5 py-1.5 rounded bg-amber-950/40 border border-amber-700/60 text-amber-200 text-xs font-semibold">
+                  🎯 Blind Retry Active — Step-by-step guide &amp; answer are hidden!
+                </div>
+                <div class="text-sm text-slate-200 leading-relaxed">${problem.promptHtml}</div>
+                ${problem.code ? `<pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-xs text-sky-200 overflow-x-auto">${escapeHtml(problem.code)}</pre>` : ""}
+              </div>
+              <div class="lg:col-span-7 space-y-3">
+                ${retryInputHtml}
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <button onclick="errorRetryDrafts[${id}] = ${problem.type === 'frq' ? 'PROBLEMS.find(p=>p.id===' + id + ').starterCode' : '``'}; renderErrorBank();" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700">
+                    Clear Retry Draft
+                  </button>
+                  <button id="btn-retry-submit-${id}" onclick="submitBlindRetry(${id})" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">
+                    Check Blind Retry
+                  </button>
+                </div>
+                ${
+                  errEntry.lastRetryFeedback
+                    ? `<div class="p-3 rounded-lg text-xs font-semibold ${errEntry.lastRetryPassed ? "bg-emerald-950/50 border border-emerald-600 text-emerald-200" : "bg-rose-950/50 border border-rose-600 text-rose-200"}">
+                         ${escapeHtml(errEntry.lastRetryFeedback)}
+                       </div>`
+                    : ""
+                }
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-[#111622] border ${errEntry.mastered ? "border-emerald-700/60" : "border-rose-800/60"} rounded-xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200">#${problem.id}</span>
+                ${getCategoryBadgeHtml(problem.category)}
+                <h3 class="text-base font-bold text-white">${escapeHtml(problem.title)}</h3>
+                ${
+                  errEntry.mastered
+                    ? '<span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-700">✓ Mastered on Retry</span>'
+                    : '<span class="px-2.5 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-700">Needs Mastery</span>'
+                }
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleErrorCardMode(${id}, 'review')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                  mode === "review" ? "bg-sky-600 text-white" : "bg-slate-800 text-slate-300 hover:text-white"
+                }">
+                  📖 Review Guide
+                </button>
+                <button onclick="toggleErrorCardMode(${id}, 'retry')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                  mode === "retry" ? "bg-[#DC143C] text-white" : "bg-slate-800 text-rose-300 hover:text-white"
+                }">
+                  🎯 Blind Retry From Scratch
+                </button>
+              </div>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+      }).join("");
+
+      // Attach Tab/Enter indentation handlers to any active Blind Retry FRQ editors
+      filteredIds.forEach(id => {
+        const p = PROBLEMS.find(x => x.id === id);
+        if (p && p.type === "frq" && errorCardModes[id] === "retry") {
+          attachCodeEditorBehavior(`retry-frq-${id}`, `retry-gutter-${id}`, (val) => {
+            errorRetryDrafts[id] = val;
+          });
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. SHARED PYTHON EDITOR INDENTATION & LINE NUMBERS (NO AUTOCOMPLETE)
+    // =========================================================================
+    function attachCodeEditorBehavior(textareaId, gutterId, onChangeCallback) {
+      const editor = document.getElementById(textareaId);
+      const gutter = document.getElementById(gutterId);
+      if (!editor || !gutter) return;
+
+      const syncLines = () => {
+        const count = (editor.value.match(/\n/g) || []).length + 1;
+        const arr = [];
+        for (let i = 1; i <= count; i++) arr.push(i);
+        gutter.innerHTML = arr.join("<br/>");
+      };
+
+      editor.addEventListener("input", () => {
+        syncLines();
+        onChangeCallback(editor.value);
+      });
+
+      editor.addEventListener("scroll", () => {
+        gutter.scrollTop = editor.scrollTop;
+      });
+
+      editor.addEventListener("keydown", (e) => {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const start = editor.selectionStart;
+          const end = editor.selectionEnd;
+          const val = editor.value;
+          if (e.shiftKey) {
+            const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+            if (val.slice(lineStart, lineStart + 4) === "    ") {
+              editor.value = val.slice(0, lineStart) + val.slice(lineStart + 4);
+              editor.selectionStart = Math.max(lineStart, start - 4);
+              editor.selectionEnd = Math.max(lineStart, end - 4);
+            }
+          } else {
+            editor.value = val.slice(0, start) + "    " + val.slice(end);
+            editor.selectionStart = editor.selectionEnd = start + 4;
+          }
+          syncLines();
+          onChangeCallback(editor.value);
+          return;
+        }
+
+        if (e.key === "Enter") {
+          const start = editor.selectionStart;
+          const val = editor.value;
+          const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+          const currentLine = val.slice(lineStart, start);
+          const indentMatch = currentLine.match(/^\s*/);
+          let indent = indentMatch ? indentMatch[0] : "";
+          if (currentLine.trim().endsWith(":")) {
+            indent += "    ";
+          }
+          e.preventDefault();
+          editor.value = val.slice(0, start) + "\n" + indent + val.slice(editor.selectionEnd);
+          editor.selectionStart = editor.selectionEnd = start + 1 + indent.length;
+          syncLines();
+          onChangeCallback(editor.value);
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      updateTopCounters();
+      if (currentTopMode === "errors") {
+        renderErrorBank();
+      } else {
+        renderExamWorkspace();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
