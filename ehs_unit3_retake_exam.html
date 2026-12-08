@@ -96,6 +96,9 @@
         <button id="nav-tab-drill" onclick="switchTopMode('drill')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
           Filter All (45)
         </button>
+        <button id="nav-tab-cheatsheet" onclick="switchTopMode('cheatsheet')" class="px-2.5 py-1.5 rounded-md text-xs font-bold transition-all text-emerald-300 hover:text-white">
+          📚 Cheat Sheet
+        </button>
         <button id="nav-tab-errors" onclick="switchTopMode('errors')" class="px-3 py-1.5 rounded-md text-xs font-bold transition-all text-rose-300 hover:text-white flex items-center gap-1.5">
           <span>📕 Error Bank</span>
           <span id="nav-error-badge" class="px-1.5 py-0.2 rounded-full text-[11px] font-mono-code bg-rose-950 text-rose-200 border border-rose-700">0</span>
@@ -199,6 +202,431 @@
       <!-- Populated dynamically -->
     </div>
   </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW C: MASTER CHEAT SHEET (BIG-O, RECURSION, BACKTRACKING & PYTHON DS)   -->
+  <!-- ========================================================================= -->
+  <main id="view-cheatsheet" class="hidden flex-1 max-w-[1550px] w-full mx-auto px-3 sm:px-4 py-4 space-y-5">
+
+    <!-- Header & Quick Filter / Search Bar -->
+    <section class="bg-[#111622] border border-slate-800 rounded-xl p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-700">
+              Tuesday Retake Quick-Review Guide
+            </span>
+            <span class="text-xs text-slate-400">Mrs. Klaka's Unit 3 Rules + Essential Python Syntax &amp; Data Structures</span>
+          </div>
+          <h2 class="text-xl font-bold text-white">
+            📚 Unit 3 &amp; Python Data Structures Master Cheat Sheet
+          </h2>
+          <p class="text-xs text-slate-300 max-w-3xl leading-relaxed">
+            Review every high-yield exam concept in one place: <strong>Big-O &amp; Hidden Loops</strong>, <strong>Recursion &amp; Call-Stack Tracing</strong>, <strong>Choose / Explore / Unchoose Backtracking</strong>, and <strong>Python Control Flow &amp; Collection Methods</strong> (<code>str</code>, <code>list</code>, <code>set</code>, <code>dict</code>, <code>Stack</code>, <code>Queue</code>, <code>for</code>/<code>range</code>, <code>if</code>/<code>elif</code>/<code>else</code>).
+          </p>
+        </div>
+
+        <!-- Live Keyword Search -->
+        <div class="w-full sm:w-80">
+          <input
+            id="cs-search-input"
+            type="text"
+            oninput="filterCheatSheetCards()"
+            placeholder="Search (e.g. insert, slice, set, elif, knapsack, stack)..."
+            class="w-full px-3.5 py-2 rounded-lg bg-[#070a0f] border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#DC143C]"
+          />
+        </div>
+      </div>
+
+      <!-- Section Jump / Filter Pills -->
+      <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Section:</span>
+        <button onclick="setCheatSheetSection('all')" id="cs-sec-all" class="px-3 py-1 rounded-md text-xs font-semibold bg-[#DC143C] text-white">All Sections</button>
+        <button onclick="setCheatSheetSection('bigo')" id="cs-sec-bigo" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-amber-300 hover:text-white">⏱ Time Complexity &amp; Big-O</button>
+        <button onclick="setCheatSheetSection('recursion')" id="cs-sec-recursion" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-sky-300 hover:text-white">🔁 Recursion &amp; Tracing</button>
+        <button onclick="setCheatSheetSection('backtrack')" id="cs-sec-backtrack" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-rose-300 hover:text-white">🧭 Backtracking &amp; Rubric Rules</button>
+        <button onclick="setCheatSheetSection('python')" id="cs-sec-python" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-emerald-300 hover:text-white">🐍 Python Control Flow &amp; Data Structures</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: TIME COMPLEXITY & BIG-O ANALYSIS                           -->
+    <!-- ===================================================================== -->
+    <section data-cs-section="bigo" class="cs-section-group space-y-3.5">
+      <div class="flex items-center gap-2 px-1">
+        <span class="text-base font-extrabold text-amber-300">1. Time Complexity &amp; Big-O Analysis (Decks 1 &amp; 5)</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Efficiency Hierarchy & Simplification Rules -->
+        <div class="cs-card lg:col-span-5 bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-amber-300">Big-O Efficiency Hierarchy (Best → Worst)</h3>
+          <div class="p-2.5 rounded-lg bg-[#070a0f] border border-slate-800 font-mono-code text-xs text-emerald-300 overflow-x-auto">
+            O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2^n) &lt; O(n!) &lt; O(n·n!)
+          </div>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Worst-Case as n → ∞:</strong> Always analyze the <em>worst-case</em> branch and keep only the single <strong>fastest-growing (rightmost)</strong> term.</li>
+            <li><strong>Drop Constants &amp; Lower Terms:</strong> <code class="font-mono-code text-amber-200">14n² + 85n log n + 9n³ + 250</code> → <code class="font-mono-code text-emerald-300 font-bold">O(n³)</code>.</li>
+            <li><strong>Sequential Blocks ADD (Take Max):</strong> An <code class="font-mono-code">O(n²)</code> loop followed by a separate <code class="font-mono-code">O(n³)</code> loop is <code class="font-mono-code text-emerald-300">O(n² + n³) = O(n³)</code> (do <em>not</em> multiply to <code class="font-mono-code">O(n⁵)</code>!).</li>
+            <li><strong>Nested Loops MULTIPLY:</strong> A loop of <code class="font-mono-code">a</code> containing a loop of <code class="font-mono-code">b</code> is <code class="font-mono-code text-emerald-300">O(a * b)</code>. Calling <code class="font-mono-code">binary_search(n)</code> inside <code class="font-mono-code">for i in range(m):</code> is <code class="font-mono-code text-emerald-300">O(m log n)</code>.</li>
+            <li><strong>Halving / Dividing Loops:</strong> If <code class="font-mono-code">k = k // 2</code> (or <code class="font-mono-code">k // 3</code>, <code class="font-mono-code">k * 2</code>) each step, that loop runs in <code class="font-mono-code text-emerald-300">O(log n)</code> steps!</li>
+          </ul>
+        </div>
+
+        <!-- Exam Trap Comparison Table -->
+        <div class="cs-card lg:col-span-7 bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-rose-300">⚠ High-Yield Unit 3 Big-O Exam Traps</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400 text-[11px] uppercase">
+                  <th class="py-1.5 pr-2">Code Pattern / Function</th>
+                  <th class="py-1.5 px-2">True Big-O</th>
+                  <th class="py-1.5 pl-2">Why? (Don't Fall For the Trap!)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                <tr>
+                  <td class="py-2 pr-2 font-mono-code text-amber-200">for i in range(n):<br/>&nbsp;&nbsp;lst.insert(0, x)</td>
+                  <td class="py-2 px-2 font-mono-code font-bold text-rose-300">O(n²)</td>
+                  <td class="py-2 pl-2 text-slate-300"><strong>Hidden Loop!</strong> <code class="font-mono-code">.insert(0, x)</code> and <code class="font-mono-code">.pop(0)</code> shift all elements in <code class="font-mono-code">O(n)</code>. Use backward loop + <code class="font-mono-code">.append()</code> for <code class="font-mono-code text-emerald-300">O(n)</code>.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-mono-code text-amber-200">for x in list_a:<br/>&nbsp;&nbsp;if x in col_b:</td>
+                  <td class="py-2 px-2 font-mono-code font-bold text-sky-300">list: O(n²)<br/>set: O(n)</td>
+                  <td class="py-2 pl-2 text-slate-300"><code class="font-mono-code">x in my_list</code> scans linearly in <code class="font-mono-code">O(n)</code>; <code class="font-mono-code">x in my_set</code> hashes in <code class="font-mono-code text-emerald-300">O(1)</code>! Convert <code class="font-mono-code">set(list_b)</code> first.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-mono-code text-amber-200">factorial(n)<br/>return n * fact(n-1)</td>
+                  <td class="py-2 px-2 font-mono-code font-bold text-emerald-300">O(n)</td>
+                  <td class="py-2 pl-2 text-slate-300">Count <strong>steps</strong>, NOT return value size! Makes <code class="font-mono-code">n</code> linear calls of <code class="font-mono-code">O(1)</code> math → <code class="font-mono-code">O(n)</code> (NOT <code class="font-mono-code">O(n!)</code>).</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-mono-code text-amber-200">faster_power(x, n)</td>
+                  <td class="py-2 px-2 font-mono-code font-bold text-emerald-300">Saved: O(log n)<br/><span class="text-rose-300">Twice: O(n)</span></td>
+                  <td class="py-2 pl-2 text-slate-300">Saving <code class="font-mono-code">half = fp(x, n//2)</code> makes 1 call per level (<code class="font-mono-code">O(log n)</code>). Calling <code class="font-mono-code">fp(x, n//2) * fp(x, n//2)</code> branches twice for <code class="font-mono-code">log₂ n</code> levels → <code class="font-mono-code">2^(log₂ n) = O(n)</code>!</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-mono-code text-amber-200">fibonacci(n) vs.<br/>additive_seq(n, t0, t1)</td>
+                  <td class="py-2 px-2 font-mono-code font-bold text-rose-300">fib: O(2^n)<br/><span class="text-emerald-300">add: O(n)</span></td>
+                  <td class="py-2 pl-2 text-slate-300"><code class="font-mono-code">fib(n-1)+fib(n-2)</code> doubles calls for <code class="font-mono-code">n</code> levels (<code class="font-mono-code">O(2^n)</code>). Passing <code class="font-mono-code">(n-1, t1, t0+t1)</code> forward makes 1 linear chain (<code class="font-mono-code text-emerald-300">O(n)</code>).</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-mono-code text-amber-200">get_permutations1 vs.<br/>get_permutations2</td>
+                  <td class="py-2 px-2 font-mono-code font-bold text-rose-300">P1: O(n*n!)<br/><span class="text-emerald-300">P2: O(n!)</span></td>
+                  <td class="py-2 pl-2 text-slate-300">P1 adds an extra inner loop <code class="font-mono-code">for sub in perms:</code> (<code class="font-mono-code">O(n*n!)</code>). P2 passes <code class="font-mono-code">current_perm + ch</code> forward and calls <code class="font-mono-code">updated_set.update(perms)</code> (<code class="font-mono-code text-emerald-300">O(n!)</code>).</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-mono-code text-amber-200">move_tower(n, s, e, t)</td>
+                  <td class="py-2 px-2 font-mono-code font-bold text-amber-300">O(2^n)</td>
+                  <td class="py-2 pl-2 text-slate-300">Two recursive calls of size <code class="font-mono-code">n - 1</code> per level → <code class="font-mono-code">2^n - 1</code> moves (<code class="font-mono-code">O(2^n)</code> / <code class="font-mono-code">O(a^n)</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: RECURSION & CALL-STACK CODE TRACING                        -->
+    <!-- ===================================================================== -->
+    <section data-cs-section="recursion" class="cs-section-group space-y-3.5">
+      <div class="flex items-center gap-2 px-1">
+        <span class="text-base font-extrabold text-sky-300">2. Core Recursion &amp; Call-Stack Tracing (Decks 2 &amp; 3)</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- The 3 Musts + Call-Stack Unwinding -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-sky-300">The "3 Musts" &amp; Unwinding Traces</h3>
+          <ol class="text-xs text-slate-300 space-y-1 list-decimal pl-4 leading-relaxed">
+            <li>Must cover <strong>all valid inputs</strong>.</li>
+            <li>Must have a <strong>base case</strong> with NO recursive call.</li>
+            <li>Every recursive call must move <strong>closer to the base case</strong> (watch odd/even skips!).</li>
+          </ol>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-2.5 font-mono-code text-[11px] text-sky-200 overflow-x-auto">def mystery(n):
+    print(n)          # 1) Prints GOING DOWN
+    if n &gt; 0:
+        mystery(n - 5)
+        print(n)      # 2) Prints UNWINDING UP
+
+# mystery(11) -&gt; 11, 6, 1, -4, 1, 6, 11
+# Trap: At n = -4, if n &gt; 0 is False,
+# so -4 prints ONLY ONCE!</pre>
+        </div>
+
+        <!-- Divide & Conquer + String Slicing -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-sky-300">Divide &amp; Conquer &amp; String Recursion</h3>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-2.5 font-mono-code text-[11px] text-emerald-300 overflow-x-auto"># 1. O(log n) faster_power (Save half_pow ONCE!)
+def faster_power(x, n):
+    if n == 0:
+        return 1
+    elif n % 2 == 1:
+        return x * faster_power(x, n - 1)
+    else:
+        half_pow = faster_power(x, n // 2)
+        return half_pow * half_pow
+
+# 2. Pure Recursive Palindrome (Zero Loops!)
+def is_palindrome(s: str) -&gt; bool:
+    if len(s) &lt;= 1:
+        return True
+    if s[0] != s[-1]:
+        return False
+    return is_palindrome(s[1:-1])</pre>
+        </div>
+
+        <!-- Towers of Hanoi & Pass-Forward Permutations -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-sky-300">Towers of Hanoi &amp; `get_permutations2`</h3>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-2.5 font-mono-code text-[11px] text-emerald-300 overflow-x-auto"># 3. Towers of Hanoi (2^n - 1 moves)
+def move_tower(disc, start, end, temp):
+    if disc == 1:
+        end.push(start.pop())
+    else:
+        move_tower(disc - 1, start, temp, end)
+        end.push(start.pop())
+        move_tower(disc - 1, temp, end, start)
+
+# 4. O(n!) Pass-Forward Permutations (No inner loop!)
+def get_permutations2(letters, cur=""):
+    if len(letters) == 0:
+        return {cur}
+    out = set()
+    for i in range(len(letters)):
+        rem = letters[:i] + letters[i+1:]
+        out.update(get_permutations2(rem, cur + letters[i]))
+    return out</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: BACKTRACKING & MRS. KLAKA'S STRICT RUBRIC RULES            -->
+    <!-- ===================================================================== -->
+    <section data-cs-section="backtrack" class="cs-section-group space-y-3.5">
+      <div class="flex items-center gap-2 px-1">
+        <span class="text-base font-extrabold text-rose-300">3. Backtracking (Choose / Explore / Unchoose) &amp; Rubric Rules (Decks 4, 5 &amp; 6)</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- In-Place Set & List Backtracking -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-rose-300">In-Place Set &amp; List Backtracking</h3>
+          <p class="text-xs text-slate-300">
+            <strong>Rule:</strong> Never use <code class="font-mono-code text-rose-300">deepcopy</code>! Mutate the shared set/list before recursing, and <strong>ALWAYS undo (Unchoose)</strong> before returning.
+          </p>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-2.5 font-mono-code text-[11px] text-emerald-300 overflow-x-auto"># Set Choose/Unchoose (subset_sum_exists)
+def subset_sum_exists(numbers: set[int], target: int) -&gt; bool:
+    if len(numbers) == 0:
+        return target == 0
+    num = numbers.pop()            # 1. CHOOSE
+    ok = (subset_sum_exists(numbers, target) or
+          subset_sum_exists(numbers, target - num)) # 2. EXPLORE
+    numbers.add(num)               # 3. UNCHOOSE!
+    return ok
+
+# List Choose/Unchoose (L5_dominos.py)
+dom = dominos.pop(i)               # 1. CHOOSE
+# ... explore recursive branches ...
+dominos.insert(i, dom)             # 3. UNCHOOSE (even before early return True!)</pre>
+        </div>
+
+        <!-- Slide 25 Knapsack Rule (NO Arm's-Length Recursion!) -->
+        <div class="cs-card bg-[#111622] border border-rose-800/60 rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-amber-300">🚨 Slide 25 Rule: NO Arm's-Length Recursion!</h3>
+          <p class="text-xs text-amber-100/90 leading-relaxed">
+            Mrs. Klaka's exact rule: <em>"Don't check for weight before your recursive call! Arms length recursion is considered bad style ;) Check weight in the base case instead."</em>
+          </p>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-2.5 font-mono-code text-[11px] text-emerald-300 overflow-x-auto">def knapsack(items: list[tuple[int, int]], max_weight: int):
+    # MUST check max_weight &lt; 0 FIRST (before len == 0)!
+    if max_weight &lt; 0:
+        return float("-inf")
+    if len(items) == 0:
+        return 0
+    w, v = items[0]
+    rest = items[1:]
+    # Recurse UNCONDITIONALLY (no `if w &lt;= max_weight:`!)
+    exclude = knapsack(rest, max_weight)
+    include = v + knapsack(rest, max_weight - w)
+    return max(exclude, include)</pre>
+        </div>
+
+        <!-- 2D Grid Backtracking (Rat Maze, N-Queens, Sudoku) -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-rose-300">2D Grid Backtracking (`Maze`, `Queens`, `Sudoku`)</h3>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-2.5 font-mono-code text-[11px] text-emerald-300 overflow-x-auto"># Rat Maze: Base-case bounds check + '@' visited marker
+def solve_maze(maze, r, c) -&gt; bool:
+    if r &lt; 0 or r &gt;= len(maze) or c &lt; 0 or c &gt;= len(maze[0]):
+        return False
+    if maze[r][c] in ("#", "@"):
+        return False
+    if maze[r][c] == "E":
+        return True
+    maze[r][c] = "@"               # CHOOSE
+    if (solve_maze(maze, r+1, c) or solve_maze(maze, r-1, c) or
+        solve_maze(maze, r, c+1) or solve_maze(maze, r, c-1)):
+        return True                # Keep '@' on winning path
+    maze[r][c] = "."               # UNCHOOSE dead end!
+    return False
+
+# Sudoku 2x2 / 3x3 Sub-Box Top-Left Corner Formula:
+box = int(len(grid) ** 0.5)
+br, bc = (r // box) * box, (c // box) * box</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: PYTHON CONTROL FLOW & COMMON DATA STRUCTURES               -->
+    <!-- ===================================================================== -->
+    <section data-cs-section="python" class="cs-section-group space-y-3.5">
+      <div class="flex items-center gap-2 px-1">
+        <span class="text-base font-extrabold text-emerald-300">4. Python Control Flow &amp; Common Data Structures Reference</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- Card 4A: Conditionals, Math/Division & Loops -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-300">A. `if / elif / else`, Operators &amp; `for` / `range()`</h3>
+            <span class="text-[11px] font-mono-code text-slate-400">Control Flow</span>
+          </div>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed"># 1. Conditionals &amp; Booleans (NO `else if`, NO `&amp;&amp;` / `||`!)
+if x &gt; 10 and not is_locked:
+    status = "high"
+elif x == 10 or x == 0:     # Use `elif`, capitalized `True`, `False`, `None`
+    status = "boundary"
+else:
+    status = "low"
+
+# 2. Division, Digits &amp; Infinity
+7 / 2          # 3.5  (float division)
+7 // 2         # 3    (integer floor division; note: -3 // 2 == -2!)
+472 % 10       # 2    (last digit)
+472 // 10      # 47   (drop last digit)
+float("inf")   # +infinity (use for min() base cases)
+float("-inf")  # -infinity (use for max() / Knapsack overweight base cases!)
+
+# 3. for Loops &amp; range(start, stop_exclusive, step)
+for item in my_list:                        # Direct element loop
+for i in range(len(my_list)):               # 0, 1, ..., n - 1
+for i in range(len(my_list) - 1, -1, -1):   # Backward: n - 1 down to 0!
+for i, val in enumerate(my_list):           # Both index and value</pre>
+        </div>
+
+        <!-- Card 4B: Strings (str) -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-300">B. Strings (`str` — Immutable Sequence)</h3>
+            <span class="text-[11px] font-mono-code text-slate-400">Slicing &amp; Methods</span>
+          </div>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed">s = "Eastlake"
+len(s)                 # 8   -&gt; O(1)
+s[0], s[-1]            # 'E', 'e' (first &amp; last char) -&gt; O(1)
+
+# Slicing s[start : end_exclusive] -&gt; returns NEW string in O(slice_len)
+s[1:]                  # "astlake"  (drop first char — standard recursion step!)
+s[:-1]                 # "Eastlak"  (drop last char)
+s[1:-1]                # "astlak"   (drop BOTH ends — palindrome recursion!)
+s[:i] + s[i+1:]        # Remove char at index i (used in get_permutations!)
+
+# Common String Methods (strings cannot be mutated in-place: s[0] = 'X' raises TypeError!)
+s.lower(), s.upper()   # "eastlake", "EASTLAKE"
+s.isalnum()            # True if all chars are letters/digits (A-Z, a-z, 0-9)
+s.isalpha(), s.isdigit()
+"lake" in s            # True (substring check)
+s.find("lake")         # 4 (returns starting index, or -1 if not found)
+"".join(["a", "b"])    # "ab" (joins list of strings in O(n))</pre>
+        </div>
+
+        <!-- Card 4C: Lists (list) -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-300">C. Lists (`list` — Mutable Dynamic Array &amp; Big-O Costs)</h3>
+            <span class="text-[11px] font-mono-code text-amber-300">Watch O(1) vs O(n)!</span>
+          </div>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed">nums = [10, 20, 30]
+nums[1] = 99           # O(1) index read / write
+nums.append(40)        # O(1) add to END
+nums.pop()             # O(1) remove &amp; return LAST item (Choose/Unchoose!)
+
+# ⚠ O(n) List Operations (Hidden Loops inside a loop!)
+nums.insert(0, 5)      # O(n) shifts everything right!
+nums.insert(i, val)    # O(n) inserts val at index i (Domino Unchoose!)
+nums.pop(0)            # O(n) shifts everything left!
+nums.pop(i)            # O(n) removes &amp; returns item at index i (Domino Choose!)
+nums.remove(20)        # O(n) removes FIRST matching value (ValueError if missing)
+val in nums            # O(n) linear scan!
+copy_lst = list(nums)  # O(n) shallow snapshot (use at base case when saving paths!)
+
+# Safe 2D Grid Initialization (NEVER use `[[0] * cols] * rows`!)
+grid = [[None for _ in range(cols)] for _ in range(rows)]</pre>
+        </div>
+
+        <!-- Card 4D: Sets (set) & Dictionaries (dict) -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-300">D. Sets (`set`) &amp; Dictionaries (`dict`) — O(1) Hashing!</h3>
+            <span class="text-[11px] font-mono-code text-emerald-300">O(1) Lookup</span>
+          </div>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed"># 1. Python set (Unique items, unordered, O(1) membership!)
+s = set()              # Empty set (TRAP: `{}` makes an empty dict, NOT a set!)
+s = {1, 2, 3}          # Non-empty set literal (or `set(my_list)` in O(n))
+x in s                 # O(1) average lookup! (Use for Sudoku / visited checks!)
+s.add(x)               # O(1) insert single item (Set Unchoose!)
+x = s.pop()            # O(1) remove &amp; return an item (Set Choose!)
+s.discard(x)           # O(1) safe remove (NO error if x missing)
+s.remove(x)            # O(1) remove (raises KeyError if x missing!)
+s.update(other_set)    # Adds all items from other_set (used in get_permutations2!)
+s1 | s2, s1 &amp; s2, s1 - s2  # Union (either), Intersection (both), Difference
+
+# 2. Python dict (Key -&gt; Value mapping, O(1) lookup)
+d = {"A": 1, "B": 2}
+k in d                 # O(1) key check
+d.get(k, 0)            # O(1) safe lookup (returns 0 instead of KeyError if missing)
+d.setdefault(k, [])    # O(1) sets d[k] = [] ONLY if k is not already in d
+for k, v in d.items(): # Iterate key-value pairs cleanly</pre>
+        </div>
+
+        <!-- Card 4E: Eastlake Custom Stack & Queue Classes (Full Width) -->
+        <div class="cs-card lg:col-span-2 bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-emerald-300">E. Eastlake Course `Stack` (LIFO) &amp; `Queue` (FIFO) Interfaces</h3>
+            <span class="text-[11px] font-mono-code text-slate-400">Used in Towers of Hanoi &amp; BFS</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 space-y-1.5">
+              <div class="text-xs font-bold text-rose-300">Stack — LIFO (Last In, First Out)</div>
+              <pre class="font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed">st = Stack()
+st.push(item)      # O(1) push item onto TOP of stack
+top = st.pop()     # O(1) remove &amp; return TOP item (IndexError if empty)
+top = st.peek()    # O(1) read TOP item without removing
+st.is_empty()      # O(1) returns True if stack has 0 items
+st.clear()         # Removes all items
+# Hanoi Move: end_stack.push(start_stack.pop())</pre>
+            </div>
+            <div class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 space-y-1.5">
+              <div class="text-xs font-bold text-sky-300">Queue — FIFO (First In, First Out)</div>
+              <pre class="font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed">q = Queue()
+q.enqueue(item)    # Add item to BACK of line
+front = q.dequeue()# Remove &amp; return item from FRONT of line
+front = q.peek()   # Read FRONT item without removing
+q.is_empty()       # Returns True if queue has 0 items
+q.clear()          # Removes all items
+# Used in Breadth-First Search (BFS) level-by-level exploration</pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
 
   <!-- FOOTER WITH GUARDED ADMIN RESET -->
   <footer class="border-t border-slate-800/80 bg-[#0b0f17] py-3 px-4 mt-auto">
@@ -2342,29 +2770,38 @@ finally:
       currentTopMode = mode;
       confirmingSubmitId = null;
 
-      ["exam1", "exam2", "exam3", "drill", "errors"].forEach(m => {
+      ["exam1", "exam2", "exam3", "drill", "cheatsheet", "errors"].forEach(m => {
         const btn = document.getElementById(`nav-tab-${m}`);
         if (!btn) return;
         if (m === mode) {
           btn.className = m === "errors"
             ? "px-3 py-1.5 rounded-md text-xs font-bold transition-all bg-[#DC143C] text-white shadow-sm flex items-center gap-1.5"
-            : "px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all bg-[#DC143C] text-white shadow-sm";
+            : "px-2.5 py-1.5 rounded-md text-xs font-bold transition-all bg-[#DC143C] text-white shadow-sm";
         } else {
           btn.className = m === "errors"
             ? "px-3 py-1.5 rounded-md text-xs font-bold transition-all text-rose-300 hover:text-white flex items-center gap-1.5"
-            : "px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white";
+            : m === "cheatsheet"
+              ? "px-2.5 py-1.5 rounded-md text-xs font-bold transition-all text-emerald-300 hover:text-white"
+              : "px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white";
         }
       });
 
       const examView = document.getElementById("view-exam");
       const errView = document.getElementById("view-errors");
+      const csView = document.getElementById("view-cheatsheet");
 
       if (mode === "errors") {
         examView.classList.add("hidden");
+        csView.classList.add("hidden");
         errView.classList.remove("hidden");
         renderErrorBank();
+      } else if (mode === "cheatsheet") {
+        examView.classList.add("hidden");
+        errView.classList.add("hidden");
+        csView.classList.remove("hidden");
       } else {
         errView.classList.add("hidden");
+        csView.classList.add("hidden");
         examView.classList.remove("hidden");
         const list = getFilteredProblems();
         if (list.length > 0 && !list.some(p => p.id === activeProblemId)) {
@@ -2373,6 +2810,53 @@ finally:
         renderExamWorkspace();
       }
       updateTopCounters();
+    }
+
+    let currentCsSection = "all";
+    function setCheatSheetSection(sec) {
+      currentCsSection = sec;
+      const styles = {
+        all: "text-slate-300",
+        bigo: "text-amber-300",
+        recursion: "text-sky-300",
+        backtrack: "text-rose-300",
+        python: "text-emerald-300"
+      };
+      ["all", "bigo", "recursion", "backtrack", "python"].forEach(k => {
+        const b = document.getElementById(`cs-sec-${k}`);
+        if (!b) return;
+        b.className = k === sec
+          ? "px-3 py-1 rounded-md text-xs font-semibold bg-[#DC143C] text-white"
+          : `px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 ${styles[k]} hover:text-white`;
+      });
+      filterCheatSheetCards();
+    }
+
+    function filterCheatSheetCards() {
+      const inp = document.getElementById("cs-search-input");
+      const q = inp ? inp.value.trim().toLowerCase() : "";
+      document.querySelectorAll(".cs-section-group").forEach(group => {
+        const secName = group.getAttribute("data-cs-section");
+        const secMatches = currentCsSection === "all" || currentCsSection === secName;
+        if (!secMatches) {
+          group.classList.add("hidden");
+          return;
+        }
+        let anyVisible = false;
+        group.querySelectorAll(".cs-card").forEach(card => {
+          if (!q || card.textContent.toLowerCase().includes(q)) {
+            card.classList.remove("hidden");
+            anyVisible = true;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+        if (anyVisible) {
+          group.classList.remove("hidden");
+        } else {
+          group.classList.add("hidden");
+        }
+      });
     }
 
     function setDrillFilter(filter) {
@@ -3348,6 +3832,8 @@ finally:
       updateTopCounters();
       if (currentTopMode === "errors") {
         renderErrorBank();
+      } else if (currentTopMode === "cheatsheet") {
+        filterCheatSheetCards();
       } else {
         renderExamWorkspace();
       }
