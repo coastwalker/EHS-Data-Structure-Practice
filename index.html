@@ -214,15 +214,15 @@
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-700">
-              Tuesday Retake Quick-Review Guide
+              Tuesday Retake Master Reference
             </span>
-            <span class="text-xs text-slate-400">Mrs. Klaka's Unit 3 Rules + Essential Python Syntax &amp; Data Structures</span>
+            <span class="text-xs text-slate-400">Unit 3 Big-O, Recursion &amp; Backtracking + Complete Unit 1/2 Python Data Structures</span>
           </div>
           <h2 class="text-xl font-bold text-white">
             📚 Unit 3 &amp; Python Data Structures Master Cheat Sheet
           </h2>
           <p class="text-xs text-slate-300 max-w-3xl leading-relaxed">
-            Review every high-yield exam concept in one place: <strong>Big-O &amp; Hidden Loops</strong>, <strong>Recursion &amp; Call-Stack Tracing</strong>, <strong>Choose / Explore / Unchoose Backtracking</strong>, and <strong>Python Control Flow &amp; Collection Methods</strong> (<code>str</code>, <code>list</code>, <code>set</code>, <code>dict</code>, <code>Stack</code>, <code>Queue</code>, <code>for</code>/<code>range</code>, <code>if</code>/<code>elif</code>/<code>else</code>).
+            Covers <strong>Time Complexity &amp; Hidden Loops</strong>, <strong>Recursion &amp; Call-Stack Tracing</strong>, <strong>Choose / Explore / Unchoose Backtracking</strong>, and every essential Python structure &amp; method: <code>if/elif/else</code>, <code>for/while</code>, <code>str</code>, <code>list</code>, <code>dict</code> (Map), <code>set</code>, <code>tuple</code>, <code>Stack</code>, <code>Queue</code>, copying vs. aliasing, and BFS vs. DFS.
           </p>
         </div>
 
@@ -232,7 +232,7 @@
             id="cs-search-input"
             type="text"
             oninput="filterCheatSheetCards()"
-            placeholder="Search (e.g. insert, slice, set, elif, knapsack, stack)..."
+            placeholder="Search (e.g. dict, setdefault, tuple, slice, knapsack)..."
             class="w-full px-3.5 py-2 rounded-lg bg-[#070a0f] border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#DC143C]"
           />
         </div>
@@ -245,7 +245,7 @@
         <button onclick="setCheatSheetSection('bigo')" id="cs-sec-bigo" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-amber-300 hover:text-white">⏱ Time Complexity &amp; Big-O</button>
         <button onclick="setCheatSheetSection('recursion')" id="cs-sec-recursion" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-sky-300 hover:text-white">🔁 Recursion &amp; Tracing</button>
         <button onclick="setCheatSheetSection('backtrack')" id="cs-sec-backtrack" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-rose-300 hover:text-white">🧭 Backtracking &amp; Rubric Rules</button>
-        <button onclick="setCheatSheetSection('python')" id="cs-sec-python" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-emerald-300 hover:text-white">🐍 Python Control Flow &amp; Data Structures</button>
+        <button onclick="setCheatSheetSection('python')" id="cs-sec-python" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-emerald-300 hover:text-white">🐍 Python &amp; Unit 2 Data Structures</button>
       </div>
     </section>
 
@@ -270,6 +270,7 @@
             <li><strong>Sequential Blocks ADD (Take Max):</strong> An <code class="font-mono-code">O(n²)</code> loop followed by a separate <code class="font-mono-code">O(n³)</code> loop is <code class="font-mono-code text-emerald-300">O(n² + n³) = O(n³)</code> (do <em>not</em> multiply to <code class="font-mono-code">O(n⁵)</code>!).</li>
             <li><strong>Nested Loops MULTIPLY:</strong> A loop of <code class="font-mono-code">a</code> containing a loop of <code class="font-mono-code">b</code> is <code class="font-mono-code text-emerald-300">O(a * b)</code>. Calling <code class="font-mono-code">binary_search(n)</code> inside <code class="font-mono-code">for i in range(m):</code> is <code class="font-mono-code text-emerald-300">O(m log n)</code>.</li>
             <li><strong>Halving / Dividing Loops:</strong> If <code class="font-mono-code">k = k // 2</code> (or <code class="font-mono-code">k // 3</code>, <code class="font-mono-code">k * 2</code>) each step, that loop runs in <code class="font-mono-code text-emerald-300">O(log n)</code> steps!</li>
+            <li><strong>Hidden Built-in Costs:</strong> <code class="font-mono-code">len(x)</code> is <code class="font-mono-code text-emerald-300">O(1)</code>, while <code class="font-mono-code">sum(lst)</code>, <code class="font-mono-code">max(lst)</code>, <code class="font-mono-code">min(lst)</code>, <code class="font-mono-code">list(lst)</code>, and <code class="font-mono-code">lst[:]</code> are <code class="font-mono-code text-amber-300">O(n)</code>, and <code class="font-mono-code">sorted(lst)</code> / <code class="font-mono-code">lst.sort()</code> is <code class="font-mono-code text-amber-300">O(n log n)</code>!</li>
           </ul>
         </div>
 
@@ -293,8 +294,8 @@
                 </tr>
                 <tr>
                   <td class="py-2 pr-2 font-mono-code text-amber-200">for x in list_a:<br/>&nbsp;&nbsp;if x in col_b:</td>
-                  <td class="py-2 px-2 font-mono-code font-bold text-sky-300">list: O(n²)<br/>set: O(n)</td>
-                  <td class="py-2 pl-2 text-slate-300"><code class="font-mono-code">x in my_list</code> scans linearly in <code class="font-mono-code">O(n)</code>; <code class="font-mono-code">x in my_set</code> hashes in <code class="font-mono-code text-emerald-300">O(1)</code>! Convert <code class="font-mono-code">set(list_b)</code> first.</td>
+                  <td class="py-2 px-2 font-mono-code font-bold text-sky-300">list: O(n²)<br/>set/dict: O(n)</td>
+                  <td class="py-2 pl-2 text-slate-300"><code class="font-mono-code">x in my_list</code> scans linearly in <code class="font-mono-code">O(n)</code>; <code class="font-mono-code">x in my_set</code> or <code class="font-mono-code">x in my_dict</code> hashes in <code class="font-mono-code text-emerald-300">O(1)</code>!</td>
                 </tr>
                 <tr>
                   <td class="py-2 pr-2 font-mono-code text-amber-200">factorial(n)<br/>return n * fact(n-1)</td>
@@ -480,19 +481,19 @@ br, bc = (r // box) * box, (c // box) * box</pre>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 4: PYTHON CONTROL FLOW & COMMON DATA STRUCTURES               -->
+    <!-- SECTION 4: PYTHON CONTROL FLOW & UNIT 2 DATA STRUCTURES               -->
     <!-- ===================================================================== -->
     <section data-cs-section="python" class="cs-section-group space-y-3.5">
       <div class="flex items-center gap-2 px-1">
-        <span class="text-base font-extrabold text-emerald-300">4. Python Control Flow &amp; Common Data Structures Reference</span>
+        <span class="text-base font-extrabold text-emerald-300">4. Python Control Flow &amp; Complete Unit 1–2 Data Structures Reference</span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-        <!-- Card 4A: Conditionals, Math/Division & Loops -->
+        <!-- Card 4A: Conditionals, Math/Division, for & while Loops -->
         <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-emerald-300">A. `if / elif / else`, Operators &amp; `for` / `range()`</h3>
+            <h3 class="text-sm font-bold text-emerald-300">A. `if / elif / else`, `for` / `range()`, `while` &amp; Math</h3>
             <span class="text-[11px] font-mono-code text-slate-400">Control Flow</span>
           </div>
           <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed"># 1. Conditionals &amp; Booleans (NO `else if`, NO `&amp;&amp;` / `||`!)
@@ -504,18 +505,17 @@ else:
     status = "low"
 
 # 2. Division, Digits &amp; Infinity
-7 / 2          # 3.5  (float division)
-7 // 2         # 3    (integer floor division; note: -3 // 2 == -2!)
-472 % 10       # 2    (last digit)
-472 // 10      # 47   (drop last digit)
-float("inf")   # +infinity (use for min() base cases)
-float("-inf")  # -infinity (use for max() / Knapsack overweight base cases!)
+7 / 2,  7 // 2              # 3.5 (float), 3 (floor int; watch -3 // 2 == -2!)
+472 % 10,  472 // 10        # 2 (last digit), 47 (drop last digit)
+float("inf"), float("-inf") # +inf (for min), -inf (for max / Knapsack base case)
+abs(-5), max(a, b), min(a, b)
 
-# 3. for Loops &amp; range(start, stop_exclusive, step)
+# 3. for Loops, range(start, stop_exclusive, step) &amp; while Loops
 for item in my_list:                        # Direct element loop
 for i in range(len(my_list)):               # 0, 1, ..., n - 1
 for i in range(len(my_list) - 1, -1, -1):   # Backward: n - 1 down to 0!
-for i, val in enumerate(my_list):           # Both index and value</pre>
+for i, val in enumerate(my_list):           # Index + value pair
+while not q.is_empty():                     # Standard Queue / halving loop</pre>
         </div>
 
         <!-- Card 4B: Strings (str) -->
@@ -525,8 +525,7 @@ for i, val in enumerate(my_list):           # Both index and value</pre>
             <span class="text-[11px] font-mono-code text-slate-400">Slicing &amp; Methods</span>
           </div>
           <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed">s = "Eastlake"
-len(s)                 # 8   -&gt; O(1)
-s[0], s[-1]            # 'E', 'e' (first &amp; last char) -&gt; O(1)
+len(s), s[0], s[-1]    # 8, 'E' (first), 'e' (last) -&gt; O(1)
 
 # Slicing s[start : end_exclusive] -&gt; returns NEW string in O(slice_len)
 s[1:]                  # "astlake"  (drop first char — standard recursion step!)
@@ -534,20 +533,20 @@ s[:-1]                 # "Eastlak"  (drop last char)
 s[1:-1]                # "astlak"   (drop BOTH ends — palindrome recursion!)
 s[:i] + s[i+1:]        # Remove char at index i (used in get_permutations!)
 
-# Common String Methods (strings cannot be mutated in-place: s[0] = 'X' raises TypeError!)
-s.lower(), s.upper()   # "eastlake", "EASTLAKE"
+# Common String Methods (strings are immutable: s[0] = 'X' raises TypeError!)
+s.lower(), s.upper(), s.strip()
 s.isalnum()            # True if all chars are letters/digits (A-Z, a-z, 0-9)
 s.isalpha(), s.isdigit()
 "lake" in s            # True (substring check)
-s.find("lake")         # 4 (returns starting index, or -1 if not found)
-"".join(["a", "b"])    # "ab" (joins list of strings in O(n))</pre>
+s.find("lake")         # 4 (starting index, or -1 if not found)
+s.split(",")           # Splits into list[str]; "".join(lst) joins in O(n)</pre>
         </div>
 
         <!-- Card 4C: Lists (list) -->
         <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-emerald-300">C. Lists (`list` — Mutable Dynamic Array &amp; Big-O Costs)</h3>
-            <span class="text-[11px] font-mono-code text-amber-300">Watch O(1) vs O(n)!</span>
+            <h3 class="text-sm font-bold text-emerald-300">C. Lists (`list` — Mutable Dynamic Array)</h3>
+            <span class="text-[11px] font-mono-code text-amber-300">O(1) End vs O(n) Front/Scan</span>
           </div>
           <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed">nums = [10, 20, 30]
 nums[1] = 99           # O(1) index read / write
@@ -561,63 +560,118 @@ nums.pop(0)            # O(n) shifts everything left!
 nums.pop(i)            # O(n) removes &amp; returns item at index i (Domino Choose!)
 nums.remove(20)        # O(n) removes FIRST matching value (ValueError if missing)
 val in nums            # O(n) linear scan!
-copy_lst = list(nums)  # O(n) shallow snapshot (use at base case when saving paths!)
+# Trap: NEVER remove from a list while looping forward over it (indices shift &amp; skip)!
 
-# Safe 2D Grid Initialization (NEVER use `[[0] * cols] * rows`!)
+# Safe 2D Grid Initialization (NEVER use `[[0] * cols] * rows` — aliases rows!)
 grid = [[None for _ in range(cols)] for _ in range(rows)]</pre>
         </div>
 
-        <!-- Card 4D: Sets (set) & Dictionaries (dict) -->
+        <!-- Card 4D: Maps / Dictionaries (dict) — FULL DEDICATED CARD -->
         <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-emerald-300">D. Sets (`set`) &amp; Dictionaries (`dict`) — O(1) Hashing!</h3>
-            <span class="text-[11px] font-mono-code text-emerald-300">O(1) Lookup</span>
+            <h3 class="text-sm font-bold text-emerald-300">D. Maps / Dictionaries (`dict` — Key → Value Pairs)</h3>
+            <span class="text-[11px] font-mono-code text-emerald-300">Unit 2 Lesson 3 • O(1) Hash</span>
           </div>
-          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed"># 1. Python set (Unique items, unordered, O(1) membership!)
-s = set()              # Empty set (TRAP: `{}` makes an empty dict, NOT a set!)
-s = {1, 2, 3}          # Non-empty set literal (or `set(my_list)` in O(n))
-x in s                 # O(1) average lookup! (Use for Sudoku / visited checks!)
-s.add(x)               # O(1) insert single item (Set Unchoose!)
-x = s.pop()            # O(1) remove &amp; return an item (Set Choose!)
-s.discard(x)           # O(1) safe remove (NO error if x missing)
-s.remove(x)            # O(1) remove (raises KeyError if x missing!)
-s.update(other_set)    # Adds all items from other_set (used in get_permutations2!)
-s1 | s2, s1 &amp; s2, s1 - s2  # Union (either), Intersection (both), Difference
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed">d = {}                       # Empty dict (or `dict()`, `{"SEA": "Seattle"}`)
+k in d                       # O(1) check if key exists (checks KEYS, not values!)
 
-# 2. Python dict (Key -&gt; Value mapping, O(1) lookup)
-d = {"A": 1, "B": 2}
-k in d                 # O(1) key check
-d.get(k, 0)            # O(1) safe lookup (returns 0 instead of KeyError if missing)
-d.setdefault(k, [])    # O(1) sets d[k] = [] ONLY if k is not already in d
-for k, v in d.items(): # Iterate key-value pairs cleanly</pre>
+# Safe Access vs. Direct Access
+d["SEA"]                     # O(1) returns value, but CRASHES (KeyError) if missing!
+d.get("SEA", "UNKNOWN")      # O(1) SAFE lookup: returns "UNKNOWN" (or None) if missing
+
+# Add / Overwrite vs. Non-Overwriting Insert
+d["SEA"] = "Tacoma"          # O(1) inserts or OVERWRITES existing value
+d.setdefault("SEA", "Tacoma")# O(1) ONLY sets key if "SEA" is NOT already in d!
+
+# Classic Unit 2 &amp; 3 Dictionary Idioms
+counts[ch] = counts.get(ch, 0) + 1          # 1) Frequency tallying
+groups.setdefault(rank, []).append(card)    # 2) Grouping into dict[str, list]
+val = d.pop("SEA", None)                    # O(1) remove key &amp; return value safely
+del d["SEA"]                                # O(1) delete key (KeyError if missing)
+
+# Efficient Iteration &amp; Key Rules
+for key in d:                # Iterates keys
+for key, val in d.items():   # Iterates (key, value) pairs cleanly
+# Rule: Keys MUST be immutable (int, str, tuple) — lists/sets CANNOT be dict keys!</pre>
         </div>
 
-        <!-- Card 4E: Eastlake Custom Stack & Queue Classes (Full Width) -->
-        <div class="cs-card lg:col-span-2 bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-emerald-300">E. Eastlake Course `Stack` (LIFO) &amp; `Queue` (FIFO) Interfaces</h3>
-            <span class="text-[11px] font-mono-code text-slate-400">Used in Towers of Hanoi &amp; BFS</span>
+        <!-- Card 4E: Sets (set) — FULL DEDICATED CARD -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-300">E. Sets (`set` — Unique Unordered Membership)</h3>
+            <span class="text-[11px] font-mono-code text-emerald-300">Unit 2 Lesson 4 • O(1) Hash</span>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed">s = set()              # Empty set (EXAM TRAP: `{}` creates an empty DICT, not a set!)
+s = {"A", "B", "C"}    # Non-empty set literal, or `set(my_list)` in O(n)
+x in s,  x not in s    # O(1) membership check (critical for Sudoku &amp; visited sets!)
+
+# Add, Remove &amp; In-Place Backtracking Methods
+s.add(x)               # O(1) add single item (no duplicates; Set Unchoose!)
+s.update(iterable)     # Adds all items from list/set (used in get_permutations2!)
+item = s.pop()         # O(1) removes &amp; returns an item (Set Choose in subset_sum!)
+s.discard(x)           # O(1) SAFE remove (does nothing if x is not in s)
+s.remove(x)            # O(1) remove (CRASHES with KeyError if x is not in s!)
+
+# Set Mathematical Algebra (Returns a new set)
+s1 &amp; s2                # Intersection: items in BOTH s1 and s2
+s1 | s2                # Union: items in EITHER s1 or s2 combined
+s1 - s2                # Difference: items in s1 that are NOT in s2
+# Sudoku Valid Candidates: set(symbols) - row_set - col_set - box_set</pre>
+        </div>
+
+        <!-- Card 4F: Tuples (tuple), Mutability & Aliasing vs. Copying -->
+        <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-300">F. Tuples (`tuple`) &amp; Aliasing vs. Shallow / Deep Copy</h3>
+            <span class="text-[11px] font-mono-code text-amber-300">Tracing &amp; Reference Traps</span>
+          </div>
+          <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed"># 1. Tuples — Immutable, Fixed-Order Records (Coordinates, Dominos, Knapsack Items)
+pt = (r, c)                  # Can be stored in a `set` or as a `dict` key!
+weight, value = items[0]     # Tuple unpacking (also `a, b = dom`)
+single = (5,)                # 1-item tuple MUST have trailing comma (`(5)` is just int 5!)
+
+# 2. Reference Aliasing vs. Copying (Huge Code-Tracing &amp; Backtracking Trap!)
+b = a                        # ALIAS! Both point to the SAME list/set/Stack in memory!
+snap = list(current)         # O(n) shallow copy (use at base case: `res.append(list(cur))`
+                             # so later `cur.pop()` does NOT empty your saved answer!)
+# deepcopy(obj):
+#   • Unit 2 Maze BFS: REQUIRED when branching Stack paths in a Queue!
+#   • Unit 3 Backtracking: FORBIDDEN by rubric — mutate &amp; Unchoose in-place instead!</pre>
+        </div>
+
+        <!-- Card 4G: Stack, Queue & Unit 2 BFS vs Unit 3 DFS Backtracking (Full Width) -->
+        <div class="cs-card lg:col-span-2 bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-emerald-300">G. `Stack` (LIFO), `Queue` (FIFO) &amp; Unit 2 BFS vs. Unit 3 DFS Backtracking</h3>
+            <span class="text-[11px] font-mono-code text-slate-400">Unit 2 Ordered ADTs &amp; Search Comparison</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 space-y-1.5">
               <div class="text-xs font-bold text-rose-300">Stack — LIFO (Last In, First Out)</div>
               <pre class="font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed">st = Stack()
-st.push(item)      # O(1) push item onto TOP of stack
-top = st.pop()     # O(1) remove &amp; return TOP item (IndexError if empty)
-top = st.peek()    # O(1) read TOP item without removing
-st.is_empty()      # O(1) returns True if stack has 0 items
-st.clear()         # Removes all items
-# Hanoi Move: end_stack.push(start_stack.pop())</pre>
+st.push(item)      # Add to TOP (O(1))
+top = st.pop()     # Remove &amp; return TOP
+top = st.peek()    # View TOP (no remove)
+st.is_empty()      # True if 0 items
+st.clear()         # Empty stack
+# Use cases: Reversing, brackets, Undo,
+# Towers of Hanoi, Function Call Stack!</pre>
             </div>
             <div class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 space-y-1.5">
               <div class="text-xs font-bold text-sky-300">Queue — FIFO (First In, First Out)</div>
               <pre class="font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed">q = Queue()
-q.enqueue(item)    # Add item to BACK of line
-front = q.dequeue()# Remove &amp; return item from FRONT of line
-front = q.peek()   # Read FRONT item without removing
-q.is_empty()       # Returns True if queue has 0 items
-q.clear()          # Removes all items
-# Used in Breadth-First Search (BFS) level-by-level exploration</pre>
+q.enqueue(item)    # Add to BACK of line
+front = q.dequeue()# Remove &amp; return FRONT
+front = q.peek()   # View FRONT (no remove)
+q.is_empty()       # True if 0 items
+q.clear()          # Empty queue
+# Use cases: Print/order lines, War game,
+# Breadth-First Search (BFS)!</pre>
+            </div>
+            <div class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 space-y-1.5 text-xs text-slate-300 leading-relaxed">
+              <div class="font-bold text-amber-300">BFS (Unit 2) vs. DFS Backtracking (Unit 3)</div>
+              <div><strong class="text-sky-300">• BFS (`Queue` + `visited` set):</strong> Explores level-by-level. Guarantees the <strong>shortest unweighted path</strong> (Unit 2 Maze Adventure).</div>
+              <div><strong class="text-rose-300">• DFS Backtracking (Recursion / Call Stack):</strong> Dives deep down one decision path, then rewinds via <strong>Choose / Explore / Unchoose</strong>. Best for Sudoku, N-Queens, Dominos, Knapsack, Subset Sums, &amp; Permutations!</div>
             </div>
           </div>
         </div>
