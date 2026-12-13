@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eastlake Wolves — Unit 4 Sorting Algorithms Practice &amp; Test Simulator</title>
+  <meta name="description" content="Interactive Unit 4 Sorting Algorithms Test Simulator (MCQs, Pass-by-Pass Traces, Canonical Python FRQs, Error Bank &amp; Master Cheat Sheet) for Eastlake High School Data Structures." />
+  <script src="auth-gate.js"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background-color: #090c12;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .font-mono-code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-variant-ligatures: none;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0d111a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .code-textarea { tab-size: 4; -moz-tab-size: 4; line-height: 1.55rem; caret-color: #DC143C; }
+    .line-gutter { line-height: 1.55rem; user-select: none; }
+    .ehs-crimson-gradient { background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%); }
+    .pill-active {
+      background-color: #8B0000;
+      color: #ffffff;
+      border-color: #DC143C;
+      box-shadow: 0 0 12px rgba(220, 20, 60, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#090c12] text-slate-100 antialiased selection:bg-[#DC143C]/30 selection:text-rose-200">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0e131d]/95 backdrop-blur">
+    <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg ehs-crimson-gradient border border-rose-400/40 flex items-center justify-center text-white font-extrabold text-sm shadow-md">
+          🐺
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">
+              Eastlake HS • Unit 4 Sorting Algorithms Studio
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-rose-950/80 text-rose-200 border border-rose-700/70">
+              Celebration Prep • MCQs, Traces &amp; FRQs
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">
+            Insertion, Selection, Bubble, Merge &amp; Quick Sort + Clash Royale Dictionary Sorter
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Mode Tabs -->
+      <nav class="flex flex-wrap items-center bg-[#090c12] p-1 rounded-lg border border-slate-800 gap-0.5" aria-label="Unit 4 Modes">
+        <button id="nav-tab-mcq" onclick="switchTopMode('mcq')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all bg-[#DC143C] text-white shadow-sm">
+          🧠 MCQs (16)
+        </button>
+        <button id="nav-tab-trace" onclick="switchTopMode('trace')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+          ✏️ Pass &amp; Big-O Traces (8)
+        </button>
+        <button id="nav-tab-frq" onclick="switchTopMode('frq')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+          💻 Coding FRQs (10)
+        </button>
+        <button id="nav-tab-all" onclick="switchTopMode('all')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+          All (34)
+        </button>
+        <button id="nav-tab-cheatsheet" onclick="switchTopMode('cheatsheet')" class="px-2.5 py-1.5 rounded-md text-xs font-bold transition-all text-emerald-300 hover:text-white">
+          📚 Cheat Sheet
+        </button>
+        <button id="nav-tab-errors" onclick="switchTopMode('errors')" class="px-3 py-1.5 rounded-md text-xs font-bold transition-all text-rose-300 hover:text-white flex items-center gap-1.5">
+          <span>📕 Error Bank</span>
+          <span id="nav-error-badge" class="px-1.5 py-0.2 rounded-full text-[11px] font-mono-code bg-rose-950 text-rose-200 border border-rose-700">0</span>
+        </button>
+      </nav>
+
+      <!-- Score Summary, Python Status & Cross-Unit Links -->
+      <div class="flex items-center gap-2 text-xs">
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">
+          <span class="text-slate-400">Score:</span>
+          <span id="nav-score-summary" class="font-mono-code font-bold text-emerald-400">0 / 0</span>
+          <span class="text-slate-600">|</span>
+          <span id="nav-remaining-summary" class="font-mono-code text-slate-300">34 left</span>
+        </div>
+        <div id="engine-status-badge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-950/50 border border-amber-700/50 text-amber-300" title="Real CPython 3.11 + AST Anti-Library-Sort Grader via Pyodide">
+          <span id="engine-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="engine-status-text">Loading Python 3...</span>
+        </div>
+        <div class="hidden xl:flex items-center gap-1">
+          <a href="ehs_unit1_celebration_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition font-medium" title="Unit 1 Studio">U1</a>
+          <a href="ehs_unit2_data_structures_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition font-medium" title="Unit 2 Studio">U2</a>
+          <a href="ehs_unit3_retake_exam.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-rose-300 border border-slate-700 transition font-medium" title="Unit 3 Retake Simulator">U3 Exam</a>
+          <a href="ehs_unit3_frq_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-slate-700 transition font-medium" title="Unit 3 Guided Studio">U3 Notes</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW A: PRACTICE & EXAM WORKSPACE -->
+  <main id="view-exam" class="flex-1 flex flex-col max-w-[1550px] w-full mx-auto px-3 sm:px-4 py-3.5 gap-3.5">
+    <section class="bg-[#111622] border border-slate-800 rounded-xl p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="exam-header-title" class="text-sm font-bold text-white">Unit 4 Multiple-Choice Questions (16)</span>
+          <span id="exam-header-subtitle" class="text-xs text-slate-400">Stability, In-Place vs. Out-of-Place, Sort Detective Pass Snapshots &amp; Complexity</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="exam-section-score" class="text-xs font-mono-code px-2.5 py-1 rounded bg-[#090c12] border border-slate-800 text-slate-300">
+            Submitted: 0 / 16 • Correct: 0
+          </span>
+          <button onclick="stepQuestion(-1)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">← Prev</button>
+          <button onclick="stepQuestion(1)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">Next →</button>
+        </div>
+      </div>
+
+      <div id="question-pills-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+    </section>
+
+    <div id="active-question-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start"></div>
+  </main>
+
+  <!-- VIEW B: PERSISTENT ERROR BANK WITH BLIND RETRY -->
+  <main id="view-errors" class="hidden flex-1 max-w-[1400px] w-full mx-auto px-4 py-5 space-y-4">
+    <div class="bg-[#111622] border border-slate-800 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-200 border border-rose-700">
+            Unit 4 Mistake Notebook
+          </span>
+          <span id="error-bank-stats-text" class="text-xs font-mono-code text-slate-400">0 Missed • 0 Mastered on Retry</span>
+        </div>
+        <h2 class="text-xl font-bold text-white">📕 Unit 4 Error Bank &amp; Blind Retry Studio</h2>
+        <p class="text-xs text-slate-300 max-w-3xl leading-relaxed">
+          Every Unit 4 problem you miss on its first attempt is recorded here so you can study the step-by-step walkthrough and then re-test yourself in <strong>🎯 Blind Retry From Scratch</strong> mode before Thursday's Unit 4 test!
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setErrorFilter('all')" id="err-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#DC143C] text-white">All Mistakes</button>
+        <button onclick="setErrorFilter('pending')" id="err-filter-pending" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-rose-300 hover:text-white">Needs Mastery</button>
+        <button onclick="setErrorFilter('mastered')" id="err-filter-mastered" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-emerald-300 hover:text-white">✓ Mastered on Retry</button>
+      </div>
+    </div>
+    <div id="error-bank-list" class="space-y-4"></div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW C: UNIT 4 SORTING ALGORITHMS MASTER CHEAT SHEET                      -->
+  <!-- ========================================================================= -->
+  <main id="view-cheatsheet" class="hidden flex-1 max-w-[1550px] w-full mx-auto px-3 sm:px-4 py-4 space-y-5">
+
+    <!-- Header & Live Search -->
+    <section class="bg-[#111622] border border-slate-800 rounded-xl p-5 flex flex-wrap items-start justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-700">
+            Unit 4 Celebration Master Reference
+          </span>
+          <span class="text-xs text-slate-400">Iterative Sorts • Merge Sort &amp; Quick Sort • Clash Royale Dictionary Sorter</span>
+        </div>
+        <h2 class="text-xl font-bold text-white">
+          📚 Unit 4 Sorting Algorithms Master Cheat Sheet
+        </h2>
+        <p class="text-xs text-slate-300 max-w-3xl leading-relaxed">
+          Complete quick-review guide covering <strong>Stable vs. Unstable</strong>, <strong>In-Place vs. Out-of-Place</strong>, the <strong>5-Algorithm Big-O Time &amp; Space Matrix</strong>, <strong>"Sort Detective" Pass Signatures</strong>, and canonical Python implementations for <code>Insertion</code>, <code>Selection</code>, <code>Bubble</code>, <code>Merge</code>, and <code>Quick Sort</code>.
+        </p>
+      </div>
+      <div class="w-full sm:w-80">
+        <input
+          id="cs-search-input"
+          type="text"
+          oninput="filterCheatSheetCards()"
+          placeholder="Search (e.g. stable, space, quick, lomuto, clash)..."
+          class="w-full px-3.5 py-2 rounded-lg bg-[#070a0f] border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#DC143C]"
+        />
+      </div>
+    </section>
+
+    <!-- 1. CORE PROPERTIES & MASTER 5-ALGORITHM COMPARISON TABLE -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- 4 Core Vocabulary Definitions (Lesson 1 OneNote) -->
+      <div class="cs-card lg:col-span-4 bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-rose-300">1. Core Sorting Properties (Lesson 1 OneNote)</h3>
+        <ul class="text-xs text-slate-300 space-y-2.5 leading-relaxed">
+          <li class="p-2.5 rounded-lg bg-[#070a0f] border border-slate-800">
+            <strong class="text-emerald-300">Stable Sort:</strong> Retains the original unsorted relative order of elements that have the <strong>same key</strong>.<br/>
+            <span class="text-slate-400">Unit 4 Stable Sorts: <code>Insertion</code>, <code>Bubble</code>, <code>Merge</code>.</span>
+          </li>
+          <li class="p-2.5 rounded-lg bg-[#070a0f] border border-slate-800">
+            <strong class="text-rose-300">Unstable Sort:</strong> Might mix up / flip the original relative order of elements with the same key (due to long-distance swaps).<br/>
+            <span class="text-slate-400">Unit 4 Unstable Sorts: <code>Selection</code>, <code>Quick</code>.</span>
+          </li>
+          <li class="p-2.5 rounded-lg bg-[#070a0f] border border-slate-800">
+            <strong class="text-sky-300">In-Place Sort:</strong> Sorts by modifying the original array directly; does <em>not</em> allocate proportional new arrays (<code>O(1)</code> extra array space; Quick Sort uses <code>O(log n)</code> call stack).<br/>
+            <span class="text-slate-400">Unit 4 In-Place: <code>Insertion</code>, <code>Selection</code>, <code>Bubble</code>, <code>In-Place Quick</code>.</span>
+          </li>
+          <li class="p-2.5 rounded-lg bg-[#070a0f] border border-slate-800">
+            <strong class="text-amber-300">Out-of-Place Sort:</strong> Allocates extra memory / creates new temporary arrays to perform the sort.<br/>
+            <span class="text-slate-400">Unit 4 Out-of-Place: <code>Merge Sort</code> (<code>O(n)</code> space).</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Master 5-Sort Complexity & Property Matrix -->
+      <div class="cs-card lg:col-span-8 bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-amber-300">2. Master Big-O Time, Space &amp; Property Matrix</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 text-[11px] uppercase">
+                <th class="py-2 pr-2">Algorithm</th>
+                <th class="py-2 px-2">Best Time</th>
+                <th class="py-2 px-2">Avg Time</th>
+                <th class="py-2 px-2">Worst Time</th>
+                <th class="py-2 px-2">Space</th>
+                <th class="py-2 px-2">Stable?</th>
+                <th class="py-2 pl-2">Key Exam Notes &amp; Triggers</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70">
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-white">Insertion Sort</td>
+                <td class="py-2.5 px-2 font-mono-code font-bold text-emerald-300">O(n)</td>
+                <td class="py-2.5 px-2 font-mono-code text-amber-200">O(n²)</td>
+                <td class="py-2.5 px-2 font-mono-code text-rose-300">O(n²)</td>
+                <td class="py-2.5 px-2 font-mono-code text-emerald-300">O(1)</td>
+                <td class="py-2.5 px-2 text-emerald-300 font-bold">Yes</td>
+                <td class="py-2.5 pl-2 text-slate-300">Best for <strong>nearly-sorted</strong> or small lists! Worst on reverse-sorted.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-white">Selection Sort</td>
+                <td class="py-2.5 px-2 font-mono-code text-rose-300">O(n²)</td>
+                <td class="py-2.5 px-2 font-mono-code text-rose-300">O(n²)</td>
+                <td class="py-2.5 px-2 font-mono-code text-rose-300">O(n²)</td>
+                <td class="py-2.5 px-2 font-mono-code text-emerald-300">O(1)</td>
+                <td class="py-2.5 px-2 text-rose-300 font-bold">No</td>
+                <td class="py-2.5 pl-2 text-slate-300">Always scans suffix (even if sorted!). Fewest swaps: <strong>at most n-1 swaps (O(n))</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-white">Bubble Sort</td>
+                <td class="py-2.5 px-2 font-mono-code font-bold text-emerald-300">O(n)*</td>
+                <td class="py-2.5 px-2 font-mono-code text-amber-200">O(n²)</td>
+                <td class="py-2.5 px-2 font-mono-code text-rose-300">O(n²)</td>
+                <td class="py-2.5 px-2 font-mono-code text-emerald-300">O(1)</td>
+                <td class="py-2.5 px-2 text-emerald-300 font-bold">Yes</td>
+                <td class="py-2.5 pl-2 text-slate-300">*<code>O(n)</code> best case requires <code>swapped</code> early-exit flag (<code>O(n²)</code> without flag).</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-sky-300">Merge Sort</td>
+                <td class="py-2.5 px-2 font-mono-code font-bold text-emerald-300">O(n log n)</td>
+                <td class="py-2.5 px-2 font-mono-code font-bold text-emerald-300">O(n log n)</td>
+                <td class="py-2.5 px-2 font-mono-code font-bold text-emerald-300">O(n log n)</td>
+                <td class="py-2.5 px-2 font-mono-code text-amber-300">O(n)</td>
+                <td class="py-2.5 px-2 text-emerald-300 font-bold">Yes</td>
+                <td class="py-2.5 pl-2 text-slate-300"><strong>Guaranteed O(n log n)</strong> + Stable! Out-of-place (<code>O(n)</code> temp merge arrays).</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-sky-300">Quick Sort</td>
+                <td class="py-2.5 px-2 font-mono-code font-bold text-emerald-300">O(n log n)</td>
+                <td class="py-2.5 px-2 font-mono-code font-bold text-emerald-300">O(n log n)</td>
+                <td class="py-2.5 px-2 font-mono-code font-bold text-rose-300">O(n²)</td>
+                <td class="py-2.5 px-2 font-mono-code text-sky-300">O(log n)*</td>
+                <td class="py-2.5 px-2 text-rose-300 font-bold">No</td>
+                <td class="py-2.5 pl-2 text-slate-300">Hits <strong>O(n²)</strong> when pivot is min/max (e.g. first/last pivot on <strong>already-sorted</strong> list!). *<code>O(log n)</code> avg / <code>O(n)</code> worst stack space.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. SORT DETECTIVE GUIDE (HOW TO SPOT EACH SORT FROM INTERMEDIATE PASSES) -->
+    <section class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-3">
+      <h3 class="text-sm font-bold text-sky-300">3. "Sort Detective" Cheat Guide — Spotting the Algorithm from Intermediate Pass Snapshots</h3>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+        <div class="p-3 rounded-lg bg-[#070a0f] border border-slate-800 space-y-1">
+          <div class="font-bold text-rose-300">1. Selection Sort</div>
+          <p class="text-slate-300 leading-relaxed">The <strong>k smallest</strong> values of the <em>entire</em> array are locked at indices <code>0..k-1</code> via 1 swap per pass.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[#070a0f] border border-slate-800 space-y-1">
+          <div class="font-bold text-amber-300">2. Bubble Sort</div>
+          <p class="text-slate-300 leading-relaxed">The <strong>k largest</strong> values of the <em>entire</em> array have bubbled and locked into the rightmost indices.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[#070a0f] border border-slate-800 space-y-1">
+          <div class="font-bold text-emerald-300">3. Insertion Sort</div>
+          <p class="text-slate-300 leading-relaxed">First <code>k + 1</code> items are sorted <em>relative to each other</em>, while the <strong>right tail is 100% untouched</strong>!</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[#070a0f] border border-slate-800 space-y-1">
+          <div class="font-bold text-sky-300">4. Merge Sort</div>
+          <p class="text-slate-300 leading-relaxed">Left half <code>[0..mid-1]</code> and right half <code>[mid..n-1]</code> are each <strong>completely sorted internally</strong> before the final merge.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[#070a0f] border border-slate-800 space-y-1">
+          <div class="font-bold text-purple-300">5. Quick Sort</div>
+          <p class="text-slate-300 leading-relaxed">A <strong>pivot</strong> sits at index <code>p</code> with <strong>all values ≤ pivot on its left</strong> and <strong>all values &gt; pivot on its right</strong> (neither side sorted yet).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CANONICAL PYTHON IMPLEMENTATIONS + CLASH ROYALE MULTI-KEY PATTERNS -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <h3 class="text-sm font-bold text-emerald-300">4A. Canonical Iterative Sorts (`Insertion`, `Selection`, `Bubble`)</h3>
+        <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed"># 1. Insertion Sort — O(n) best, O(n^2) worst, O(1) space, STABLE
+def insertion_sort(arr: list[int]) -&gt; list[int]:
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        while j &gt;= 0 and arr[j] &gt; key:   # Strict '&gt;' keeps it STABLE!
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+    return arr
+
+# 2. Selection Sort — O(n^2) best &amp; worst, O(1) space, UNSTABLE, O(n) swaps
+def selection_sort(arr: list[int]) -&gt; list[int]:
+    n = len(arr)
+    for i in range(n - 1):
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] &lt; arr[min_idx]:
+                min_idx = j
+        if min_idx != i:
+            arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    return arr
+
+# 3. Bubble Sort (Optimized) — O(n) best, O(n^2) worst, O(1) space, STABLE
+def bubble_sort(arr: list[int]) -&gt; list[int]:
+    n = len(arr)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - 1 - i):
+            if arr[j] &gt; arr[j + 1]:      # Strict '&gt;' keeps it STABLE!
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swapped = True
+        if not swapped:
+            break
+    return arr</pre>
+      </div>
+
+      <div class="cs-card bg-[#111622] border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <h3 class="text-sm font-bold text-sky-300">4B. Canonical Recursive Sorts (`Merge Sort`, `Quick Sort` &amp; Clash Cards)</h3>
+        <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-[11px] text-slate-200 overflow-x-auto leading-relaxed"># 4. Merge Sort — O(n log n) always, O(n) space (Out-of-Place), STABLE
+def merge_sort(arr: list[int]) -&gt; list[int]:
+    if len(arr) &lt;= 1:
+        return list(arr)
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    merged, i, j = [], 0, 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:          # '&lt;=' (not '&lt;') preserves STABILITY!
+            merged.append(left[i]); i += 1
+        else:
+            merged.append(right[j]); j += 1
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged
+
+# 5. In-Place Quick Sort (Lomuto Partition) — O(n log n) avg, O(n^2) worst, UNSTABLE
+def quick_sort(arr: list[int], low: int = 0, high: int = None) -&gt; list[int]:
+    if high is None:
+        high = len(arr) - 1
+    if low &lt; high:
+        pivot = arr[high]
+        i = low
+        for j in range(low, high):
+            if arr[j] &lt;= pivot:
+                arr[i], arr[j] = arr[j], arr[i]
+                i += 1
+        arr[i], arr[high] = arr[high], arr[i]
+        quick_sort(arr, low, i - 1)
+        quick_sort(arr, i + 1, high)
+    return arr
+
+# 6. Clash Royale Dictionary Multi-Key Tuple Trick:
+# Compare `(card["elixir"], card["name"]) &lt;= (pivot["elixir"], pivot["name"])`
+# OR run STABLE Merge Sort by "name" first, then STABLE Merge Sort by "elixir"!</pre>
+      </div>
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 bg-[#0b0f17] py-3 px-4 mt-auto">
+    <div class="max-w-[1550px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+      <span>Eastlake High School Data Structures • Unit 4 Sorting Algorithms Practice &amp; Celebration Simulator</span>
+      <button onclick="promptAdminReset()" class="text-slate-600 hover:text-rose-400 underline transition">
+        Parent / Admin: Reset Unit 4 Progress
+      </button>
+    </div>
+  </footer>
+
+  <!-- PYODIDE V0.25.0 + CONTROLLER -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js" async onload="initPyodideEngine()" onerror="handlePyodideError()"></script>
+  <script>
+    const PROBLEMS = [
+  {
+    "id": 1,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 1 & 2: Sorting Properties (Stability)",
+    "title": "Q1: Stable vs. Unstable Sorting (Clash Royale Cards)",
+    "promptHtml": "Suppose you have a list of Clash Royale card dictionaries already sorted alphabetically by <code>\"name\"</code>. You now sort that list by <code>\"elixir\"</code> cost. You want cards with the <strong>exact same elixir cost</strong> to remain in alphabetical order by <code>\"name\"</code>. Which property must your second sorting algorithm have, and which algorithms from Unit 4 guarantee it?",
+    "code": "cards = [\n    {\"name\": \"Archers\", \"elixir\": 3},\n    {\"name\": \"Arrows\",  \"elixir\": 3},\n    {\"name\": \"Giant\",   \"elixir\": 5},\n    {\"name\": \"Knight\",  \"elixir\": 3},\n    {\"name\": \"Zap\",     \"elixir\": 2}\n]",
+    "options": [
+      "Stable — Insertion Sort, Bubble Sort, and Merge Sort retain the original relative order of elements with equal keys.",
+      "Stable — Selection Sort and Quick Sort retain the original relative order of elements with equal keys.",
+      "In-Place — Selection Sort, Insertion Sort, and Quick Sort keep equal keys in order because they use O(1) extra array memory.",
+      "Out-of-Place — Only Merge Sort and Quick Sort preserve equal keys because they are recursive."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Define Stability (Lesson 1 & Lesson 2 Warm-Up)",
+        "detail": "A STABLE sorting algorithm retains the original unsorted relative order of elements that have the same key. An UNSTABLE sort might mix up the original order of tied elements."
+      },
+      {
+        "stepTitle": "Step 2: Classify All 5 Unit 4 Sorts by Stability",
+        "detail": "• STABLE (3): Insertion Sort, Bubble Sort, Merge Sort (only swap/take right when strictly out of order).\n• UNSTABLE (2): Selection Sort and Quick Sort (long-distance swaps jump elements over equal keys!)."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 1 & 2: In-Place vs. Out-of-Place Memory",
+    "title": "Q2: In-Place vs. Out-of-Place Sorting & Space Complexity",
+    "promptHtml": "Which statement accurately compares the memory usage (<strong>In-Place vs. Out-of-Place</strong> and <strong>Space Complexity</strong>) of the five Unit 4 sorting algorithms?",
+    "code": null,
+    "options": [
+      "Insertion Sort, Selection Sort, and Bubble Sort are In-Place with O(1) space; canonical Merge Sort is Out-of-Place with O(n) space because merging creates new temporary subarrays.",
+      "Merge Sort and Quick Sort are both Out-of-Place with O(n^2) space because recursion copies the entire array at every level.",
+      "Selection Sort is Out-of-Place with O(n) space, whereas Merge Sort is In-Place with O(1) space.",
+      "All five sorting algorithms in Unit 4 are In-Place and use O(1) auxiliary memory."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Recall In-Place vs. Out-of-Place Definitions (OneNote Lesson 1)",
+        "detail": "• In-Place: Sorts by modifying the original array directly without allocating new proportional arrays.\n• Out-of-Place: Allocates extra arrays to perform the sort."
+      },
+      {
+        "stepTitle": "Step 2: Space Complexity Breakdown",
+        "detail": "• Insertion, Selection, Bubble: O(1) auxiliary space (In-Place).\n• Canonical In-Place Quick Sort: In-place array partitioning, plus O(log n) average / O(n) worst-case recursion call-stack space.\n• Merge Sort: Out-of-Place with O(n) auxiliary space for the temporary merged subarrays."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 1: Iterative Sorts Best-Case Time",
+    "title": "Q3: Best-Case Time Complexity on an Already-Sorted List",
+    "promptHtml": "Suppose the input list <code>[10, 20, 30, 40, 50, 60]</code> is <strong>already sorted</strong> in ascending order. What are the <strong>best-case</strong> time complexities of <strong>Insertion Sort</strong>, <strong>Selection Sort</strong>, and <strong>Merge Sort</strong> on this input?",
+    "code": null,
+    "options": [
+      "Insertion Sort: O(n),  Selection Sort: O(n^2),  Merge Sort: O(n log n)",
+      "Insertion Sort: O(n),  Selection Sort: O(n),    Merge Sort: O(n)",
+      "Insertion Sort: O(n^2), Selection Sort: O(n^2), Merge Sort: O(n log n)",
+      "Insertion Sort: O(1),  Selection Sort: O(n^2),  Merge Sort: O(log n)"
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Insertion Sort Best Case -> O(n)",
+        "detail": "At each index i = 1..n-1, Insertion Sort compares arr[i] with arr[i-1] ONCE, sees arr[i-1] <= arr[i], and immediately moves on with 0 shifts -> n - 1 comparisons = O(n)!"
+      },
+      {
+        "stepTitle": "Step 2: Selection Sort Best Case -> Still O(n^2)!",
+        "detail": "Even when already sorted, Selection Sort has no way to know arr[i] is the minimum of arr[i..n-1] without scanning every remaining element: (n-1) + (n-2) + ... + 1 = O(n^2)."
+      },
+      {
+        "stepTitle": "Step 3: Merge Sort Best Case -> Still O(n log n)",
+        "detail": "Merge Sort always divides all the way down to size-1 base cases across log₂(n) levels and merges n elements per level -> O(n log n)."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 2: Quick Sort Worst-Case Trap",
+    "title": "Q4: When Does Quick Sort Degrade to O(n²)?",
+    "promptHtml": "A student implements canonical Quick Sort by always picking the <strong>last element</strong> <code>arr[high]</code> (or first element <code>arr[low]</code>) as the pivot. Under which input condition does this Quick Sort hit its <strong>O(n²) worst-case time complexity</strong>?",
+    "code": null,
+    "options": [
+      "When the input list is already sorted (or reverse-sorted), causing every partition to split into sizes (n - 1) and 0 across n recursion levels.",
+      "When the input list contains random unsorted integers with no duplicates.",
+      "When the pivot happens to land near the median of each subarray.",
+      "Never — Quick Sort guarantees O(n log n) time in all cases just like Merge Sort."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Analyze Partition Balance",
+        "detail": "Quick Sort achieves O(n log n) when the pivot splits the array into two roughly equal ~n/2 halves (giving log₂ n levels)."
+      },
+      {
+        "stepTitle": "Step 2: See What Happens With Extreme Pivots",
+        "detail": "On an already-sorted array [1, 2, 3, 4, 5], picking the last element (5) puts 4 elements on the left and 0 on the right every single time! Doing O(n) + O(n-1) + ... + O(1) partition work across n levels sums to n(n-1)/2 = O(n^2) time (and O(n) call-stack depth!)."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 1: Sort Detective (Identifying Algorithms from Passes)",
+    "title": "Q5: Sort Detective #1 — Identifying the Algorithm from Pass Snapshots",
+    "promptHtml": "An array starts as <code>[7, 4, 9, 1, 5, 2]</code>. After the first 3 outer-loop passes of an iterative sorting algorithm, the array looks like:<br/><br/>• Initial: <code>[7, 4, 9, 1, 5, 2]</code><br/>• After Pass 1: <code>[4, 7, 9, 1, 5, 2]</code><br/>• After Pass 2: <code>[4, 7, 9, 1, 5, 2]</code><br/>• After Pass 3: <code>[1, 4, 7, 9, 5, 2]</code><br/><br/>Which sorting algorithm produced these exact intermediate states?",
+    "code": null,
+    "options": [
+      "Insertion Sort",
+      "Selection Sort",
+      "Bubble Sort",
+      "Merge Sort"
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Check the Visual Signature of Each Iterative Sort",
+        "detail": "• Selection Sort ALWAYS locks the global minimum `1` into index 0 on Pass 1 (`[1, 4, 9, 7, 5, 2]`). Here `1` stayed at index 3 until Pass 3!\n• Bubble Sort ALWAYS bubbles the global maximum `9` to the very last index 5 on Pass 1 (`[4, 7, 1, 5, 2, 9]`)."
+      },
+      {
+        "stepTitle": "Step 2: Verify Insertion Sort Pass-by-Pass",
+        "detail": "• Pass 1 (i=1, key=4): inserts 4 before 7 -> `[4, 7 | 9, 1, 5, 2]` (untouched right side!)\n• Pass 2 (i=2, key=9): 9 >= 7 so stays put -> `[4, 7, 9 | 1, 5, 2]`\n• Pass 3 (i=3, key=1): shifts 9, 7, 4 right and inserts 1 at index 0 -> `[1, 4, 7, 9 | 5, 2]`."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 1: Sort Detective (Identifying Algorithms from Passes)",
+    "title": "Q6: Sort Detective #2 — Identifying the Algorithm from Pass Snapshots",
+    "promptHtml": "An array starts as <code>[8, 3, 6, 1, 9, 2]</code>. After the first 2 outer-loop passes, the array states are:<br/><br/>• Initial: <code>[8, 3, 6, 1, 9, 2]</code><br/>• After Pass 1: <code>[1, 3, 6, 8, 9, 2]</code><br/>• After Pass 2: <code>[1, 2, 6, 8, 9, 3]</code><br/><br/>Which sorting algorithm is running?",
+    "code": null,
+    "options": [
+      "Selection Sort",
+      "Insertion Sort",
+      "Bubble Sort",
+      "Quick Sort"
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Look at How Many Elements Moved Per Pass",
+        "detail": "• Pass 1: ONLY `8` (index 0) and `1` (the global minimum at index 3) swapped places -> `[1, 3, 6, 8, 9, 2]`.\n• Pass 2: ONLY `3` (index 1) and `2` (the second-smallest at index 5) swapped places -> `[1, 2, 6, 8, 9, 3]`."
+      },
+      {
+        "stepTitle": "Step 2: Recognize Selection Sort's Signature",
+        "detail": "Selection Sort grows the final sorted smallest elements at the front (`[1]`, then `[1, 2]`) using at most ONE swap per pass!"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 1: Selection Sort Unstable Counterexample",
+    "title": "Q7: Why Is Selection Sort Unstable?",
+    "promptHtml": "Consider sorting two-tuple records <code>[(4, 'A'), (4, 'B'), (1, 'C')]</code> by their numeric first element using standard <strong>Selection Sort</strong>. What is the array after Pass 1 (`i = 0`), and why does this prove Selection Sort is <strong>unstable</strong>?",
+    "code": "items = [(4, \"A\"), (4, \"B\"), (1, \"C\")]\n# Sort by item[0] (the integer key)",
+    "options": [
+      "[(1, 'C'), (4, 'B'), (4, 'A')] — swapping index 0 with minimum index 2 jumps (4, 'A') past (4, 'B'), reversing the original order of the two 4s!",
+      "[(1, 'C'), (4, 'A'), (4, 'B')] — Selection Sort shifts elements instead of swapping, which is actually stable.",
+      "[(4, 'B'), (1, 'C'), (4, 'A')] — Selection Sort bubbles the maximum to the right.",
+      "Selection Sort is only unstable on lists of length 10 or more."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Execute Pass 1 (i = 0) of Selection Sort",
+        "detail": "Scanning indices 0..2 finds minimum key `1` at `min_idx = 2` (`(1, 'C')`). Selection Sort swaps `items[0]` (`(4, 'A')`) directly with `items[2]` (`(1, 'C')`)."
+      },
+      {
+        "stepTitle": "Step 2: Observe Relative Order of Equal Keys",
+        "detail": "Before sorting, `(4, 'A')` came BEFORE `(4, 'B')`. After the long-distance swap, the list is `[(1, 'C'), (4, 'B'), (4, 'A')]` (which is now completely sorted numerically, so Pass 2 does nothing), leaving `(4, 'B')` before `(4, 'A')`!"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 1: Bubble Sort Early-Exit Flag",
+    "title": "Q8: Bubble Sort with `swapped` Optimization",
+    "promptHtml": "Consider optimized Bubble Sort (which breaks early if a full pass completes with <code>swapped == False</code>). How many outer passes does it execute on the nearly-sorted list <code>[1, 2, 5, 3, 4, 6]</code> before terminating?",
+    "code": "def bubble_sort_opt(arr: list[int]) -> None:\n    n = len(arr)\n    for i in range(n - 1):\n        swapped = False\n        for j in range(n - 1 - i):\n            if arr[j] > arr[j + 1]:\n                arr[j], arr[j + 1] = arr[j + 1], arr[j]\n                swapped = True\n        if not swapped:\n            break",
+    "options": [
+      "2 passes — Pass 1 bubbles 5 past 3 and 4 to produce [1, 2, 3, 4, 5, 6] (swapped=True); Pass 2 verifies 0 swaps (swapped=False) and breaks!",
+      "1 pass — as soon as Pass 1 finishes, the algorithm immediately knows the array is sorted without checking again.",
+      "5 passes — Bubble Sort always executes n - 1 outer passes even with the swapped flag.",
+      "3 passes — 5 only moves one position right per pass."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Trace Pass 1 (i = 0)",
+        "detail": "Comparing adjacent pairs left-to-right: (1,2) ok, (2,5) ok, (5,3) swaps -> `[1,2,3,5,4,6]`, then (5,4) swaps -> `[1,2,3,4,5,6]`, then (5,6) ok! Note that a LARGE element moving RIGHT can bubble multiple spots in a SINGLE pass! Since swaps occurred, `swapped = True`."
+      },
+      {
+        "stepTitle": "Step 2: Trace Pass 2 (i = 1)",
+        "detail": "Now the array is `[1, 2, 3, 4, 5, 6]`. Pass 2 checks all pairs up to index 4, performs ZERO swaps (`swapped` stays `False`), and hits `if not swapped: break`! Total passes executed = 2."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 2: Merge Sort `merge()` Stability Detail",
+    "title": "Q9: Subtle Bug That Breaks Merge Sort's Stability",
+    "promptHtml": "In Merge Sort's <code>merge(left, right)</code> helper below, why is writing <code>left[i][\"elixir\"] &lt;= right[j][\"elixir\"]</code> (using <code>&lt;=</code> instead of strict <code>&lt;</code>) essential?",
+    "code": "while i < len(left) and j < len(right):\n    if left[i][\"elixir\"] <= right[j][\"elixir\"]:   # <-- Why '<=' instead of '<'?\n        merged.append(left[i])\n        i += 1\n    else:\n        merged.append(right[j])\n        j += 1",
+    "options": [
+      "Because elements in `left` originally appeared before elements in `right`; using `<=` picks `left[i]` first on ties, keeping Merge Sort STABLE!",
+      "Because using `<` causes an infinite while loop whenever `left` and `right` contain duplicate elixir values.",
+      "Because using `<` changes Merge Sort's time complexity from O(n log n) to O(n^2).",
+      "Because using `<` skips appending elements from `right`."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Where Do `left` and `right` Come From?",
+        "detail": "`left` comes from indices `0..mid-1` (earlier in the original list), and `right` comes from indices `mid..n-1` (later in the original list)."
+      },
+      {
+        "stepTitle": "Step 2: What Happens on a Tie (`left[i] == right[j]`)?",
+        "detail": "If `<=` is used, `left[i]` is appended before `right[j]`, preserving their original order (Stable). If strict `<` were used, the `else` branch would append `right[j]` ahead of `left[i]`, flipping equal elements and making Merge Sort unstable!"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 1: Minimizing Memory Writes / Swaps",
+    "title": "Q10: Minimum Number of Swaps Across Iterative Sorts",
+    "promptHtml": "Suppose comparing two elements is very cheap, but <strong>swapping/writing</strong> elements in array memory is very expensive. Among Insertion Sort, Selection Sort, and Bubble Sort, which algorithm performs only <strong>O(n) swaps in the worst case</strong> (at most <code>n - 1</code> swaps)?",
+    "code": null,
+    "options": [
+      "Selection Sort — it scans the unsorted suffix with O(n^2) comparisons, but performs at most 1 swap per outer pass (at most n - 1 swaps total).",
+      "Bubble Sort — it only swaps once at the very end of each pass.",
+      "Insertion Sort — shifting elements on a reverse-sorted array only does n - 1 array writes.",
+      "None of them — all three perform O(n^2) swaps/writes in the worst case."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Compare Worst-Case Swaps / Writes",
+        "detail": "• Bubble Sort (reverse-sorted): swaps on every inner comparison -> n(n-1)/2 = O(n^2) swaps.\n• Insertion Sort (reverse-sorted): shifts every sorted element right on each insertion -> n(n-1)/2 = O(n^2) writes."
+      },
+      {
+        "stepTitle": "Step 2: Selection Sort's Unique Property",
+        "detail": "Selection Sort only updates `min_idx` (an integer variable) inside the inner loop, and executes `arr[i], arr[min_idx] = arr[min_idx], arr[i]` ONCE after the inner loop finishes -> at most `n - 1` swaps = O(n) swaps!"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 2: Sort Detective (Recursive Sorts)",
+    "title": "Q11: Sort Detective #3 — Merge Sort vs. Quick Sort Intermediate Array",
+    "promptHtml": "An 8-element list starts as <code>[6, 2, 8, 1, 9, 4, 7, 3]</code>. Partway through a recursive sorting algorithm (just before the final top-level combine/step), the array state is:<br/><br/><code class=\"text-emerald-300\">[1, 2, 6, 8, 3, 4, 7, 9]</code><br/><br/>Which algorithm most characteristically produces this exact halfway snapshot?",
+    "code": null,
+    "options": [
+      "Merge Sort — the left half [1, 2, 6, 8] is completely sorted internally and the right half [3, 4, 7, 9] is completely sorted internally, ready for the final top-level merge!",
+      "Quick Sort — because 8 is the median pivot separating values <= 8 on the left from values > 8 on the right.",
+      "Selection Sort — because the 4 smallest elements of the entire array [1, 2, 3, 4] are locked at indices 0..3.",
+      "Bubble Sort — because the 4 largest elements [6, 7, 8, 9] have bubbled to indices 4..7."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Check Quick Sort vs. Merge Sort Halves",
+        "detail": "In Quick Sort, after the first top-level partition, EVERY element in the left section is `<= pivot` and EVERY element in the right section is `>= pivot` (so you could never have `8` in the left half while `3` and `4` are still in the right half!)."
+      },
+      {
+        "stepTitle": "Step 2: Recognize Merge Sort's Two Sorted Halves",
+        "detail": "Original left half `[6, 2, 8, 1]` sorted becomes `[1, 2, 6, 8]`. Original right half `[9, 4, 7, 3]` sorted becomes `[3, 4, 7, 9]`. Right before the final `merge()`, both halves are independently sorted!"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 2: Sort Detective (Quick Sort Partition Signature)",
+    "title": "Q12: Sort Detective #4 — Spotting a Quick Sort Partition",
+    "promptHtml": "An array starts as <code>[7, 2, 9, 1, 6, 3, 8, 5]</code>. After the <strong>very first</strong> top-level step of a sorting algorithm, the array becomes:<br/><br/><code class=\"text-amber-300\">[2, 1, 3, 5, 6, 9, 8, 7]</code><br/><br/>Which algorithm produced this state after its first step?",
+    "code": null,
+    "options": [
+      "Quick Sort (partitioning around pivot = 5) — every element left of 5 is < 5 ([2, 1, 3]), every element right of 5 is > 5 ([6, 9, 8, 7]), and pivot 5 is locked at its final sorted index 3!",
+      "Merge Sort — because both halves [2, 1, 3, 5] and [6, 9, 8, 7] are completely sorted.",
+      "Insertion Sort — because the first 4 elements are sorted.",
+      "Selection Sort — because index 0 holds the minimum element 1."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Check the Pivot Property Around 5",
+        "detail": "`5` was the last element (`arr[7]`) in the initial list. In `[2, 1, 3, 5, 6, 9, 8, 7]`, neither `[2, 1, 3]` nor `[6, 9, 8, 7]` is sorted yet, BUT everything left of `5` is `<= 5` and everything right of `5` is `>= 5`!"
+      },
+      {
+        "stepTitle": "Step 2: Quick Sort's Hallmark",
+        "detail": "One Lomuto partition around `pivot = 5` places `5` at its permanent final sorted index (index 3) with `< 5` on the left and `> 5` on the right."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 2: Merge Step Comparison Count",
+    "title": "Q13: Best vs. Worst Element Comparisons Inside `merge(left, right)`",
+    "promptHtml": "Suppose <code>left</code> and <code>right</code> are two sorted lists of <code>4</code> elements each (<code>8</code> elements total). What are the <strong>minimum</strong> and <strong>maximum</strong> number of element-to-element comparisons <code>left[i] &lt;= right[j]</code> that <code>merge(left, right)</code> can perform before one list empties?",
+    "code": "# Minimum case example: left = [1, 2, 3, 4], right = [5, 6, 7, 8]\n# Maximum case example: left = [1, 3, 5, 7], right = [2, 4, 6, 8]",
+    "options": [
+      "Minimum: 4 comparisons;  Maximum: 7 comparisons (in general, n/2 minimum and n - 1 maximum for total size n)",
+      "Minimum: 1 comparison;   Maximum: 16 comparisons",
+      "Minimum: 8 comparisons;  Maximum: 8 comparisons",
+      "Minimum: 0 comparisons;  Maximum: 4 comparisons"
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Minimum Comparisons (All of `left` < All of `right`)",
+        "detail": "On `[1,2,3,4]` and `[5,6,7,8]`, `1<=5`, `2<=5`, `3<=5`, `4<=5` (4 comparisons). Now `left` is exhausted (`i == 4`), so the remaining 4 elements of `right` are copied over with ZERO further comparisons!"
+      },
+      {
+        "stepTitle": "Step 2: Maximum Comparisons (Interleaved Elements)",
+        "detail": "Each comparison advances either `i` or `j` by 1. The `while` loop stops as soon as 7 elements are placed (say 4 from `left` and 3 from `right`), leaving the 8th element to copy with no comparison -> `8 - 1 = 7` comparisons!"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 1 & 2: Engineering Tradeoffs",
+    "title": "Q14: Choosing the Right Sort for System Constraints",
+    "promptHtml": "You are sorting 1,000,000 customer transaction records where: (1) worst-case runtime <strong>must never degrade to O(n²)</strong> even on adversarial pre-sorted batches, and (2) transactions with identical timestamps <strong>must stay in their original arrival order</strong> (stable). Extra `O(n)` RAM is available. Which Unit 4 algorithm should you choose?",
+    "code": null,
+    "options": [
+      "Merge Sort — guarantees O(n log n) worst-case time AND is stable (using O(n) extra space).",
+      "Quick Sort — guarantees O(n log n) worst-case time and is stable.",
+      "Insertion Sort — runs in O(n log n) worst-case time and is stable.",
+      "Selection Sort — guarantees O(n log n) time with O(1) space."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Check Both Constraints",
+        "detail": "• Quick Sort can degrade to O(n^2) on adversarial inputs AND is unstable.\n• Insertion/Bubble Sort are stable, but degrade to O(n^2) on unsorted/reverse batches (10^12 ops for n = 10^6!)."
+      },
+      {
+        "stepTitle": "Step 2: Why Merge Sort Wins Here",
+        "detail": "Merge Sort is the ONLY algorithm among our 5 Unit 4 sorts that is BOTH guaranteed O(n log n) in the worst case AND stable!"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 2: Recursive Divide-and-Conquer Depth",
+    "title": "Q15: Recursion Levels in Merge Sort",
+    "promptHtml": "When sorting a list of <code>n = 32</code> elements using recursive <strong>Merge Sort</strong>, how many levels of splitting occur before reaching size-1 base cases, and how much total merging work happens across <em>each</em> level?",
+    "code": null,
+    "options": [
+      "5 splitting levels (log₂ 32 = 5), with O(n) (~32 element operations) of merging work per level -> O(n log n) total.",
+      "32 splitting levels, with O(n) work per level -> O(n^2) total.",
+      "5 splitting levels, with O(1) total work per level -> O(log n) total.",
+      "16 splitting levels, with O(log n) work per level."
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Count Halving Levels",
+        "detail": "32 -> 16 -> 8 -> 4 -> 2 -> 1 takes `log₂(32) = 5` halving levels."
+      },
+      {
+        "stepTitle": "Step 2: Sum Merge Work Across One Level",
+        "detail": "At each level, all k subproblems together contain all `n = 32` elements (e.g., sixteen 2-element merges, eight 4-element merges, ..., one 32-element merge). Merging across any full level touches all `n` elements once (`O(n)`), giving `O(n) * log₂(n) = O(n log n)`."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "section": "mcq",
+    "type": "mcq",
+    "category": "mcq",
+    "lesson": "Lesson 2 Project: Clash Card Multi-Key Dictionary Comparison",
+    "title": "Q16: Comparing Clash Royale Card Dictionaries cleanly",
+    "promptHtml": "In the <strong>Clash Card Sorter</strong> project, each card is a dictionary like <code>{\"name\": \"Knight\", \"elixir\": 3}</code>. You want a helper function <code>comes_before(card_a, card_b)</code> that orders cards by <strong>lowest elixir first</strong>, and breaks elixir ties <strong>alphabetically by name</strong> (whilst remaining compatible with stable partitioning). Which expression implements <code>comes_before(card_a, card_b)</code> accurately?",
+    "code": "card_1 = {\"name\": \"Knight\",  \"elixir\": 3}\ncard_2 = {\"name\": \"Archers\", \"elixir\": 3}",
+    "options": [
+      "(card_a[\"elixir\"], card_a[\"name\"]) <= (card_b[\"elixir\"], card_b[\"name\"])",
+      "card_a[\"elixir\"] <= card_b[\"elixir\"] and card_a[\"name\"] <= card_b[\"name\"]",
+      "(card_a[\"name\"], card_a[\"elixir\"]) <= (card_b[\"name\"], card_b[\"elixir\"])",
+      "card_a < card_b"
+    ],
+    "correctIndex": 0,
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Why Option B and D Fail!",
+        "detail": "• Option D (`card_a < card_b`) crashes in Python 3 with `TypeError: '<' not supported between instances of 'dict' and 'dict'`!\n• Option B (`and`) fails when `card_a` has LOWER elixir (e.g. Zap=2) but LATER name (`'Zap' > 'Archers'`) — `and` falsely evaluates to `False`!"
+      },
+      {
+        "stepTitle": "Step 2: Lexicographical Tuple Comparison in Python",
+        "detail": "Comparing tuples `(card_a['elixir'], card_a['name']) <= (card_b['elixir'], card_b['name'])` compares `elixir` FIRST, and ONLY compares `name` when `elixir` values are equal!"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "section": "trace",
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 1: Selection Sort Pass-by-Pass Trace",
+    "title": "Q17: Trace Selection Sort After Pass 2",
+    "promptHtml": "Trace standard in-place <strong>Selection Sort</strong> on <code>arr = [8, 3, 6, 1, 5, 2]</code>. Write the exact contents of <code>arr</code> immediately after <strong>2 outer passes</strong> complete (i.e., after <code>i = 0</code> and <code>i = 1</code> have finished).",
+    "code": "def selection_sort_2_passes(arr: list[int]) -> list[int]:\n    n = len(arr)\n    for i in range(2):   # Only runs i = 0 and i = 1!\n        min_idx = i\n        for j in range(i + 1, n):\n            if arr[j] < arr[min_idx]:\n                min_idx = j\n        arr[i], arr[min_idx] = arr[min_idx], arr[i]\n    return arr\n\n# Trace: selection_sort_2_passes([8, 3, 6, 1, 5, 2])",
+    "formatLabel": "Format: 6 comma-separated integers in order, e.g. 1, 2, 6, 8, 5, 3",
+    "answerMode": "sequence",
+    "acceptedAnswers": [
+      "1, 2, 6, 8, 5, 3"
+    ],
+    "displayAnswer": "[1, 2, 6, 8, 5, 3]",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Pass 1 (i = 0) on [8, 3, 6, 1, 5, 2]",
+        "detail": "Minimum in indices 0..5 is `1` at `min_idx = 3`. Swap `arr[0]` (8) and `arr[3]` (1) -> `[1, 3, 6, 8, 5, 2]`."
+      },
+      {
+        "stepTitle": "Step 2: Pass 2 (i = 1) on [1, 3, 6, 8, 5, 2]",
+        "detail": "Minimum in indices 1..5 is `2` at `min_idx = 5`. Swap `arr[1]` (3) and `arr[5]` (2) -> `[1, 2, 6, 8, 5, 3]`."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "section": "trace",
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 1: Insertion Sort Pass-by-Pass Trace",
+    "title": "Q18: Trace Insertion Sort After i = 3",
+    "promptHtml": "Trace standard <strong>Insertion Sort</strong> on <code>arr = [7, 4, 9, 2, 6, 1]</code>. Write the exact contents of <code>arr</code> immediately after the outer loop finishes <code>i = 1</code>, <code>i = 2</code>, and <code>i = 3</code> (so the first 4 elements are sorted relative to each other, while indices 4 and 5 haven't been touched yet).",
+    "code": "def insertion_sort_partial(arr: list[int]) -> list[int]:\n    for i in range(1, 4):   # Runs i = 1, 2, 3\n        key = arr[i]\n        j = i - 1\n        while j >= 0 and arr[j] > key:\n            arr[j + 1] = arr[j]\n            j -= 1\n        arr[j + 1] = key\n    return arr\n\n# Trace: insertion_sort_partial([7, 4, 9, 2, 6, 1])",
+    "formatLabel": "Format: 6 comma-separated integers in order",
+    "answerMode": "sequence",
+    "acceptedAnswers": [
+      "2, 4, 7, 9, 6, 1"
+    ],
+    "displayAnswer": "[2, 4, 7, 9, 6, 1]",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Trace i = 1 and i = 2",
+        "detail": "• Initial: `[7, 4, 9, 2, 6, 1]`\n• `i = 1` (`key = 4`): shifts 7 right -> `[4, 7, 9, 2, 6, 1]`\n• `i = 2` (`key = 9`): 7 > 9 is False -> `[4, 7, 9, 2, 6, 1]`"
+      },
+      {
+        "stepTitle": "Step 2: Trace i = 3 (`key = 2`)",
+        "detail": "• `key = 2` shifts 9, 7, and 4 right by one slot and inserts `2` at index 0 -> `[2, 4, 7, 9, 6, 1]`. Notice indices 4 and 5 (`6, 1`) remain untouched!"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "section": "trace",
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 1: Bubble Sort Pass-by-Pass Trace",
+    "title": "Q19: Trace Bubble Sort After Pass 1",
+    "promptHtml": "Trace <strong>1 single outer pass</strong> (`i = 0`) of standard <strong>Bubble Sort</strong> on <code>arr = [6, 2, 8, 4, 1, 5]</code>. Write the exact 6 elements of <code>arr</code> after Pass 1 completes.",
+    "code": "arr = [6, 2, 8, 4, 1, 5]\nfor j in range(len(arr) - 1):\n    if arr[j] > arr[j + 1]:\n        arr[j], arr[j + 1] = arr[j + 1], arr[j]",
+    "formatLabel": "Format: 6 comma-separated integers in order",
+    "answerMode": "sequence",
+    "acceptedAnswers": [
+      "2, 6, 4, 1, 5, 8"
+    ],
+    "displayAnswer": "[2, 6, 4, 1, 5, 8]",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Step j From 0 to 4 Comparing Adjacent Pairs",
+        "detail": "• j=0: (6, 2) -> swap -> `[2, 6, 8, 4, 1, 5]`\n• j=1: (6, 8) -> no swap -> `[2, 6, 8, 4, 1, 5]`\n• j=2: (8, 4) -> swap -> `[2, 6, 4, 8, 1, 5]`\n• j=3: (8, 1) -> swap -> `[2, 6, 4, 1, 8, 5]`\n• j=4: (8, 5) -> swap -> `[2, 6, 4, 1, 5, 8]`"
+      },
+      {
+        "stepTitle": "Step 2: Verify Maximum Locked at End",
+        "detail": "The largest value `8` bubbled all the way to the rightmost index, leaving `[2, 6, 4, 1, 5, 8]`."
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "section": "trace",
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 1: Counting Insertion Sort Shifts",
+    "title": "Q20: Total Shifts in Insertion Sort",
+    "promptHtml": "In the Insertion Sort function below, how many times does the inner shift line <code>shifts += 1</code> execute when sorting <code>[5, 2, 4, 1, 3]</code> completely?",
+    "code": "def count_insertion_shifts(arr: list[int]) -> int:\n    shifts = 0\n    for i in range(1, len(arr)):\n        key = arr[i]\n        j = i - 1\n        while j >= 0 and arr[j] > key:\n            arr[j + 1] = arr[j]\n            shifts += 1\n            j -= 1\n        arr[j + 1] = key\n    return shifts\n\n# Compute: count_insertion_shifts([5, 2, 4, 1, 3])",
+    "formatLabel": "Format: single integer",
+    "answerMode": "number",
+    "acceptedAnswers": [
+      "7"
+    ],
+    "displayAnswer": "7",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Count Shifts Per Element",
+        "detail": "• i=1 (key=2, prefix [5]): shifts 5 -> +1 shift (arr = [2, 5, 4, 1, 3])\n• i=2 (key=4, prefix [2, 5]): shifts 5 -> +1 shift (arr = [2, 4, 5, 1, 3])\n• i=3 (key=1, prefix [2, 4, 5]): shifts 5, 4, 2 -> +3 shifts (arr = [1, 2, 4, 5, 3])\n• i=4 (key=3, prefix [1, 2, 4, 5]): shifts 5 and 4 -> +2 shifts (arr = [1, 2, 3, 4, 5])"
+      },
+      {
+        "stepTitle": "Step 2: Sum Total Shifts",
+        "detail": "1 + 1 + 3 + 2 = 7 total shifts (note: in Insertion Sort, total shifts always equals the exact number of out-of-order pairs / inversions in the array!)."
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "section": "trace",
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 2: Quick Sort Lomuto Partition Trace",
+    "title": "Q21: Exact Array After Lomuto Quick Sort Partition",
+    "promptHtml": "Trace the canonical in-place <strong>Lomuto Partition</strong> below on <code>arr = [8, 2, 7, 3, 9, 5]</code> with <code>low = 0, high = 5</code> (so <code>pivot = 5</code>). Write the exact 6 integers in <code>arr</code> right after <code>lomuto_partition</code> finishes.",
+    "code": "def lomuto_partition(arr: list[int], low: int, high: int) -> int:\n    pivot = arr[high]\n    i = low\n    for j in range(low, high):\n        if arr[j] <= pivot:\n            arr[i], arr[j] = arr[j], arr[i]\n            i += 1\n    arr[i], arr[high] = arr[high], arr[i]\n    return i\n\narr = [8, 2, 7, 3, 9, 5]\nlomuto_partition(arr, 0, 5)",
+    "formatLabel": "Format: 6 comma-separated integers in order",
+    "answerMode": "sequence",
+    "acceptedAnswers": [
+      "2, 3, 5, 8, 9, 7"
+    ],
+    "displayAnswer": "[2, 3, 5, 8, 9, 7]",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Walk j = 0..4 With Boundary Pointer i = 0 (pivot = 5)",
+        "detail": "• j=0 (arr[0]=8 > 5): nothing\n• j=1 (arr[1]=2 <= 5): swap arr[0] & arr[1], i=1 -> `[2, 8, 7, 3, 9, 5]`\n• j=2 (arr[2]=7 > 5): nothing\n• j=3 (arr[3]=3 <= 5): swap arr[1] & arr[3], i=2 -> `[2, 3, 7, 8, 9, 5]`\n• j=4 (arr[4]=9 > 5): nothing"
+      },
+      {
+        "stepTitle": "Step 2: Final Pivot Swap (`arr[i]` with `arr[high]`)",
+        "detail": "Swap `arr[2]` (`7`) with `arr[5]` (`5`) -> `[2, 3, 5, 8, 9, 7]`. Notice `5` is at index 2, `[2, 3]` are `<= 5`, and `[8, 9, 7]` are `> 5`!"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "section": "trace",
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 2: Merge Sort `merge()` Pointer Trace",
+    "title": "Q22: Remaining Unmerged Slice When While Loop Ends",
+    "promptHtml": "During Merge Sort's <code>merge(left, right)</code> on <code>left = [2, 5, 8, 11]</code> and <code>right = [1, 4, 6, 7]</code>, the main <code>while i &lt; len(left) and j &lt; len(right):</code> loop stops as soon as ONE side runs out of elements. What elements are already inside <code>merged</code> at the exact moment the <code>while</code> loop terminates (<strong>before</strong> appending the remaining tail slice)?",
+    "code": "left = [2, 5, 8, 11]\nright = [1, 4, 6, 7]\nmerged = []\ni, j = 0, 0\nwhile i < len(left) and j < len(right):\n    if left[i] <= right[j]:\n        merged.append(left[i])\n        i += 1\n    else:\n        merged.append(right[j])\n        j += 1\n# What is inside 'merged' right here BEFORE adding left[i:] and right[j:]?",
+    "formatLabel": "Format: comma-separated integers inside merged when while loop stops",
+    "answerMode": "sequence",
+    "acceptedAnswers": [
+      "1, 2, 4, 5, 6, 7"
+    ],
+    "displayAnswer": "[1, 2, 4, 5, 6, 7]",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Compare Two Pointers Until One Hits Length 4",
+        "detail": "• 2 vs 1 -> append 1 (j=1)\n• 2 vs 4 -> append 2 (i=1)\n• 5 vs 4 -> append 4 (j=2)\n• 5 vs 6 -> append 5 (i=2)\n• 8 vs 6 -> append 6 (j=3)\n• 8 vs 7 -> append 7 (j=4 -> right is now exhausted!)"
+      },
+      {
+        "stepTitle": "Step 2: State When While Loop Exits",
+        "detail": "`j == 4 == len(right)`, so the `while` loop stops immediately with `merged = [1, 2, 4, 5, 6, 7]` (leaving `left[2:] = [8, 11]` to be appended afterward)."
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "section": "trace",
+    "type": "blank",
+    "category": "bigo",
+    "lesson": "Lesson 2: Merge Sort Space Complexity",
+    "title": "Q23: Merge Sort Auxiliary Space Complexity",
+    "promptHtml": "On Mrs. Klaka's Lesson 2 OneNote sheet, every recursive sort lists Worst Time, Best Time, and <strong>Space Complexity</strong>. What is the simplified <strong>Space Complexity</strong> (Big-O) of canonical <strong>Merge Sort</strong> on an input list of size <code>n</code>?",
+    "code": null,
+    "formatLabel": "Format: simplified Big-O in terms of n, e.g. O(1), O(log n), O(n), O(n log n)",
+    "answerMode": "bigo",
+    "acceptedAnswers": [
+      "O(n)"
+    ],
+    "displayAnswer": "O(n)",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Count Temporary Array Allocations + Call Stack",
+        "detail": "Merge Sort is Out-of-Place: merging allocates temporary arrays up to size `n` (`O(n)` memory) plus `O(log n)` recursion call-stack frames."
+      },
+      {
+        "stepTitle": "Step 2: Dominant Memory Term",
+        "detail": "`O(n) + O(log n)` simplifies to `O(n)` space complexity."
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "section": "trace",
+    "type": "blank",
+    "category": "trace",
+    "lesson": "Lesson 1 & 2: Unstable Selection Sort on Clash Cards",
+    "title": "Q24: Tracing Unstable Selection Sort on Equal-Elixir Cards",
+    "promptHtml": "Trace Selection Sort by <code>\"elixir\"</code> on the 3 Clash Royale cards below (notice <code>\"Archers\"</code> and <code>\"Knight\"</code> both cost <code>3</code> elixir, with Archers before Knight initially!). Write the exact <strong>3 card names in order</strong> after Selection Sort finishes.",
+    "code": "cards = [\n    {\"name\": \"Archers\", \"elixir\": 3},\n    {\"name\": \"Knight\",  \"elixir\": 3},\n    {\"name\": \"Zap\",     \"elixir\": 2}\n]\nfor i in range(len(cards)):\n    min_idx = i\n    for j in range(i + 1, len(cards)):\n        if cards[j][\"elixir\"] < cards[min_idx][\"elixir\"]:\n            min_idx = j\n    cards[i], cards[min_idx] = cards[min_idx], cards[i]\n\n# Write the 3 card names [c[\"name\"] for c in cards] in order:",
+    "formatLabel": "Format: 3 comma-separated card names in order, e.g. Zap, Archers, Knight",
+    "answerMode": "sequence",
+    "acceptedAnswers": [
+      "Zap, Knight, Archers"
+    ],
+    "displayAnswer": "Zap, Knight, Archers",
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Pass 1 (i = 0)",
+        "detail": "Minimum elixir is `2` (`Zap`) at index 2. Selection Sort swaps index 0 (`Archers`, 3) with index 2 (`Zap`, 2) -> `[Zap(2), Knight(3), Archers(3)]`!"
+      },
+      {
+        "stepTitle": "Step 2: Pass 2 (i = 1)",
+        "detail": "`Knight` (3) is compared with `Archers` (3): `3 < 3` is False, so `min_idx` stays 1. Final order: `Zap, Knight, Archers` — demonstrating why Selection Sort is UNSTABLE!"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "section": "frq",
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 1: Iterative Sorting (`Insertion Sort`)",
+    "title": "FRQ 1: Canonical In-Place Insertion Sort",
+    "fnName": "insertion_sort",
+    "signature": "def insertion_sort(arr: list[int]) -> list[int]:",
+    "promptHtml": "Implement canonical <strong>in-place Insertion Sort</strong> in <code>insertion_sort(arr: list[int]) -&gt; list[int]</code>:<br/>• Modify <code>arr</code> <strong>in-place</strong> into ascending order and return <code>arr</code>.<br/>• For each index <code>i</code> from <code>1</code> to <code>len(arr) - 1</code>, save <code>key = arr[i]</code>, shift elements in the sorted prefix <code>0..i-1</code> that are strictly greater than <code>key</code> one position to the right, and place <code>key</code> into its sorted slot.<br/><br/><strong>Grading Requirements:</strong><br/>• Must mutate <code>arr</code> in-place (same list object reference) with <strong>O(1)</strong> auxiliary memory.<br/>• Built-in sorting functions (<code>sorted()</code>, <code>.sort()</code>, <code>heapq</code>, <code>bisect</code>) are strictly forbidden.",
+    "starterCode": "def insertion_sort(arr: list[int]) -> list[int]:\n    pass\n",
+    "styleRules": [
+      "no_builtin_sort"
+    ],
+    "referenceSolution": "def insertion_sort(arr: list[int]) -> list[int]:\n    for i in range(1, len(arr)):\n        key = arr[i]\n        j = i - 1\n        while j >= 0 and arr[j] > key:\n            arr[j + 1] = arr[j]\n            j -= 1\n        arr[j + 1] = key\n    return arr\n",
+    "tests": [
+      {
+        "name": "test_unsorted_and_mutates_in_place",
+        "inputDisplay": "arr = [9, 3, 7, 1, 5, 3] -> sorted in-place",
+        "expectedRepr": "[True, [1, 3, 3, 5, 7, 9]]",
+        "pyCheck": "a = [9, 3, 7, 1, 5, 3]\nout = insertion_sort(a)\n__result__ = [out is a or out is None, a]\n__passed__ = (a == [1, 3, 3, 5, 7, 9] and (out is a))"
+      },
+      {
+        "name": "test_reverse_sorted_and_negatives",
+        "inputDisplay": "[5, 4, 0, -2, -9]",
+        "expectedRepr": "[-9, -2, 0, 4, 5]",
+        "pyCheck": "a = [5, 4, 0, -2, -9]\n__result__ = insertion_sort(a)\n__passed__ = (__result__ == [-9, -2, 0, 4, 5] and a == [-9, -2, 0, 4, 5])"
+      },
+      {
+        "name": "test_empty_and_single_element",
+        "inputDisplay": "[] and [42]",
+        "expectedRepr": "[[], [42]]",
+        "pyCheck": "__result__ = [insertion_sort([]), insertion_sort([42])]\n__passed__ = (__result__ == [[], [42]])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Outer Loop Over Unsorted Elements (`i = 1..n-1`)",
+        "detail": "Index `0` by itself is already a 1-element sorted prefix. Loop `for i in range(1, len(arr)):` and save `key = arr[i]` and `j = i - 1`."
+      },
+      {
+        "stepTitle": "Step 2: Inner Shift Loop (`arr[j] > key` Keeps It Stable & O(n) Best-Case!)",
+        "detail": "While `j >= 0 and arr[j] > key:`, shift `arr[j + 1] = arr[j]` and decrement `j -= 1`. Then drop `arr[j + 1] = key`. Using strict `>` avoids unnecessary shifts on duplicates (keeping Insertion Sort stable) and stops in 1 check per item on already-sorted arrays (`O(n)` best case)."
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "section": "frq",
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 1: Iterative Sorting (`Selection Sort`)",
+    "title": "FRQ 2: In-Place Selection Sort & Swap Counter",
+    "fnName": "selection_sort_swaps",
+    "signature": "def selection_sort_swaps(arr: list[int]) -> int:",
+    "promptHtml": "Implement <strong>in-place Selection Sort</strong> in <code>selection_sort_swaps(arr: list[int]) -&gt; int</code>:<br/>• Sort <code>arr</code> in-place in ascending order by finding the index <code>min_idx</code> of the <strong>first (leftmost) minimum</strong> element in <code>arr[i : len(arr)]</code> on each pass <code>i</code> (using strict <code>&lt;</code>).<br/>• Only perform and count a swap when <code>min_idx != i</code> (do NOT count a self-swap when <code>arr[i]</code> is already the minimum!).<br/>• Return the <strong>total number of swaps</strong> performed.<br/><br/><strong>Grading Requirements:</strong><br/>• Must mutate <code>arr</code> in-place and must NOT call <code>sorted()</code> or <code>.sort()</code>.",
+    "starterCode": "def selection_sort_swaps(arr: list[int]) -> int:\n    pass\n",
+    "styleRules": [
+      "no_builtin_sort"
+    ],
+    "referenceSolution": "def selection_sort_swaps(arr: list[int]) -> int:\n    swaps = 0\n    n = len(arr)\n    for i in range(n - 1):\n        min_idx = i\n        for j in range(i + 1, n):\n            if arr[j] < arr[min_idx]:\n                min_idx = j\n        if min_idx != i:\n            arr[i], arr[min_idx] = arr[min_idx], arr[i]\n            swaps += 1\n    return swaps\n",
+    "tests": [
+      {
+        "name": "test_already_sorted_zero_swaps",
+        "inputDisplay": "[1, 2, 3, 4, 5] -> 0 swaps",
+        "expectedRepr": "[0, [1, 2, 3, 4, 5]]",
+        "pyCheck": "a = [1, 2, 3, 4, 5]\ns = selection_sort_swaps(a)\n__result__ = [s, a]\n__passed__ = (__result__ == [0, [1, 2, 3, 4, 5]])"
+      },
+      {
+        "name": "test_standard_unsorted_swap_count",
+        "inputDisplay": "[8, 3, 6, 1, 5, 2] -> 5 swaps and sorted in-place",
+        "expectedRepr": "[5, [1, 2, 3, 5, 6, 8]]",
+        "pyCheck": "a = [8, 3, 6, 1, 5, 2]\ns = selection_sort_swaps(a)\n__result__ = [s, a]\n__passed__ = (__result__ == [5, [1, 2, 3, 5, 6, 8]])"
+      },
+      {
+        "name": "test_duplicates_first_min_chosen",
+        "inputDisplay": "[2, 1, 1, 4] -> 2 swaps",
+        "expectedRepr": "[2, [1, 1, 2, 4]]",
+        "pyCheck": "a = [2, 1, 1, 4]\ns = selection_sort_swaps(a)\n__result__ = [s, a]\n__passed__ = (__result__ == [2, [1, 1, 2, 4]])"
+      },
+      {
+        "name": "test_empty_and_single",
+        "inputDisplay": "[] and [9]",
+        "expectedRepr": "[0, 0]",
+        "pyCheck": "__result__ = [selection_sort_swaps([]), selection_sort_swaps([9])]\n__passed__ = (__result__ == [0, 0])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Find Strict Minimum Index in Unsorted Suffix",
+        "detail": "For `i in range(n - 1):`, set `min_idx = i` and scan `for j in range(i + 1, n):`. Update `if arr[j] < arr[min_idx]: min_idx = j` (strict `<` picks the leftmost minimum on ties)."
+      },
+      {
+        "stepTitle": "Step 2: Swap Only When `min_idx != i`",
+        "detail": "If `min_idx != i`, swap `arr[i], arr[min_idx] = arr[min_idx], arr[i]` and increment `swaps += 1`. At most `n - 1` swaps ever occur (`O(n)` swaps, `O(n^2)` comparisons)."
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "section": "frq",
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 1: Iterative Sorting (`Bubble Sort`)",
+    "title": "FRQ 3: Early-Exit Optimized Bubble Sort",
+    "fnName": "bubble_sort_passes",
+    "signature": "def bubble_sort_passes(arr: list[int]) -> int:",
+    "promptHtml": "Implement <strong>optimized in-place Bubble Sort</strong> with the <code>swapped</code> early-exit boolean flag in <code>bubble_sort_passes(arr: list[int]) -&gt; int</code>:<br/>• Sort <code>arr</code> in-place in ascending order.<br/>• Count how many <strong>outer passes</strong> actually run (if <code>len(arr) &lt;= 1</code>, <code>0</code> passes run).<br/>• If an entire outer pass completes with <strong>zero adjacent swaps</strong>, break immediately so already-sorted lists finish in <code>1</code> pass (<strong>O(n)</strong> best-case time!).<br/>• Return the number of outer passes executed.<br/><br/><strong>Grading Requirements:</strong><br/>• Must mutate <code>arr</code> in-place and must NOT call <code>sorted()</code> or <code>.sort()</code>.",
+    "starterCode": "def bubble_sort_passes(arr: list[int]) -> int:\n    pass\n",
+    "styleRules": [
+      "no_builtin_sort"
+    ],
+    "referenceSolution": "def bubble_sort_passes(arr: list[int]) -> int:\n    n = len(arr)\n    if n <= 1:\n        return 0\n    passes = 0\n    for i in range(n - 1):\n        passes += 1\n        swapped = False\n        for j in range(n - 1 - i):\n            if arr[j] > arr[j + 1]:\n                arr[j], arr[j + 1] = arr[j + 1], arr[j]\n                swapped = True\n        if not swapped:\n            break\n    return passes\n",
+    "tests": [
+      {
+        "name": "test_already_sorted_runs_1_pass",
+        "inputDisplay": "[10, 20, 30, 40, 50] -> 1 pass (O(n) best case!)",
+        "expectedRepr": "[1, [10, 20, 30, 40, 50]]",
+        "pyCheck": "a = [10, 20, 30, 40, 50]\np = bubble_sort_passes(a)\n__result__ = [p, a]\n__passed__ = (__result__ == [1, [10, 20, 30, 40, 50]])"
+      },
+      {
+        "name": "test_nearly_sorted_runs_2_passes",
+        "inputDisplay": "[1, 2, 5, 3, 4, 6] -> 2 passes",
+        "expectedRepr": "[2, [1, 2, 3, 4, 5, 6]]",
+        "pyCheck": "a = [1, 2, 5, 3, 4, 6]\np = bubble_sort_passes(a)\n__result__ = [p, a]\n__passed__ = (__result__ == [2, [1, 2, 3, 4, 5, 6]])"
+      },
+      {
+        "name": "test_reverse_sorted_runs_n_minus_1_passes",
+        "inputDisplay": "[4, 3, 2, 1] -> 3 passes",
+        "expectedRepr": "[3, [1, 2, 3, 4]]",
+        "pyCheck": "a = [4, 3, 2, 1]\np = bubble_sort_passes(a)\n__result__ = [p, a]\n__passed__ = (__result__ == [3, [1, 2, 3, 4]])"
+      },
+      {
+        "name": "test_empty_and_single_element_zero_passes",
+        "inputDisplay": "[] and [7] -> 0 passes",
+        "expectedRepr": "[0, 0]",
+        "pyCheck": "__result__ = [bubble_sort_passes([]), bubble_sort_passes([7])]\n__passed__ = (__result__ == [0, 0])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Handle `len(arr) <= 1`",
+        "detail": "Lists of length 0 or 1 require `0` passes."
+      },
+      {
+        "stepTitle": "Step 2: Shrinking Inner Window + `swapped` Early Exit",
+        "detail": "In pass `i`, the last `i` elements are already locked at the right end, so scan `for j in range(n - 1 - i):`. Set `swapped = True` whenever `arr[j] > arr[j + 1]` triggers a swap. If `not swapped` after the inner loop, `break` immediately!"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "section": "frq",
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 2: Merge Sort Helper (`O(n + m)`)",
+    "title": "FRQ 4: Linear Two-Pointer Merge of Sorted Lists",
+    "fnName": "merge_two_sorted",
+    "signature": "def merge_two_sorted(left: list[int], right: list[int]) -> list[int]:",
+    "promptHtml": "Implement Merge Sort's core helper <code>merge_two_sorted(left: list[int], right: list[int]) -&gt; list[int]</code> that takes two already-sorted lists <code>left</code> and <code>right</code> and returns a single new sorted list containing all elements from both lists in strict <strong>O(len(left) + len(right))</strong> linear time.<br/><br/><strong>Grading Requirements:</strong><br/>• Do <strong>NOT</strong> call <code>sorted()</code>, <code>.sort()</code>, or <code>.pop(0)</code> (calling <code>left.pop(0)</code> inside a loop shifts elements and turns <code>O(n)</code> merge into <code>O(n²)</code>!). Use two index pointers <code>i</code> and <code>j</code>.",
+    "starterCode": "def merge_two_sorted(left: list[int], right: list[int]) -> list[int]:\n    pass\n",
+    "styleRules": [
+      "no_builtin_sort",
+      "no_pop_zero"
+    ],
+    "referenceSolution": "def merge_two_sorted(left: list[int], right: list[int]) -> list[int]:\n    merged = []\n    i = 0\n    j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            merged.append(left[i])\n            i += 1\n        else:\n            merged.append(right[j])\n            j += 1\n    while i < len(left):\n        merged.append(left[i])\n        i += 1\n    while j < len(right):\n        merged.append(right[j])\n        j += 1\n    return merged\n",
+    "tests": [
+      {
+        "name": "test_interleaved_unequal_lengths",
+        "inputDisplay": "left=[1, 4, 9, 12], right=[2, 3, 10]",
+        "expectedRepr": "[1, 2, 3, 4, 9, 10, 12]",
+        "pyCheck": "__result__ = merge_two_sorted([1, 4, 9, 12], [2, 3, 10])\n__passed__ = (__result__ == [1, 2, 3, 4, 9, 10, 12])"
+      },
+      {
+        "name": "test_one_or_both_empty",
+        "inputDisplay": "([], [1, 2]), ([3, 4], []), ([], [])",
+        "expectedRepr": "[[1, 2], [3, 4], []]",
+        "pyCheck": "__result__ = [merge_two_sorted([], [1, 2]), merge_two_sorted([3, 4], []), merge_two_sorted([], [])]\n__passed__ = (__result__ == [[1, 2], [3, 4], []])"
+      },
+      {
+        "name": "test_large_linear_time_check",
+        "inputDisplay": "10,000 + 10,000 elements -> O(n + m) linear time",
+        "expectedRepr": "20000",
+        "pyCheck": "a = list(range(0, 20000, 2))\nb = list(range(1, 20000, 2))\nm = merge_two_sorted(a, b)\n__result__ = len(m)\n__passed__ = (m == list(range(20000)))"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Advance Two Pointers `i` and `j` (Never `.pop(0)`!)",
+        "detail": "Initialize `i = 0, j = 0` and `merged = []`. While `i < len(left) and j < len(right):`, compare `if left[i] <= right[j]:` to append the smaller item in O(1) time and increment that pointer."
+      },
+      {
+        "stepTitle": "Step 2: Drain Remaining Tail",
+        "detail": "Once one list finishes, append any leftover elements from `left[i:]` and `right[j:]` (either via `merged.extend(left[i:])` or `while` loops)."
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "section": "frq",
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 2: Recursive Sorting (`Merge Sort`)",
+    "title": "FRQ 5: Canonical Recursive Merge Sort",
+    "fnName": "merge_sort",
+    "signature": "def merge_sort(arr: list[int]) -> list[int]:",
+    "promptHtml": "Implement full recursive <strong>Merge Sort</strong> in <code>merge_sort(arr: list[int]) -&gt; list[int]</code> that returns a new sorted list in <strong>O(n log n)</strong> worst-case time.<br/><br/><strong>Grading Requirements:</strong><br/>• Must use recursive Divide-and-Conquer (base case <code>len(arr) &lt;= 1</code>, split at <code>mid = len(arr) // 2</code>, recursively sort both halves, and merge in linear time).<br/>• Built-in <code>sorted()</code>, <code>.sort()</code>, and <code>.pop(0)</code> are strictly forbidden.",
+    "starterCode": "def merge_sort(arr: list[int]) -> list[int]:\n    pass\n",
+    "styleRules": [
+      "no_builtin_sort",
+      "requires_recursion",
+      "no_pop_zero"
+    ],
+    "referenceSolution": "def merge_sort(arr: list[int]) -> list[int]:\n    if len(arr) <= 1:\n        return list(arr)\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    merged = []\n    i, j = 0, 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            merged.append(left[i])\n            i += 1\n        else:\n            merged.append(right[j])\n            j += 1\n    merged.extend(left[i:])\n    merged.extend(right[j:])\n    return merged\n",
+    "tests": [
+      {
+        "name": "test_random_duplicates_and_negatives",
+        "inputDisplay": "[12, -4, 7, 0, -4, 19, 3, 7]",
+        "expectedRepr": "[-4, -4, 0, 3, 7, 7, 12, 19]",
+        "pyCheck": "__result__ = merge_sort([12, -4, 7, 0, -4, 19, 3, 7])\n__passed__ = (__result__ == [-4, -4, 0, 3, 7, 7, 12, 19])"
+      },
+      {
+        "name": "test_empty_and_single_base_cases",
+        "inputDisplay": "[] and [99]",
+        "expectedRepr": "[[], [99]]",
+        "pyCheck": "__result__ = [merge_sort([]), merge_sort([99])]\n__passed__ = (__result__ == [[], [99]])"
+      },
+      {
+        "name": "test_n_log_n_performance_on_3000_items",
+        "inputDisplay": "3,000 reverse-sorted integers -> O(n log n)",
+        "expectedRepr": "True",
+        "pyCheck": "rev = list(range(3000, 0, -1))\nout = merge_sort(rev)\n__result__ = (out == list(range(1, 3001)))\n__passed__ = (__result__ is True)"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Case (`len(arr) <= 1`)",
+        "detail": "A list of 0 or 1 elements is already sorted -> `return list(arr)`."
+      },
+      {
+        "stepTitle": "Step 2: Divide at `mid = len(arr) // 2` & Conquer",
+        "detail": "Recursively compute `left = merge_sort(arr[:mid])` and `right = merge_sort(arr[mid:])`, then merge them with two pointers `i, j` using `left[i] <= right[j]`."
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "section": "frq",
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 2: Quick Sort In-Place Partition",
+    "title": "FRQ 6: In-Place Lomuto Quick Sort Partition",
+    "fnName": "lomuto_partition",
+    "signature": "def lomuto_partition(arr: list[int], low: int, high: int) -> int:",
+    "promptHtml": "Implement canonical in-place <strong>Lomuto Partition</strong> in <code>lomuto_partition(arr: list[int], low: int, high: int) -&gt; int</code>:<br/>• Choose <code>pivot = arr[high]</code> as the pivot.<br/>• Partition the subarray <code>arr[low .. high]</code> <strong>in-place</strong> so that all elements <code>&lt;= pivot</code> end up to the left of the pivot's final slot, and all elements <code>&gt; pivot</code> end up to the right.<br/>• Swap the pivot into its final sorted index <code>i</code> and <strong>return <code>i</code></strong>.<br/><br/><strong>Grading Requirements:</strong><br/>• Must partition in-place in <code>O(1)</code> extra space (no temporary list allocations or built-in sorts).",
+    "starterCode": "def lomuto_partition(arr: list[int], low: int, high: int) -> int:\n    pass\n",
+    "styleRules": [
+      "no_builtin_sort"
+    ],
+    "referenceSolution": "def lomuto_partition(arr: list[int], low: int, high: int) -> int:\n    pivot = arr[high]\n    i = low\n    for j in range(low, high):\n        if arr[j] <= pivot:\n            arr[i], arr[j] = arr[j], arr[i]\n            i += 1\n    arr[i], arr[high] = arr[high], arr[i]\n    return i\n",
+    "tests": [
+      {
+        "name": "test_full_array_partition",
+        "inputDisplay": "arr=[8, 2, 7, 3, 9, 5], low=0, high=5 -> returns index 2",
+        "expectedRepr": "[2, True, True]",
+        "pyCheck": "a = [8, 2, 7, 3, 9, 5]\np_idx = lomuto_partition(a, 0, 5)\nleft_ok = all(x <= 5 for x in a[:p_idx])\nright_ok = all(x > 5 for x in a[p_idx+1:])\n__result__ = [p_idx, a[p_idx] == 5 and left_ok, right_ok]\n__passed__ = (__result__ == [2, True, True])"
+      },
+      {
+        "name": "test_subrange_partition_leaves_outside_untouched",
+        "inputDisplay": "arr=[99, 6, 1, 8, 4, -99], low=1, high=4",
+        "expectedRepr": "[2, 99, -99, 4]",
+        "pyCheck": "a = [99, 6, 1, 8, 4, -99]\np_idx = lomuto_partition(a, 1, 4)\n__result__ = [p_idx, a[0], a[5], a[p_idx]]\n__passed__ = (__result__ == [2, 99, -99, 4] and a[1] == 1)"
+      },
+      {
+        "name": "test_single_element_subrange",
+        "inputDisplay": "arr=[10, 20, 30], low=1, high=1 -> returns 1",
+        "expectedRepr": "1",
+        "pyCheck": "a = [10, 20, 30]\n__result__ = lomuto_partition(a, 1, 1)\n__passed__ = (__result__ == 1 and a == [10, 20, 30])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Maintain Boundary Pointer `i = low`",
+        "detail": "`i` tracks the next slot for elements `<= pivot`. Loop `for j in range(low, high):`: whenever `arr[j] <= pivot`, swap `arr[i], arr[j] = arr[j], arr[i]` and advance `i += 1`."
+      },
+      {
+        "stepTitle": "Step 2: Swap Pivot Into Final Position `i`",
+        "detail": "After the loop, `arr[low .. i-1]` are all `<= pivot` and `arr[i .. high-1]` are all `> pivot`. Swap `arr[i], arr[high] = arr[high], arr[i]` and `return i`!"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "section": "frq",
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 2: Recursive Sorting (`In-Place Quick Sort`)",
+    "title": "FRQ 7: Canonical In-Place Recursive Quick Sort",
+    "fnName": "quick_sort_inplace",
+    "signature": "def quick_sort_inplace(arr: list[int], low: int = 0, high: int = None) -> list[int]:",
+    "promptHtml": "Implement canonical <strong>in-place recursive Quick Sort</strong> in <code>quick_sort_inplace(arr: list[int], low: int = 0, high: int = None) -&gt; list[int]</code>:<br/>• When <code>high is None</code>, initialize <code>high = len(arr) - 1</code>.<br/>• Partition <code>arr[low .. high]</code> <strong>in-place</strong> (without allocating extra sublists/comprehensions!) and recursively sort <code>(low, pivot_idx - 1)</code> and <code>(pivot_idx + 1, high)</code>.<br/>• Return <code>arr</code>.<br/><br/><strong>Grading Requirements:</strong><br/>• Must mutate <code>arr</code> in-place (same list object) using recursion.<br/>• Built-in <code>sorted()</code>, <code>.sort()</code>, and list comprehensions / slice copies are forbidden.",
+    "starterCode": "def quick_sort_inplace(arr: list[int], low: int = 0, high: int = None) -> list[int]:\n    pass\n",
+    "styleRules": [
+      "no_builtin_sort",
+      "requires_recursion",
+      "no_comprehensions"
+    ],
+    "referenceSolution": "def quick_sort_inplace(arr: list[int], low: int = 0, high: int = None) -> list[int]:\n    if high is None:\n        high = len(arr) - 1\n    if low < high:\n        pivot = arr[high]\n        i = low\n        for j in range(low, high):\n            if arr[j] <= pivot:\n                arr[i], arr[j] = arr[j], arr[i]\n                i += 1\n        arr[i], arr[high] = arr[high], arr[i]\n        quick_sort_inplace(arr, low, i - 1)\n        quick_sort_inplace(arr, i + 1, high)\n    return arr\n",
+    "tests": [
+      {
+        "name": "test_sorts_in_place_with_duplicates_and_negatives",
+        "inputDisplay": "[10, -3, 7, 2, 7, 0, -8, 4]",
+        "expectedRepr": "[True, [-8, -3, 0, 2, 4, 7, 7, 10]]",
+        "pyCheck": "a = [10, -3, 7, 2, 7, 0, -8, 4]\nout = quick_sort_inplace(a)\n__result__ = [out is a, a]\n__passed__ = (__result__ == [True, [-8, -3, 0, 2, 4, 7, 7, 10]])"
+      },
+      {
+        "name": "test_empty_and_single_element",
+        "inputDisplay": "[] and [55]",
+        "expectedRepr": "[[], [55]]",
+        "pyCheck": "a0, a1 = [], [55]\n__result__ = [quick_sort_inplace(a0), quick_sort_inplace(a1)]\n__passed__ = (__result__ == [[], [55]])"
+      },
+      {
+        "name": "test_subrange_call",
+        "inputDisplay": "quick_sort_inplace([99, 5, 2, 8, 1, -99], 1, 4)",
+        "expectedRepr": "[99, 1, 2, 5, 8, -99]",
+        "pyCheck": "a = [99, 5, 2, 8, 1, -99]\nquick_sort_inplace(a, 1, 4)\n__result__ = a\n__passed__ = (a == [99, 1, 2, 5, 8, -99])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Default `high` & Base Case (`low >= high`)",
+        "detail": "First set `if high is None: high = len(arr) - 1`. Only partition & recurse when `low < high` (subarrays of length 0 or 1 have `low >= high` and are the base case!)."
+      },
+      {
+        "stepTitle": "Step 2: Partition Around `pivot_idx = i` & Recurse Excluding Pivot",
+        "detail": "After Lomuto partition places the pivot at index `i`, `arr[i]` is already in its final spot! Recurse on `(low, i - 1)` and `(i + 1, high)`."
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "section": "frq",
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Unit 4 Project: Clash Card Sorter (`Merge Sort`)",
+    "title": "FRQ 8: Clash Royale Card Sorter — Stable Merge Sort",
+    "fnName": "merge_sort_clash_cards",
+    "signature": "def merge_sort_clash_cards(cards: list[dict], field: str) -> list[dict]:",
+    "promptHtml": "In Mrs. Klaka's <strong>Unit 4 Project (Clash Card Sorter)</strong>, each Clash Royale card is represented as a dictionary <code>{\"name\": str, \"elixir\": int}</code>.<br/><br/>Implement <strong>stable recursive Merge Sort</strong> in <code>merge_sort_clash_cards(cards: list[dict], field: str) -&gt; list[dict]</code>:<br/>• Sort and return a new list of card dictionaries ordered ascending by <code>card[field]</code> (where <code>field</code> is either <code>\"name\"</code> or <code>\"elixir\"</code>).<br/>• Your sort <strong>MUST be STABLE</strong>: if we first call <code>merge_sort_clash_cards(cards, \"name\")</code> and then call <code>merge_sort_clash_cards(..., \"elixir\")</code>, cards with identical elixir costs MUST remain in alphabetical order!<br/><br/><strong>Grading Requirements:</strong><br/>• Must use recursive Merge Sort with zero built-in library sorts (<code>sorted()</code> / <code>.sort()</code> forbidden).",
+    "starterCode": "def merge_sort_clash_cards(cards: list[dict], field: str) -> list[dict]:\n    pass\n",
+    "styleRules": [
+      "no_builtin_sort",
+      "requires_recursion",
+      "no_pop_zero"
+    ],
+    "referenceSolution": "def merge_sort_clash_cards(cards: list[dict], field: str) -> list[dict]:\n    if len(cards) <= 1:\n        return list(cards)\n    mid = len(cards) // 2\n    left = merge_sort_clash_cards(cards[:mid], field)\n    right = merge_sort_clash_cards(cards[mid:], field)\n    merged = []\n    i, j = 0, 0\n    while i < len(left) and j < len(right):\n        if left[i][field] <= right[j][field]:\n            merged.append(left[i])\n            i += 1\n        else:\n            merged.append(right[j])\n            j += 1\n    merged.extend(left[i:])\n    merged.extend(right[j:])\n    return merged\n",
+    "tests": [
+      {
+        "name": "test_sort_by_name_alphabetical",
+        "inputDisplay": "Sort 4 Clash cards by 'name'",
+        "expectedRepr": "['Archers', 'Giant', 'Knight', 'Zap']",
+        "pyCheck": "deck = [{\"name\": \"Knight\", \"elixir\": 3}, {\"name\": \"Zap\", \"elixir\": 2}, {\"name\": \"Giant\", \"elixir\": 5}, {\"name\": \"Archers\", \"elixir\": 3}]\nout = merge_sort_clash_cards(deck, \"name\")\n__result__ = [c[\"name\"] for c in out]\n__passed__ = (__result__ == [\"Archers\", \"Giant\", \"Knight\", \"Zap\"])"
+      },
+      {
+        "name": "test_two_pass_stability_name_then_elixir",
+        "inputDisplay": "Sort by 'name' then by 'elixir' -> 3-elixir cards stay ['Archers', 'Arrows', 'Knight']",
+        "expectedRepr": "[('Zap', 2), ('Archers', 3), ('Arrows', 3), ('Knight', 3), ('PEKKA', 7)]",
+        "pyCheck": "deck = [\n    {\"name\": \"Knight\", \"elixir\": 3},\n    {\"name\": \"PEKKA\", \"elixir\": 7},\n    {\"name\": \"Arrows\", \"elixir\": 3},\n    {\"name\": \"Zap\", \"elixir\": 2},\n    {\"name\": \"Archers\", \"elixir\": 3}\n]\nby_name = merge_sort_clash_cards(deck, \"name\")\nby_elixir = merge_sort_clash_cards(by_name, \"elixir\")\n__result__ = [(c[\"name\"], c[\"elixir\"]) for c in by_elixir]\n__passed__ = (__result__ == [(\"Zap\", 2), (\"Archers\", 3), (\"Arrows\", 3), (\"Knight\", 3), (\"PEKKA\", 7)])"
+      },
+      {
+        "name": "test_empty_and_single_card",
+        "inputDisplay": "[] and [{'name': 'Log', 'elixir': 2}]",
+        "expectedRepr": "[[], ['Log']]",
+        "pyCheck": "r0 = merge_sort_clash_cards([], \"elixir\")\nr1 = merge_sort_clash_cards([{\"name\": \"Log\", \"elixir\": 2}], \"elixir\")\n__result__ = [r0, [c[\"name\"] for c in r1]]\n__passed__ = (__result__ == [[], [\"Log\"]])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Base Case & Recursive Halving",
+        "detail": "If `len(cards) <= 1`, return a shallow copy `list(cards)`. Otherwise split at `mid = len(cards) // 2` and recursively call `merge_sort_clash_cards(cards[:mid], field)` and `merge_sort_clash_cards(cards[mid:], field)`."
+      },
+      {
+        "stepTitle": "Step 2: Compare Dictionary Field `left[i][field] <= right[j][field]`",
+        "detail": "Index each dictionary with `[field]`. Using `<=` (NOT `<`) ensures that when `left[i]['elixir'] == right[j]['elixir']`, the card from `left` is appended first, preserving alphabetical order from an earlier sort!"
+      },
+      {
+        "stepTitle": "Step 3: Append Remaining Cards",
+        "detail": "After the `while` loop finishes, attach any remaining cards using `merged.extend(left[i:])` and `merged.extend(right[j:])`, then return `merged`."
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "section": "frq",
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Unit 4 Project: Clash Card Sorter (`Quick Sort`)",
+    "title": "FRQ 9: Clash Royale Card Sorter — Multi-Key In-Place Quick Sort",
+    "fnName": "quick_sort_clash_cards",
+    "signature": "def quick_sort_clash_cards(cards: list[dict], low: int = 0, high: int = None) -> list[dict]:",
+    "promptHtml": "Because Quick Sort is <strong>unstable</strong>, sorting by <code>\"name\"</code> first and then Quick-Sorting by <code>\"elixir\"</code> alone scrambles equal-elixir cards! Instead, Quick Sort compares a <strong>composite key</strong>.<br/><br/>Implement <strong>in-place recursive Quick Sort</strong> in <code>quick_sort_clash_cards(cards: list[dict], low: int = 0, high: int = None) -&gt; list[dict]</code>:<br/>• Sort <code>cards</code> in-place primarily by <code>card[\"elixir\"]</code> <strong>ascending</strong>, and break ties by <code>card[\"name\"]</code> <strong>alphabetically ascending</strong>.<br/>• Return <code>cards</code>.<br/><br/><strong>Grading Requirements:</strong><br/>• Must sort in-place recursively without built-in <code>sorted()</code>, <code>.sort()</code>, or list comprehensions.",
+    "starterCode": "def quick_sort_clash_cards(cards: list[dict], low: int = 0, high: int = None) -> list[dict]:\n    pass\n",
+    "styleRules": [
+      "no_builtin_sort",
+      "requires_recursion",
+      "no_comprehensions"
+    ],
+    "referenceSolution": "def quick_sort_clash_cards(cards: list[dict], low: int = 0, high: int = None) -> list[dict]:\n    if high is None:\n        high = len(cards) - 1\n    if low < high:\n        pivot = cards[high]\n        pivot_key = (pivot[\"elixir\"], pivot[\"name\"])\n        i = low\n        for j in range(low, high):\n            if (cards[j][\"elixir\"], cards[j][\"name\"]) <= pivot_key:\n                cards[i], cards[j] = cards[j], cards[i]\n                i += 1\n        cards[i], cards[high] = cards[high], cards[i]\n        quick_sort_clash_cards(cards, low, i - 1)\n        quick_sort_clash_cards(cards, i + 1, high)\n    return cards\n",
+    "tests": [
+      {
+        "name": "test_multi_key_elixir_then_name_in_place",
+        "inputDisplay": "6 Clash Royale cards with multiple 3-elixir and 4-elixir ties",
+        "expectedRepr": "[('Zap', 2), ('Archers', 3), ('Knight', 3), ('Miner', 3), ('Fireball', 4), ('Hog Rider', 4)]",
+        "pyCheck": "deck = [\n    {\"name\": \"Knight\", \"elixir\": 3},\n    {\"name\": \"Hog Rider\", \"elixir\": 4},\n    {\"name\": \"Miner\", \"elixir\": 3},\n    {\"name\": \"Zap\", \"elixir\": 2},\n    {\"name\": \"Fireball\", \"elixir\": 4},\n    {\"name\": \"Archers\", \"elixir\": 3}\n]\nout = quick_sort_clash_cards(deck)\n__result__ = [(c[\"name\"], c[\"elixir\"]) for c in deck]\n__passed__ = (out is deck and __result__ == [(\"Zap\", 2), (\"Archers\", 3), (\"Knight\", 3), (\"Miner\", 3), (\"Fireball\", 4), (\"Hog Rider\", 4)])"
+      },
+      {
+        "name": "test_empty_and_single_card_deck",
+        "inputDisplay": "[] and [{'name': 'Skeletons', 'elixir': 1}]",
+        "expectedRepr": "[[], [('Skeletons', 1)]]",
+        "pyCheck": "d0 = []\nd1 = [{\"name\": \"Skeletons\", \"elixir\": 1}]\nquick_sort_clash_cards(d0)\nquick_sort_clash_cards(d1)\n__result__ = [d0, [(c[\"name\"], c[\"elixir\"]) for c in d1]]\n__passed__ = (__result__ == [[], [(\"Skeletons\", 1)]])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Build a Tuple Key `(card['elixir'], card['name'])`",
+        "detail": "Python compares tuples left-to-right: `(c1['elixir'], c1['name']) <= (p['elixir'], p['name'])` compares `elixir` first and automatically breaks ties alphabetically by `name`!"
+      },
+      {
+        "stepTitle": "Step 2: In-Place Lomuto Swap & Recursive Calls",
+        "detail": "Partition `cards[low..high]` in-place around `pivot_idx = i`, then call `quick_sort_clash_cards(cards, low, i - 1)` and `quick_sort_clash_cards(cards, i + 1, high)`."
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "section": "frq",
+    "type": "frq",
+    "category": "frq",
+    "lesson": "Lesson 1: Iterative Sorting Mechanics",
+    "title": "FRQ 10: K-Pass Partial Insertion Sort",
+    "fnName": "insertion_sort_k_passes",
+    "signature": "def insertion_sort_k_passes(arr: list[int], k: int) -> list[int]:",
+    "promptHtml": "To prove mastery of how Insertion Sort transforms an array pass by pass, write <code>insertion_sort_k_passes(arr: list[int], k: int) -&gt; list[int]</code>:<br/>• Execute <strong>at most <code>k</code> outer-loop passes</strong> of Insertion Sort in-place on <code>arr</code> (specifically inserting indices <code>i = 1, 2, ..., min(k, len(arr) - 1)</code>).<br/>• If <code>k &lt;= 0</code> or <code>len(arr) &lt;= 1</code>, make <code>0</code> changes and return <code>arr</code>.<br/>• Return <code>arr</code>.<br/><br/><strong>Grading Requirements:</strong><br/>• Must mutate <code>arr</code> in-place without calling <code>sorted()</code> or <code>.sort()</code>.",
+    "starterCode": "def insertion_sort_k_passes(arr: list[int], k: int) -> list[int]:\n    pass\n",
+    "styleRules": [
+      "no_builtin_sort"
+    ],
+    "referenceSolution": "def insertion_sort_k_passes(arr: list[int], k: int) -> list[int]:\n    if k <= 0 or len(arr) <= 1:\n        return arr\n    limit = min(k, len(arr) - 1)\n    for i in range(1, limit + 1):\n        key = arr[i]\n        j = i - 1\n        while j >= 0 and arr[j] > key:\n            arr[j + 1] = arr[j]\n            j -= 1\n        arr[j + 1] = key\n    return arr\n",
+    "tests": [
+      {
+        "name": "test_partial_3_passes_leaves_tail_untouched",
+        "inputDisplay": "arr=[7, 4, 9, 2, 6, 1], k=3 -> [2, 4, 7, 9, 6, 1]",
+        "expectedRepr": "[2, 4, 7, 9, 6, 1]",
+        "pyCheck": "a = [7, 4, 9, 2, 6, 1]\n__result__ = insertion_sort_k_passes(a, 3)\n__passed__ = (__result__ is a and a == [2, 4, 7, 9, 6, 1])"
+      },
+      {
+        "name": "test_k_zero_and_k_larger_than_len",
+        "inputDisplay": "k=0 leaves untouched; k=100 sorts completely",
+        "expectedRepr": "[[5, 1, 3], [1, 3, 5]]",
+        "pyCheck": "a1 = [5, 1, 3]\na2 = [5, 1, 3]\n__result__ = [insertion_sort_k_passes(a1, 0), insertion_sort_k_passes(a2, 100)]\n__passed__ = (__result__ == [[5, 1, 3], [1, 3, 5]])"
+      },
+      {
+        "name": "test_empty_list",
+        "inputDisplay": "arr=[], k=2 -> []",
+        "expectedRepr": "[]",
+        "pyCheck": "__result__ = insertion_sort_k_passes([], 2)\n__passed__ = (__result__ == [])"
+      }
+    ],
+    "guideSteps": [
+      {
+        "stepTitle": "Step 1: Handle Edge Cases & Bound `limit = min(k, len(arr) - 1)`",
+        "detail": "If `k <= 0` or `len(arr) <= 1`, return `arr` immediately. Otherwise Pass 1 inserts `i = 1`, Pass 2 inserts `i = 2`, ..., Pass `k` inserts `i = k`. Looping `for i in range(1, limit + 1):` sorts the prefix `arr[0 .. limit]` while leaving `arr[limit + 1 :]` untouched!"
+      },
+      {
+        "stepTitle": "Step 2: Shift Larger Prefix Elements Right & Place `key`",
+        "detail": "Save `key = arr[i]` and `j = i - 1`. While `j >= 0 and arr[j] > key`, shift `arr[j + 1] = arr[j]` and decrement `j -= 1`. Finally insert `arr[j + 1] = key`."
+      }
+    ]
+  }
+];
+
+    let pyodideReady = false;
+    let pyodideFailed = false;
+    let pyodide = null;
+
+    const PYTHON_U4_AST_LINTER = `
+import ast
+
+def __ehs_u4_lint(source_code: str, fn_name: str, rules: list[str]) -> list[str]:
+    violations = []
+    try:
+        tree = ast.parse(source_code)
+    except SyntaxError as e:
+        return [f"SyntaxError on line {e.lineno}: {e.msg}"]
+
+    fn_nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn_name]
+    if not fn_nodes:
+        return [f"Function '{fn_name}' was not found. Keep the exact required function name."]
+    fn_node = fn_nodes[0]
+    if len(fn_node.body) == 1 and isinstance(fn_node.body[0], ast.Pass):
+        return ["Function body only contains 'pass' (unimplemented)."]
+
+    all_nodes = list(ast.walk(tree))
+
+    if "no_builtin_sort" in rules:
+        for n in all_nodes:
+            if isinstance(n, ast.Import):
+                for alias in n.names:
+                    if alias.name in ("heapq", "bisect"):
+                        violations.append(f"Importing '{alias.name}' is forbidden! Implement the sorting algorithm directly.")
+            if isinstance(n, ast.ImportFrom) and n.module in ("heapq", "bisect"):
+                violations.append(f"Importing from '{n.module}' is forbidden!")
+            if isinstance(n, ast.Call):
+                if isinstance(n.func, ast.Name) and n.func.id == "sorted":
+                    violations.append(f"Line {n.lineno}: Built-in sorted() is strictly forbidden by Mrs. Klaka's Unit 4 rubric!")
+                if isinstance(n.func, ast.Attribute) and n.func.attr == "sort":
+                    violations.append(f"Line {n.lineno}: Built-in list.sort() is strictly forbidden by Mrs. Klaka's Unit 4 rubric!")
+
+    if "requires_recursion" in rules:
+        defined_fns = [n for n in tree.body if isinstance(n, ast.FunctionDef)]
+        has_rec = False
+        for f in defined_fns:
+            for c in ast.walk(f):
+                if isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == f.name:
+                    has_rec = True
+        if not has_rec:
+            violations.append(f"Recursive sorting algorithm required! '{fn_name}' must divide and conquer via recursive calls.")
+
+    if "no_pop_zero" in rules:
+        for n in all_nodes:
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "pop":
+                if len(n.args) >= 1 and isinstance(n.args[0], ast.Constant) and n.args[0].value == 0:
+                    violations.append(f"Line {n.lineno}: .pop(0) shifts all elements in O(n) time, turning O(n) merge into O(n^2)! Use index pointers i and j.")
+
+    if "no_comprehensions" in rules:
+        for n in all_nodes:
+            if isinstance(n, (ast.ListComp, ast.SetComp, ast.DictComp)):
+                violations.append(f"Line {n.lineno}: List comprehension allocates O(n) extra array memory! Implement canonical in-place Quick Sort partitioning with swaps.")
+
+    return violations
+`;
+
+    async function initPyodideEngine() {
+      const badge = document.getElementById("engine-status-badge");
+      const dot = document.getElementById("engine-status-dot");
+      const text = document.getElementById("engine-status-text");
+      try {
+        if (typeof loadPyodide === "function") {
+          pyodide = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.25.0/full/" });
+          await pyodide.runPythonAsync(PYTHON_U4_AST_LINTER);
+          pyodideReady = true;
+          badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-950/60 border border-emerald-700/60 text-emerald-300";
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+          text.textContent = "Python 3.11 Grader Ready";
+        }
+      } catch (e) {
+        handlePyodideError();
+      }
+    }
+
+    function handlePyodideError() {
+      pyodideFailed = true;
+      const badge = document.getElementById("engine-status-badge");
+      const dot = document.getElementById("engine-status-dot");
+      const text = document.getElementById("engine-status-text");
+      if (badge && dot && text) {
+        badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-950/60 border border-rose-700/60 text-rose-300";
+        dot.className = "w-2 h-2 rounded-full bg-rose-400";
+        text.textContent = "Python CDN Offline";
+      }
+    }
+
+    const STORAGE_KEY = "ehs_u4_sorting_simulator_v1";
+    let appState = { submissions: {}, drafts: {}, errorBank: {} };
+    let currentTopMode = "mcq"; // 'mcq' | 'trace' | 'frq' | 'all' | 'cheatsheet' | 'errors'
+    let currentErrorFilter = "all";
+    let activeProblemId = 1;
+    let confirmingSubmitId = null;
+    let errorCardModes = {};
+    let errorRetryDrafts = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          appState.submissions = p.submissions || {};
+          appState.drafts = p.drafts || {};
+          appState.errorBank = p.errorBank || {};
+        }
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (_) {}
+    }
+
+    function promptAdminReset() {
+      const val = window.prompt("Parent / Admin Reset: Type RESET in all caps to clear Unit 4 submissions, scores, and Error Bank.");
+      if (val === "RESET") {
+        appState = { submissions: {}, drafts: {}, errorBank: {} };
+        errorCardModes = {};
+        errorRetryDrafts = {};
+        confirmingSubmitId = null;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function normalizeBigO(raw) {
+      let s = String(raw || "").trim();
+      if (!s) return "";
+      s = s.replace(/²/g, "^2").replace(/³/g, "^3").replace(/\*\*/g, "^");
+      if (/^[oO]\s*\(([\s\S]*)\)$/.test(s)) s = s.replace(/^[oO]\s*\(([\s\S]*)\)$/, "$1");
+      s = s.toLowerCase().replace(/\s+/g, " ").trim();
+      s = s.replace(/log\s*\(\s*([a-z0-9]+)\s*\)/g, "log $1");
+      s = s.replace(/log_?2\s*\(?\s*([a-z0-9]+)\s*\)?/g, "log $1");
+      s = s.replace(/\s*\*\s*/g, "*").replace(/\s*\^\s*/g, "^").replace(/\s*\+\s*/g, "+");
+      s = s.replace(/^([a-z])\*?log\s*([a-z])$/, "$1 log $2");
+      return "O(" + s + ")";
+    }
+
+    function normalizeSequence(raw) {
+      let s = String(raw || "").trim();
+      if (!s) return "";
+      if ((s.startsWith("[") && s.endsWith("]")) || (s.startsWith("(") && s.endsWith(")"))) {
+        s = s.slice(1, -1).trim();
+      }
+      const tokens = s.split(/[\n,]+|\s+/).map(t => t.trim().replace(/^['"]|['"]$/g, "")).filter(Boolean);
+      return tokens.join(", ");
+    }
+
+    function checkBlankAnswer(problem, userRaw) {
+      const trimmed = String(userRaw || "").trim();
+      if (!trimmed) return false;
+      if (problem.answerMode === "bigo") {
+        const u = normalizeBigO(trimmed);
+        return problem.acceptedAnswers.some(a => normalizeBigO(a) === u);
+      }
+      if (problem.answerMode === "sequence") {
+        const u = normalizeSequence(trimmed).toLowerCase();
+        return problem.acceptedAnswers.some(a => normalizeSequence(a).toLowerCase() === u);
+      }
+      if (problem.answerMode === "number") {
+        const cleaned = trimmed.replace(/^['"]|['"]$/g, "").trim();
+        if (!/^-?\d+(\.0+)?$/.test(cleaned)) return false;
+        return problem.acceptedAnswers.some(a => Number(a) === Number(cleaned));
+      }
+      return problem.acceptedAnswers.some(a => a.trim() === trimmed);
+    }
+
+    function indentPy(code, spaces) {
+      const pad = " ".repeat(spaces);
+      return String(code).split("\n").map(l => pad + l).join("\n");
+    }
+
+    async function gradeFrqSubmission(problem, studentCode) {
+      if (!pyodideReady && !pyodideFailed) {
+        for (let i = 0; i < 60; i++) {
+          if (pyodideReady || pyodideFailed) break;
+          await new Promise(r => setTimeout(r, 100));
+        }
+      }
+      if (!pyodideReady || !pyodide) {
+        return {
+          aborted: true,
+          message: "Python 3 engine is still loading or offline. Please wait 2 seconds before submitting your FRQ!"
+        };
+      }
+
+      pyodide.globals.set("__student_src__", studentCode);
+      pyodide.globals.set("__fn_name__", problem.fnName);
+      pyodide.globals.set("__style_rules__", pyodide.toPy(problem.styleRules || []));
+      await pyodide.runPythonAsync(`__lint_out__ = __ehs_u4_lint(__student_src__, __fn_name__, list(__style_rules__))`);
+      const styleViolations = Array.from(pyodide.globals.get("__lint_out__").toJs() || []);
+      const hasFatalSyntax = styleViolations.some(v => v.startsWith("SyntaxError") || v.includes("was not found") || v.includes("unimplemented"));
+
+      const testResults = [];
+      let allTestsPassed = !hasFatalSyntax;
+
+      if (!hasFatalSyntax) {
+        for (const t of problem.tests) {
+          const harness = `
+import sys, io
+__buf = io.StringIO()
+__old = sys.stdout
+sys.stdout = __buf
+__passed__ = False
+__result__ = None
+__actual_repr__ = ""
+__err_msg__ = ""
+try:
+${indentPy(studentCode, 4)}
+${indentPy(t.pyCheck, 4)}
+    __actual_repr__ = repr(__result__)
+except Exception as e:
+    __err_msg__ = f"{type(e).__name__}: {e}"
+    __passed__ = False
+finally:
+    sys.stdout = __old
+`;
+          try {
+            await pyodide.runPythonAsync(harness);
+            const passed = Boolean(pyodide.globals.get("__passed__"));
+            const actualRepr = pyodide.globals.get("__actual_repr__") || "None";
+            const errMsg = pyodide.globals.get("__err_msg__") || "";
+            if (!passed) allTestsPassed = false;
+            testResults.push({ name: t.name, inputDisplay: t.inputDisplay, expectedRepr: t.expectedRepr, actualRepr, errorMsg: errMsg, passed });
+          } catch (err) {
+            allTestsPassed = false;
+            testResults.push({
+              name: t.name,
+              inputDisplay: t.inputDisplay,
+              expectedRepr: t.expectedRepr,
+              actualRepr: "",
+              errorMsg: err && err.message ? err.message.split("\n").slice(-2).join(" ") : String(err),
+              passed: false
+            });
+          }
+        }
+      }
+
+      const overallCorrect = allTestsPassed && styleViolations.length === 0;
+      const passedCnt = testResults.filter(r => r.passed).length;
+      const feedbackSummary = overallCorrect
+        ? `All ${testResults.length}/${testResults.length} unit tests & canonical sorting checks passed!`
+        : hasFatalSyntax
+          ? styleViolations[0]
+          : `Unit Tests: ${passedCnt}/${problem.tests.length} passed${styleViolations.length ? " • " + styleViolations.length + " Rubric Violation(s)" : ""}`;
+
+      return { aborted: false, correct: overallCorrect, feedbackSummary, testResults, styleViolations };
+    }
+
+    function getFilteredProblems() {
+      if (currentTopMode === "mcq") return PROBLEMS.filter(p => p.section === "mcq");
+      if (currentTopMode === "trace") return PROBLEMS.filter(p => p.section === "trace");
+      if (currentTopMode === "frq") return PROBLEMS.filter(p => p.section === "frq");
+      return PROBLEMS;
+    }
+
+    function switchTopMode(mode) {
+      currentTopMode = mode;
+      confirmingSubmitId = null;
+
+      ["mcq", "trace", "frq", "all", "cheatsheet", "errors"].forEach(m => {
+        const btn = document.getElementById(`nav-tab-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = m === "errors"
+            ? "px-3 py-1.5 rounded-md text-xs font-bold transition-all bg-[#DC143C] text-white shadow-sm flex items-center gap-1.5"
+            : "px-2.5 py-1.5 rounded-md text-xs font-bold transition-all bg-[#DC143C] text-white shadow-sm";
+        } else {
+          btn.className = m === "errors"
+            ? "px-3 py-1.5 rounded-md text-xs font-bold transition-all text-rose-300 hover:text-white flex items-center gap-1.5"
+            : m === "cheatsheet"
+              ? "px-2.5 py-1.5 rounded-md text-xs font-bold transition-all text-emerald-300 hover:text-white"
+              : "px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white";
+        }
+      });
+
+      const examView = document.getElementById("view-exam");
+      const errView = document.getElementById("view-errors");
+      const csView = document.getElementById("view-cheatsheet");
+
+      if (mode === "errors") {
+        examView.classList.add("hidden");
+        csView.classList.add("hidden");
+        errView.classList.remove("hidden");
+        renderErrorBank();
+      } else if (mode === "cheatsheet") {
+        examView.classList.add("hidden");
+        errView.classList.add("hidden");
+        csView.classList.remove("hidden");
+      } else {
+        errView.classList.add("hidden");
+        csView.classList.add("hidden");
+        examView.classList.remove("hidden");
+        const list = getFilteredProblems();
+        if (list.length > 0 && !list.some(p => p.id === activeProblemId)) {
+          activeProblemId = list[0].id;
+        }
+        renderExamWorkspace();
+      }
+      updateTopCounters();
+    }
+
+    function filterCheatSheetCards() {
+      const inp = document.getElementById("cs-search-input");
+      const q = inp ? inp.value.trim().toLowerCase() : "";
+      document.querySelectorAll("#view-cheatsheet .cs-card").forEach(card => {
+        if (!q || card.textContent.toLowerCase().includes(q)) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    }
+
+    function selectQuestionById(id) {
+      confirmingSubmitId = null;
+      activeProblemId = id;
+      renderExamWorkspace();
+    }
+
+    function stepQuestion(delta) {
+      const list = getFilteredProblems();
+      if (!list.length) return;
+      const idx = list.findIndex(p => p.id === activeProblemId);
+      const nextIdx = ((idx === -1 ? 0 : idx) + delta + list.length) % list.length;
+      selectQuestionById(list[nextIdx].id);
+    }
+
+    function updateTopCounters() {
+      const allSubs = Object.values(appState.submissions);
+      const totalSubmitted = allSubs.length;
+      const totalCorrect = allSubs.filter(s => s.correct).length;
+      document.getElementById("nav-score-summary").textContent = `${totalCorrect} / ${totalSubmitted}`;
+      document.getElementById("nav-remaining-summary").textContent = `${PROBLEMS.length - totalSubmitted} left`;
+
+      const errIds = Object.keys(appState.errorBank);
+      const pendingErrors = errIds.filter(id => !appState.errorBank[id].mastered).length;
+      const badge = document.getElementById("nav-error-badge");
+      badge.textContent = `${errIds.length}`;
+      badge.className = pendingErrors > 0
+        ? "px-1.5 py-0.2 rounded-full text-[11px] font-mono-code bg-rose-600 text-white font-bold"
+        : "px-1.5 py-0.2 rounded-full text-[11px] font-mono-code bg-slate-800 text-slate-300 border border-slate-700";
+    }
+
+    function getCategoryBadgeHtml(cat) {
+      if (cat === "trace") return `<span class="px-2 py-0.5 rounded text-xs font-bold bg-purple-950 text-purple-200 border border-purple-700/70">Sorting Pass Trace • Fill in Blank</span>`;
+      if (cat === "bigo") return `<span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-950 text-amber-200 border border-amber-700/70">Time / Space Complexity • Blank</span>`;
+      if (cat === "frq") return `<span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-200 border border-rose-700/70">Python Sorting FRQ • No Library Sort</span>`;
+      return `<span class="px-2 py-0.5 rounded text-xs font-bold bg-sky-950 text-sky-200 border border-sky-700/70">Multiple Choice</span>`;
+    }
+
+    function renderExamWorkspace() {
+      const headers = {
+        mcq: ["Unit 4 Multiple-Choice Questions (16)", "Stability, In-Place vs. Out-of-Place, Sort Detective Pass Snapshots & Best/Worst Complexity"],
+        trace: ["Unit 4 Pass-by-Pass & Complexity Blanks (8)", "Trace exact array states after Selection, Insertion, Bubble, Merge & Lomuto Partition passes"],
+        frq: ["Unit 4 Canonical Python Sorting FRQs (10)", "Implement Insertion, Selection, Bubble, Merge, In-Place Quick Sort & Clash Royale Card Sorter"],
+        all: ["Complete 34-Problem Unit 4 Sorting Suite", "16 MCQs • 8 Pass & Complexity Blanks • 10 Canonical Python FRQs"]
+      };
+      const [hTitle, hSub] = headers[currentTopMode] || headers.mcq;
+      document.getElementById("exam-header-title").textContent = hTitle;
+      document.getElementById("exam-header-subtitle").textContent = hSub;
+
+      const list = getFilteredProblems();
+      const subInList = list.filter(p => !!appState.submissions[p.id]);
+      const corInList = subInList.filter(p => appState.submissions[p.id].correct);
+      document.getElementById("exam-section-score").textContent =
+        `Submitted: ${subInList.length} / ${list.length} • Correct: ${corInList.length}`;
+
+      const pillsBar = document.getElementById("question-pills-bar");
+      pillsBar.innerHTML = list.map((p, i) => {
+        const sub = appState.submissions[p.id];
+        const isCurrent = p.id === activeProblemId;
+        const shortTag = p.category === "frq" ? "FRQ" : p.category === "trace" ? "Trace" : p.category === "bigo" ? "BigO" : "MCQ";
+        let cls = "bg-[#090c12] text-slate-300 border-slate-800 hover:border-slate-600";
+        let statusIcon = "";
+        if (sub) {
+          cls = sub.correct ? "bg-emerald-950/60 text-emerald-300 border-emerald-700/60" : "bg-rose-950/70 text-rose-300 border-rose-700/70";
+          statusIcon = sub.correct ? " ✓" : " ✕";
+        }
+        if (isCurrent) cls = "pill-active";
+        return `
+          <button onclick="selectQuestionById(${p.id})" class="px-2.5 py-1 rounded-md text-xs font-mono-code font-semibold border transition shrink-0 ${cls}" title="${escapeHtml(p.title)}">
+            #${p.id}·${shortTag}${statusIcon}
+          </button>
+        `;
+      }).join("");
+
+      const problem = list.find(p => p.id === activeProblemId) || list[0];
+      activeProblemId = problem.id;
+      renderActiveQuestion(problem);
+    }
+
+    function renderActiveQuestion(problem) {
+      const container = document.getElementById("active-question-workspace");
+      const sub = appState.submissions[problem.id];
+      const isSubmitted = !!sub;
+      const leftCols = problem.type === "frq" ? "lg:col-span-5" : "lg:col-span-6";
+      const rightCols = problem.type === "frq" ? "lg:col-span-7" : "lg:col-span-6";
+
+      const leftHtml = `
+        <section class="${leftCols} bg-[#111622] border border-slate-800 rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${getCategoryBadgeHtml(problem.category)}
+              <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">${escapeHtml(problem.lesson)}</span>
+            </div>
+            ${
+              isSubmitted
+                ? sub.correct
+                  ? '<span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-700">✓ LOCKED: CORRECT</span>'
+                  : '<span class="px-2.5 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-700">✕ LOCKED: WRONG (In Error Bank)</span>'
+                : '<span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-800">1 Attempt Available</span>'
+            }
+          </div>
+          <h2 class="text-lg font-bold text-white tracking-tight">${escapeHtml(problem.title)}</h2>
+          <div class="text-sm text-slate-200 leading-relaxed space-y-2">${problem.promptHtml}</div>
+          ${
+            problem.code
+              ? `<div class="space-y-1">
+                   <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Code / Data Reference</div>
+                   <pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3.5 font-mono-code text-xs sm:text-[13px] text-sky-200 overflow-x-auto leading-relaxed">${escapeHtml(problem.code)}</pre>
+                 </div>`
+              : ""
+          }
+          ${
+            problem.type === "frq"
+              ? `<div class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 space-y-1">
+                   <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Required Function Signature</div>
+                   <pre class="font-mono-code text-xs text-rose-300 overflow-x-auto whitespace-pre-wrap">${escapeHtml(problem.signature)}</pre>
+                 </div>`
+              : ""
+          }
+          <div class="rounded-lg bg-slate-900/70 border border-slate-800 p-3 text-xs text-slate-400">
+            <strong class="text-slate-200">Practice Rule:</strong> No hints before submission. Submit once to lock your grade and unlock the complete step-by-step walkthrough (missed questions go automatically to your <strong>📕 Error Bank</strong>).
+          </div>
+        </section>
+      `;
+
+      let answerInputHtml = "";
+      if (problem.type === "mcq") {
+        const draftChoice = isSubmitted ? sub.userAnswer : appState.drafts[problem.id];
+        answerInputHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Select One Answer</div>
+            ${problem.options.map((opt, idx) => {
+              const isSelected = draftChoice === idx;
+              let cls = "bg-[#090c12] border-slate-800 text-slate-200 hover:border-slate-600";
+              let tag = "";
+              if (isSubmitted) {
+                if (idx === problem.correctIndex) {
+                  cls = "bg-emerald-950/50 border-emerald-600 text-emerald-200 font-semibold";
+                  tag = '<span class="text-emerald-400 font-bold shrink-0">✓ Correct Answer</span>';
+                } else if (idx === sub.userAnswer) {
+                  cls = "bg-rose-950/50 border-rose-600 text-rose-200";
+                  tag = '<span class="text-rose-400 font-bold shrink-0">✕ Your Submission</span>';
+                } else {
+                  cls = "bg-[#090c12] border-slate-800/50 text-slate-500";
+                }
+              } else if (isSelected) {
+                cls = "bg-[#8B0000]/35 border-[#DC143C] text-white font-semibold";
+              }
+              return `
+                <button type="button" ${isSubmitted ? "disabled" : `onclick="selectMcqDraft(${problem.id}, ${idx})"`} class="w-full text-left px-3.5 py-3 rounded-lg border text-xs sm:text-[13px] transition flex items-center justify-between gap-3 ${cls}">
+                  <span>${escapeHtml(opt)}</span>
+                  ${tag}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (problem.type === "blank") {
+        const val = isSubmitted ? String(sub.userAnswer) : (appState.drafts[problem.id] !== undefined ? String(appState.drafts[problem.id]) : "");
+        answerInputHtml = `
+          <div class="space-y-2">
+            <label for="blank-input-${problem.id}" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+              Write Your Exact Answer in the Blank
+            </label>
+            <input
+              id="blank-input-${problem.id}"
+              type="text"
+              value="${escapeHtml(val)}"
+              ${isSubmitted ? "readonly" : `oninput="saveBlankDraft(${problem.id}, this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();requestSubmit(${problem.id});}"`}
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Type your exact answer here..."
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#070a0f] border ${
+                isSubmitted ? (sub.correct ? "border-emerald-600 text-emerald-300" : "border-rose-600 text-rose-300") : "border-slate-700 text-white focus:border-[#DC143C]"
+              } font-mono-code text-sm focus:outline-none"
+            />
+            <div class="text-[11px] text-slate-400">${escapeHtml(problem.formatLabel)}</div>
+          </div>
+        `;
+      } else if (problem.type === "frq") {
+        const codeVal = isSubmitted ? String(sub.userAnswer) : (appState.drafts[problem.id] !== undefined ? String(appState.drafts[problem.id]) : problem.starterCode);
+        const lineCount = (codeVal.match(/\n/g) || []).length + 1;
+        const numsHtml = Array.from({ length: lineCount }, (_, i) => i + 1).join("<br/>");
+        answerInputHtml = `
+          <div class="space-y-2">
+            <span class="font-mono-code text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#DC143C]"></span>
+              solution.py (No Built-In sorted() or .sort() Allowed!)
+            </span>
+            <div class="relative flex h-[320px] bg-[#070a0f] border ${isSubmitted ? (sub.correct ? "border-emerald-700/80" : "border-rose-700/80") : "border-slate-800"} rounded-lg overflow-hidden">
+              <div id="main-line-gutter" class="line-gutter w-11 py-3 px-2 text-right font-mono-code text-xs text-slate-600 bg-[#090c12] border-r border-slate-800/80 overflow-hidden shrink-0">${numsHtml}</div>
+              <textarea
+                id="frq-editor-${problem.id}"
+                ${isSubmitted ? "readonly" : ""}
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                autocorrect="off"
+                class="code-textarea w-full h-full py-3 px-3.5 bg-transparent text-slate-100 font-mono-code text-xs sm:text-[13px] resize-none focus:outline-none overflow-y-auto"
+              >${escapeHtml(codeVal)}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      let actionHtml = "";
+      if (!isSubmitted) {
+        if (confirmingSubmitId === problem.id) {
+          actionHtml = `
+            <div class="p-3.5 rounded-lg bg-amber-950/50 border border-amber-600/70 space-y-2.5">
+              <div class="text-xs font-bold text-amber-200">⚠ Confirm Final Submission (1 Attempt Only)</div>
+              <p class="text-xs text-amber-100/90 leading-relaxed">Once submitted, your answer is graded immediately. Any missed question goes into your <strong>📕 Error Bank</strong> for Blind Retry practice.</p>
+              <div class="flex items-center gap-2">
+                <button id="btn-final-confirm" onclick="confirmFinalSubmit(${problem.id})" class="px-4 py-2 rounded-lg ehs-crimson-gradient hover:opacity-95 text-white text-xs font-bold shadow transition">Yes, Submit &amp; Grade Now</button>
+                <button onclick="cancelConfirmSubmit()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">Cancel</button>
+              </div>
+            </div>
+          `;
+        } else {
+          actionHtml = `
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <span class="text-xs text-slate-400">Verify stability, bounds, and base cases before submitting.</span>
+              <button onclick="requestSubmit(${problem.id})" class="px-4 py-2.5 rounded-lg ehs-crimson-gradient hover:opacity-95 text-white text-xs font-bold shadow-md transition shrink-0">Submit Final Answer (1 Attempt)</button>
+            </div>
+          `;
+        }
+      } else {
+        actionHtml = renderPostSubmitGuideHtml(problem, sub);
+      }
+
+      container.innerHTML = leftHtml + `
+        <section class="${rightCols} bg-[#111622] border border-slate-800 rounded-xl p-5 space-y-4">
+          ${answerInputHtml}
+          <div id="submission-error-alert" class="hidden p-3 rounded-lg bg-rose-950/60 border border-rose-700 text-xs text-rose-200 font-semibold"></div>
+          ${actionHtml}
+        </section>
+      `;
+
+      if (problem.type === "frq" && !isSubmitted) {
+        attachCodeEditorBehavior(`frq-editor-${problem.id}`, "main-line-gutter", val => {
+          appState.drafts[problem.id] = val;
+          saveState();
+        });
+      }
+    }
+
+    function renderPostSubmitGuideHtml(problem, sub) {
+      const bannerCls = sub.correct ? "bg-emerald-950/45 border-emerald-600/70 text-emerald-200" : "bg-rose-950/45 border-rose-600/70 text-rose-200";
+      let canonicalBox = "";
+      if (problem.type === "blank") {
+        canonicalBox = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono-code">
+            <div class="p-2.5 rounded bg-[#090c12] border border-slate-800">
+              <div class="text-[10px] uppercase text-slate-500 font-sans font-bold">Your Submitted Answer</div>
+              <div class="${sub.correct ? "text-emerald-300" : "text-rose-300"} mt-0.5 break-all">${escapeHtml(String(sub.userAnswer))}</div>
+            </div>
+            <div class="p-2.5 rounded bg-[#090c12] border border-slate-800">
+              <div class="text-[10px] uppercase text-slate-500 font-sans font-bold">Official Answer</div>
+              <div class="text-emerald-300 mt-0.5 break-all">${escapeHtml(problem.displayAnswer)}</div>
+            </div>
+          </div>
+        `;
+      } else if (problem.type === "frq") {
+        const styleHtml = (sub.styleViolations && sub.styleViolations.length > 0)
+          ? `<div class="p-3 rounded-lg bg-rose-950/50 border border-rose-700/80 space-y-1">
+               <div class="text-xs font-bold text-rose-300">⚠ Unit 4 Rubric Violations</div>
+               ${sub.styleViolations.map(v => `<div class="text-xs text-rose-200">• ${escapeHtml(v)}</div>`).join("")}
+             </div>`
+          : `<div class="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-800/60 text-xs text-emerald-300 font-semibold">
+               ✓ Passed Unit 4 AST Checks (Zero library sort calls; valid canonical structure)
+             </div>`;
+
+        const testsHtml = (sub.testResults && sub.testResults.length > 0)
+          ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+               ${sub.testResults.map(t => `
+                 <div class="p-2.5 rounded-lg border text-[11px] font-mono-code ${t.passed ? "bg-emerald-950/20 border-emerald-800/60" : "bg-rose-950/25 border-rose-800/70"} space-y-1">
+                   <div class="flex items-center justify-between font-bold ${t.passed ? "text-emerald-300" : "text-rose-300"}">
+                     <span>${escapeHtml(t.name)}</span><span>${t.passed ? "PASS" : "FAIL"}</span>
+                   </div>
+                   <div class="text-slate-400 truncate">In: ${escapeHtml(t.inputDisplay)}</div>
+                   <div class="text-emerald-300/90 truncate">Exp: ${escapeHtml(t.expectedRepr)}</div>
+                   ${t.errorMsg ? `<div class="text-rose-300 break-all">Err: ${escapeHtml(t.errorMsg)}</div>` : `<div class="${t.passed ? "text-emerald-300" : "text-rose-300"} break-all">Got: ${escapeHtml(t.actualRepr)}</div>`}
+                 </div>
+               `).join("")}
+             </div>`
+          : "";
+        canonicalBox = `<div class="space-y-2.5">${styleHtml}${testsHtml}</div>`;
+      }
+
+      return `
+        <div class="space-y-4 pt-2 border-t border-slate-800">
+          <div class="p-3.5 rounded-lg border ${bannerCls} flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold">${sub.correct ? "✓ Graded: CORRECT!" : "✕ Graded: WRONG — Added to Error Bank"}</div>
+              <div class="text-xs opacity-90 mt-0.5">${escapeHtml(sub.feedbackSummary)}</div>
+            </div>
+            ${!sub.correct ? `<button onclick="switchTopMode('errors')" class="px-3 py-1.5 rounded-md bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold transition">Open Error Bank →</button>` : ""}
+          </div>
+          ${canonicalBox}
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">📖 Step-by-Step Guide</h3>
+            <div class="space-y-2">
+              ${problem.guideSteps.map(gs => `
+                <div class="p-3 rounded-lg bg-[#090c12] border border-slate-800 space-y-1">
+                  <div class="text-xs font-bold text-sky-300">${escapeHtml(gs.stepTitle)}</div>
+                  <div class="text-xs text-slate-300 whitespace-pre-line leading-relaxed font-mono-code">${escapeHtml(gs.detail)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          ${problem.type === "frq" ? `<div class="space-y-1.5"><div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Official Reference Solution</div><pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3.5 font-mono-code text-xs text-emerald-300 overflow-x-auto leading-relaxed">${escapeHtml(problem.referenceSolution)}</pre></div>` : ""}
+        </div>
+      `;
+    }
+
+    function selectMcqDraft(problemId, optionIdx) {
+      if (appState.submissions[problemId]) return;
+      appState.drafts[problemId] = optionIdx;
+      saveState();
+      renderExamWorkspace();
+    }
+
+    function saveBlankDraft(problemId, val) {
+      if (appState.submissions[problemId]) return;
+      appState.drafts[problemId] = val;
+      saveState();
+    }
+
+    function showValidationAlert(msg) {
+      const box = document.getElementById("submission-error-alert");
+      if (box) { box.textContent = msg; box.classList.remove("hidden"); }
+    }
+
+    function requestSubmit(problemId) {
+      if (appState.submissions[problemId]) return;
+      const problem = PROBLEMS.find(p => p.id === problemId);
+      if (!problem) return;
+      if (problem.type === "mcq" && appState.drafts[problemId] === undefined) {
+        showValidationAlert("Please select one of the answer choices before submitting.");
+        return;
+      }
+      if (problem.type === "blank") {
+        const inp = document.getElementById(`blank-input-${problemId}`);
+        const val = inp ? inp.value : (appState.drafts[problemId] || "");
+        appState.drafts[problemId] = val;
+        if (!String(val).trim()) { showValidationAlert("Please type an answer in the blank before submitting."); return; }
+      }
+      if (problem.type === "frq") {
+        const ed = document.getElementById(`frq-editor-${problemId}`);
+        const val = ed ? ed.value : (appState.drafts[problemId] ?? problem.starterCode);
+        appState.drafts[problemId] = val;
+        if (!String(val).trim() || val.trim() === problem.starterCode.trim()) {
+          showValidationAlert("Your function still contains only 'pass'. Write your sorting implementation before submitting!");
+          return;
+        }
+      }
+      saveState();
+      confirmingSubmitId = problemId;
+      renderExamWorkspace();
+    }
+
+    function cancelConfirmSubmit() {
+      confirmingSubmitId = null;
+      renderExamWorkspace();
+    }
+
+    async function confirmFinalSubmit(problemId) {
+      if (appState.submissions[problemId]) return;
+      const problem = PROBLEMS.find(p => p.id === problemId);
+      if (!problem) return;
+      const btn = document.getElementById("btn-final-confirm");
+      if (btn) { btn.disabled = true; btn.textContent = "Grading Submission..."; }
+
+      let record = null;
+      if (problem.type === "mcq") {
+        const chosen = appState.drafts[problemId];
+        const isCorrect = chosen === problem.correctIndex;
+        record = { submittedAt: new Date().toISOString(), correct: isCorrect, userAnswer: chosen, feedbackSummary: isCorrect ? "Selected the exact right option." : "Selected an incorrect option.", testResults: null, styleViolations: null };
+      } else if (problem.type === "blank") {
+        const rawAns = String(appState.drafts[problemId] || "").trim();
+        const isCorrect = checkBlankAnswer(problem, rawAns);
+        record = { submittedAt: new Date().toISOString(), correct: isCorrect, userAnswer: rawAns, feedbackSummary: isCorrect ? `Matched expected value (${problem.displayAnswer}).` : `Your answer "${rawAns}" did not match "${problem.displayAnswer}".`, testResults: null, styleViolations: null };
+      } else if (problem.type === "frq") {
+        const code = String(appState.drafts[problemId] ?? problem.starterCode);
+        const grade = await gradeFrqSubmission(problem, code);
+        if (grade.aborted) { confirmingSubmitId = null; renderExamWorkspace(); showValidationAlert(grade.message); return; }
+        record = { submittedAt: new Date().toISOString(), correct: grade.correct, userAnswer: code, feedbackSummary: grade.feedbackSummary, testResults: grade.testResults, styleViolations: grade.styleViolations };
+      }
+
+      appState.submissions[problemId] = record;
+      if (!record.correct) {
+        appState.errorBank[problemId] = { addedAt: record.submittedAt, mastered: false, retryAttempts: 0, lastRetryFeedback: null, lastRetryPassed: null };
+      }
+      confirmingSubmitId = null;
+      saveState();
+      updateTopCounters();
+      renderExamWorkspace();
+    }
+
+    function setErrorFilter(filter) {
+      currentErrorFilter = filter;
+      ["all", "pending", "mastered"].forEach(f => {
+        const btn = document.getElementById(`err-filter-${f}`);
+        if (!btn) return;
+        const color = f === "pending" ? "text-rose-300" : f === "mastered" ? "text-emerald-300" : "text-slate-300";
+        btn.className = f === filter ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#DC143C] text-white" : `px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 ${color} hover:text-white`;
+      });
+      renderErrorBank();
+    }
+
+    function toggleErrorCardMode(problemId, mode) {
+      errorCardModes[problemId] = mode;
+      const problem = PROBLEMS.find(p => p.id === problemId);
+      if (mode === "retry" && problem && errorRetryDrafts[problemId] === undefined) {
+        errorRetryDrafts[problemId] = problem.type === "frq" ? problem.starterCode : "";
+      }
+      renderErrorBank();
+    }
+
+    function selectErrorMcqRetry(problemId, idx) { errorRetryDrafts[problemId] = idx; renderErrorBank(); }
+    function saveErrorBlankRetry(problemId, val) { errorRetryDrafts[problemId] = val; }
+
+    async function submitBlindRetry(problemId) {
+      const problem = PROBLEMS.find(p => p.id === problemId);
+      const errEntry = appState.errorBank[problemId];
+      if (!problem || !errEntry) return;
+      const btn = document.getElementById(`btn-retry-submit-${problemId}`);
+      if (btn) { btn.disabled = true; btn.textContent = "Checking Blind Retry..."; }
+
+      let passed = false, feedback = "";
+      if (problem.type === "mcq") {
+        const chosen = errorRetryDrafts[problemId];
+        if (chosen === undefined) { errEntry.lastRetryPassed = false; errEntry.lastRetryFeedback = "Select an option first."; renderErrorBank(); return; }
+        passed = chosen === problem.correctIndex;
+        feedback = passed ? "✓ Spot on! Mastered on Blind Retry." : "✕ Not quite — review the Step-by-Step Guide and try again.";
+      } else if (problem.type === "blank") {
+        const inp = document.getElementById(`retry-blank-${problemId}`);
+        const raw = inp ? inp.value : (errorRetryDrafts[problemId] || "");
+        errorRetryDrafts[problemId] = raw;
+        if (!String(raw).trim()) { errEntry.lastRetryPassed = false; errEntry.lastRetryFeedback = "Type an answer first."; renderErrorBank(); return; }
+        passed = checkBlankAnswer(problem, raw);
+        feedback = passed ? `✓ Correct ("${raw.trim()}")! Mastered on Blind Retry.` : `✕ "${raw.trim()}" is not right yet.`;
+      } else if (problem.type === "frq") {
+        const ed = document.getElementById(`retry-frq-${problemId}`);
+        const code = ed ? ed.value : (errorRetryDrafts[problemId] ?? problem.starterCode);
+        errorRetryDrafts[problemId] = code;
+        const grade = await gradeFrqSubmission(problem, code);
+        if (grade.aborted) { errEntry.lastRetryPassed = false; errEntry.lastRetryFeedback = grade.message; renderErrorBank(); return; }
+        passed = grade.correct;
+        const vMsg = grade.styleViolations && grade.styleViolations.length ? " | " + grade.styleViolations[0] : "";
+        feedback = passed ? `✓ All ${problem.tests.length} unit tests & canonical sorting checks passed!` : `✕ Retry failed: ${grade.feedbackSummary}${vMsg}`;
+      }
+
+      errEntry.retryAttempts = (errEntry.retryAttempts || 0) + 1;
+      if (passed) errEntry.mastered = true;
+      errEntry.lastRetryPassed = passed;
+      errEntry.lastRetryFeedback = feedback;
+      saveState();
+      updateTopCounters();
+      renderErrorBank();
+    }
+
+    function renderErrorBank() {
+      const errIds = Object.keys(appState.errorBank).map(Number).sort((a, b) => a - b);
+      const masteredCnt = errIds.filter(id => appState.errorBank[id].mastered).length;
+      document.getElementById("error-bank-stats-text").textContent =
+        `${errIds.length} Total Missed • ${errIds.length - masteredCnt} Needs Mastery • ${masteredCnt} Mastered on Retry`;
+
+      const filteredIds = errIds.filter(id => {
+        const e = appState.errorBank[id];
+        if (currentErrorFilter === "pending") return !e.mastered;
+        if (currentErrorFilter === "mastered") return !!e.mastered;
+        return true;
+      });
+
+      const listContainer = document.getElementById("error-bank-list");
+      if (!errIds.length) {
+        listContainer.innerHTML = `<div class="bg-[#111622] border border-slate-800 rounded-xl p-10 text-center space-y-2"><div class="text-lg font-bold text-white">Your Unit 4 Error Bank Is Empty</div><p class="text-xs text-slate-400">Any Unit 4 MCQ, sorting trace, or FRQ you miss on its first attempt will appear here automatically.</p></div>`;
+        return;
+      }
+      if (!filteredIds.length) {
+        listContainer.innerHTML = `<div class="bg-[#111622] border border-slate-800 rounded-xl p-8 text-center text-xs text-slate-400">No Error Bank items match this filter.</div>`;
+        return;
+      }
+
+      listContainer.innerHTML = filteredIds.map(id => {
+        const problem = PROBLEMS.find(p => p.id === id);
+        const sub = appState.submissions[id];
+        const errEntry = appState.errorBank[id];
+        const mode = errorCardModes[id] || "review";
+
+        let bodyHtml = "";
+        if (mode === "review") {
+          const origAns = problem.type === "mcq" ? (problem.options[sub.userAnswer] || "None") : String(sub.userAnswer);
+          bodyHtml = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-slate-800">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="text-sm text-slate-200 leading-relaxed">${problem.promptHtml}</div>
+                ${problem.code ? `<pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-xs text-sky-200 overflow-x-auto">${escapeHtml(problem.code)}</pre>` : ""}
+                <div class="p-3 rounded-lg bg-rose-950/30 border border-rose-800/60 space-y-1">
+                  <div class="text-[11px] font-bold uppercase text-rose-300">Your Original Submission</div>
+                  <pre class="font-mono-code text-xs text-rose-200 whitespace-pre-wrap overflow-x-auto">${escapeHtml(origAns)}</pre>
+                  <div class="text-[11px] text-rose-300/90 pt-1">Diagnosis: ${escapeHtml(sub.feedbackSummary)}</div>
+                </div>
+              </div>
+              <div class="lg:col-span-7 space-y-3">
+                ${problem.type !== "frq" ? `<div class="p-3 rounded-lg bg-emerald-950/30 border border-emerald-800/60 text-xs"><span class="font-bold text-emerald-300">Official Answer: </span><span class="font-mono-code text-emerald-200">${escapeHtml(problem.type === "mcq" ? problem.options[problem.correctIndex] : problem.displayAnswer)}</span></div>` : ""}
+                <div class="space-y-2">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Step-by-Step Guide</div>
+                  ${problem.guideSteps.map(gs => `<div class="p-2.5 rounded-lg bg-[#090c12] border border-slate-800 space-y-1"><div class="text-xs font-bold text-sky-300">${escapeHtml(gs.stepTitle)}</div><div class="text-xs text-slate-300 whitespace-pre-line font-mono-code leading-relaxed">${escapeHtml(gs.detail)}</div></div>`).join("")}
+                </div>
+                ${problem.type === "frq" ? `<div class="space-y-1"><div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Reference Solution</div><pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-xs text-emerald-300 overflow-x-auto">${escapeHtml(problem.referenceSolution)}</pre></div>` : ""}
+              </div>
+            </div>
+          `;
+        } else {
+          let retryInputHtml = "";
+          if (problem.type === "mcq") {
+            const draft = errorRetryDrafts[id];
+            retryInputHtml = `<div class="space-y-2">${problem.options.map((opt, idx) => `<button type="button" onclick="selectErrorMcqRetry(${id}, ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-lg border text-xs transition ${draft === idx ? "bg-[#8B0000]/40 border-[#DC143C] text-white font-semibold" : "bg-[#090c12] border-slate-800 text-slate-200 hover:border-slate-600"}">${escapeHtml(opt)}</button>`).join("")}</div>`;
+          } else if (problem.type === "blank") {
+            retryInputHtml = `<div class="space-y-2"><input id="retry-blank-${id}" type="text" value="${escapeHtml(errorRetryDrafts[id] || "")}" oninput="saveErrorBlankRetry(${id}, this.value)" placeholder="Solve from scratch..." autocomplete="off" spellcheck="false" class="w-full px-3.5 py-2.5 rounded-lg bg-[#070a0f] border border-slate-700 text-white font-mono-code text-sm focus:outline-none focus:border-[#DC143C]" /><div class="text-[11px] text-slate-400">${escapeHtml(problem.formatLabel)}</div></div>`;
+          } else {
+            const codeVal = errorRetryDrafts[id] !== undefined ? errorRetryDrafts[id] : problem.starterCode;
+            const lCount = (codeVal.match(/\n/g) || []).length + 1;
+            const gutterHtml = Array.from({ length: lCount }, (_, i) => i + 1).join("<br/>");
+            retryInputHtml = `<div class="relative flex h-[290px] bg-[#070a0f] border border-slate-800 rounded-lg overflow-hidden"><div id="retry-gutter-${id}" class="line-gutter w-11 py-3 px-2 text-right font-mono-code text-xs text-slate-600 bg-[#090c12] border-r border-slate-800/80 overflow-hidden shrink-0">${gutterHtml}</div><textarea id="retry-frq-${id}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" class="code-textarea w-full h-full py-3 px-3.5 bg-transparent text-slate-100 font-mono-code text-xs sm:text-[13px] resize-none focus:outline-none overflow-y-auto">${escapeHtml(codeVal)}</textarea></div>`;
+          }
+          bodyHtml = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-slate-800">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="px-2.5 py-1.5 rounded bg-amber-950/40 border border-amber-700/60 text-amber-200 text-xs font-semibold">🎯 Blind Retry Active — Guide &amp; answer hidden!</div>
+                <div class="text-sm text-slate-200 leading-relaxed">${problem.promptHtml}</div>
+                ${problem.code ? `<pre class="bg-[#070a0f] border border-slate-800 rounded-lg p-3 font-mono-code text-xs text-sky-200 overflow-x-auto">${escapeHtml(problem.code)}</pre>` : ""}
+              </div>
+              <div class="lg:col-span-7 space-y-3">
+                ${retryInputHtml}
+                <div class="flex justify-end">
+                  <button id="btn-retry-submit-${id}" onclick="submitBlindRetry(${id})" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">Check Blind Retry</button>
+                </div>
+                ${errEntry.lastRetryFeedback ? `<div class="p-3 rounded-lg text-xs font-semibold ${errEntry.lastRetryPassed ? "bg-emerald-950/50 border border-emerald-600 text-emerald-200" : "bg-rose-950/50 border border-rose-600 text-rose-200"}">${escapeHtml(errEntry.lastRetryFeedback)}</div>` : ""}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-[#111622] border ${errEntry.mastered ? "border-emerald-700/60" : "border-rose-800/60"} rounded-xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200">#${problem.id}</span>
+                ${getCategoryBadgeHtml(problem.category)}
+                <h3 class="text-base font-bold text-white">${escapeHtml(problem.title)}</h3>
+                ${errEntry.mastered ? '<span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-700">✓ Mastered on Retry</span>' : '<span class="px-2.5 py-0.5 rounded text-xs font-bold bg-rose-950 text-rose-300 border border-rose-700">Needs Mastery</span>'}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleErrorCardMode(${id}, 'review')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${mode === "review" ? "bg-sky-600 text-white" : "bg-slate-800 text-slate-300 hover:text-white"}">📖 Review Guide</button>
+                <button onclick="toggleErrorCardMode(${id}, 'retry')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${mode === "retry" ? "bg-[#DC143C] text-white" : "bg-slate-800 text-rose-300 hover:text-white"}">🎯 Blind Retry</button>
+              </div>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+      }).join("");
+
+      filteredIds.forEach(id => {
+        const p = PROBLEMS.find(x => x.id === id);
+        if (p && p.type === "frq" && errorCardModes[id] === "retry") {
+          attachCodeEditorBehavior(`retry-frq-${id}`, `retry-gutter-${id}`, val => { errorRetryDrafts[id] = val; });
+        }
+      });
+    }
+
+    function attachCodeEditorBehavior(textareaId, gutterId, onChangeCallback) {
+      const editor = document.getElementById(textareaId);
+      const gutter = document.getElementById(gutterId);
+      if (!editor || !gutter) return;
+      const syncLines = () => {
+        const count = (editor.value.match(/\n/g) || []).length + 1;
+        gutter.innerHTML = Array.from({ length: count }, (_, i) => i + 1).join("<br/>");
+      };
+      editor.addEventListener("input", () => { syncLines(); onChangeCallback(editor.value); });
+      editor.addEventListener("scroll", () => { gutter.scrollTop = editor.scrollTop; });
+      editor.addEventListener("keydown", e => {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const start = editor.selectionStart, end = editor.selectionEnd, val = editor.value;
+          if (e.shiftKey) {
+            const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+            if (val.slice(lineStart, lineStart + 4) === "    ") {
+              editor.value = val.slice(0, lineStart) + val.slice(lineStart + 4);
+              editor.selectionStart = Math.max(lineStart, start - 4);
+              editor.selectionEnd = Math.max(lineStart, end - 4);
+            }
+          } else {
+            editor.value = val.slice(0, start) + "    " + val.slice(end);
+            editor.selectionStart = editor.selectionEnd = start + 4;
+          }
+          syncLines(); onChangeCallback(editor.value);
+        } else if (e.key === "Enter") {
+          const start = editor.selectionStart, val = editor.value;
+          const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+          const currentLine = val.slice(lineStart, start);
+          let indent = (currentLine.match(/^\s*/) || [""])[0];
+          if (currentLine.trim().endsWith(":")) indent += "    ";
+          e.preventDefault();
+          editor.value = val.slice(0, start) + "\n" + indent + val.slice(editor.selectionEnd);
+          editor.selectionStart = editor.selectionEnd = start + 1 + indent.length;
+          syncLines(); onChangeCallback(editor.value);
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      updateTopCounters();
+      if (currentTopMode === "errors") renderErrorBank();
+      else if (currentTopMode === "cheatsheet") filterCheatSheetCards();
+      else renderExamWorkspace();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => { loadState(); renderAll(); });
+  </script>
+</body>
+</html>
