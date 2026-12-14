@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eastlake Wolves — Unit 4 Sorting Algorithms Practice &amp; Test Simulator</title>
+  <title>Eastlake HS Data Structures — Unit 4: Sorting Algorithms</title>
   <meta name="description" content="Interactive Unit 4 Sorting Algorithms Test Simulator (MCQs, Pass-by-Pass Traces, Canonical Python FRQs, Error Bank &amp; Master Cheat Sheet) for Eastlake High School Data Structures." />
   <script src="auth-gate.js"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
@@ -37,52 +37,46 @@
 </head>
 <body class="min-h-screen flex flex-col bg-[#090c12] text-slate-100 antialiased selection:bg-[#DC143C]/30 selection:text-rose-200">
 
-  <!-- TOP NAVIGATION BAR -->
+  <!-- TOP NAVIGATION BAR (1ST-LEVEL UNITS + 2ND-LEVEL UNIT 4 MODES) -->
   <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0e131d]/95 backdrop-blur">
+    <!-- Row 1: Unified Portal Title + 1st-Level Unit Navigation -->
     <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg ehs-crimson-gradient border border-rose-400/40 flex items-center justify-center text-white font-extrabold text-sm shadow-md">
+        <a href="ehs_unit4_sorting_studio.html" class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#8B0000] to-[#DC143C] border border-rose-400/40 flex items-center justify-center text-white font-extrabold text-sm shadow-md shrink-0">
           🐺
-        </div>
+        </a>
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">
-              Eastlake HS • Unit 4 Sorting Algorithms Studio
+              Eastlake HS • Data Structures
             </h1>
             <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-rose-950/80 text-rose-200 border border-rose-700/70">
-              Celebration Prep • MCQs, Traces &amp; FRQs
+              Unit 4: Sorting Algorithms
             </span>
           </div>
           <p class="text-xs text-slate-400 hidden sm:block">
-            Insertion, Selection, Bubble, Merge &amp; Quick Sort + Clash Royale Dictionary Sorter
+            Insertion, Selection, Bubble, Merge &amp; Quick Sort + Clash Royale Card Sorter
           </p>
         </div>
       </div>
 
-      <!-- Main Mode Tabs -->
-      <nav class="flex flex-wrap items-center bg-[#090c12] p-1 rounded-lg border border-slate-800 gap-0.5" aria-label="Unit 4 Modes">
-        <button id="nav-tab-mcq" onclick="switchTopMode('mcq')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all bg-[#DC143C] text-white shadow-sm">
-          🧠 MCQs (16)
-        </button>
-        <button id="nav-tab-trace" onclick="switchTopMode('trace')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
-          ✏️ Pass &amp; Big-O Traces (8)
-        </button>
-        <button id="nav-tab-frq" onclick="switchTopMode('frq')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
-          💻 Coding FRQs (10)
-        </button>
-        <button id="nav-tab-all" onclick="switchTopMode('all')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
-          All (34)
-        </button>
-        <button id="nav-tab-cheatsheet" onclick="switchTopMode('cheatsheet')" class="px-2.5 py-1.5 rounded-md text-xs font-bold transition-all text-emerald-300 hover:text-white">
-          📚 Cheat Sheet
-        </button>
-        <button id="nav-tab-errors" onclick="switchTopMode('errors')" class="px-3 py-1.5 rounded-md text-xs font-bold transition-all text-rose-300 hover:text-white flex items-center gap-1.5">
-          <span>📕 Error Bank</span>
-          <span id="nav-error-badge" class="px-1.5 py-0.2 rounded-full text-[11px] font-mono-code bg-rose-950 text-rose-200 border border-rose-700">0</span>
-        </button>
+      <!-- 1st-Level Navigation Links: Unit 1 | Unit 2 | Unit 3 | Unit 4 -->
+      <nav class="flex items-center bg-[#090c12] p-1 rounded-xl border border-slate-700/80 gap-1 shadow-inner" aria-label="Unit Navigation">
+        <a href="ehs_unit1_celebration_studio.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/90 transition-all">
+          Unit 1
+        </a>
+        <a href="ehs_unit2_data_structures_studio.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/90 transition-all">
+          Unit 2
+        </a>
+        <a href="ehs_unit3_retake_exam.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/90 transition-all">
+          Unit 3
+        </a>
+        <a href="ehs_unit4_sorting_studio.html" aria-current="page" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#DC143C] text-white shadow-sm ring-1 ring-rose-400/40 transition-all">
+          Unit 4
+        </a>
       </nav>
 
-      <!-- Score Summary, Python Status & Cross-Unit Links -->
+      <!-- Score Summary & Python Engine Status -->
       <div class="flex items-center gap-2 text-xs">
         <div class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">
           <span class="text-slate-400">Score:</span>
@@ -94,12 +88,36 @@
           <span id="engine-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="engine-status-text">Loading Python 3...</span>
         </div>
-        <div class="hidden xl:flex items-center gap-1">
-          <a href="ehs_unit1_celebration_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition font-medium" title="Unit 1 Studio">U1</a>
-          <a href="ehs_unit2_data_structures_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition font-medium" title="Unit 2 Studio">U2</a>
-          <a href="ehs_unit3_retake_exam.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-rose-300 border border-slate-700 transition font-medium" title="Unit 3 Retake Simulator">U3 Exam</a>
-          <a href="ehs_unit3_frq_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-slate-700 transition font-medium" title="Unit 3 Guided Studio">U3 Notes</a>
-        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: 2nd-Level Unit 4 Mode Tabs -->
+    <div class="border-t border-slate-800/75 bg-[#0a0e16]/90">
+      <div class="max-w-[1600px] mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <nav class="flex flex-wrap items-center gap-1" aria-label="Unit 4 Modes">
+          <button id="nav-tab-mcq" onclick="switchTopMode('mcq')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all bg-[#DC143C] text-white shadow-sm">
+            🧠 MCQs (16)
+          </button>
+          <button id="nav-tab-trace" onclick="switchTopMode('trace')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+            ✏️ Pass &amp; Big-O Traces (8)
+          </button>
+          <button id="nav-tab-frq" onclick="switchTopMode('frq')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+            💻 Coding FRQs (10)
+          </button>
+          <button id="nav-tab-all" onclick="switchTopMode('all')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+            All (34)
+          </button>
+          <button id="nav-tab-cheatsheet" onclick="switchTopMode('cheatsheet')" class="px-2.5 py-1.5 rounded-md text-xs font-bold transition-all text-emerald-300 hover:text-white">
+            📚 Cheat Sheet
+          </button>
+          <button id="nav-tab-errors" onclick="switchTopMode('errors')" class="px-3 py-1.5 rounded-md text-xs font-bold transition-all text-rose-300 hover:text-white flex items-center gap-1.5">
+            <span>📕 Error Bank</span>
+            <span id="nav-error-badge" class="px-1.5 py-0.2 rounded-full text-[11px] font-mono-code bg-rose-950 text-rose-200 border border-rose-700">0</span>
+          </button>
+        </nav>
+        <span class="hidden lg:inline-block text-[11px] text-slate-400 font-medium">
+          Celebration Prep • Strict 1-Shot Grading • Zero Library Sorts
+        </span>
       </div>
     </div>
   </header>

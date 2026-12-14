@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eastlake Wolves DS-LeetCode: Unit 1 Celebration Prep — Java to Python, OOP, Unittest & Wordle</title>
+  <title>Eastlake HS Data Structures — Unit 1: Python, OOP &amp; Testing</title>
   <meta name="description" content="Interactive LeetCode-style Python 3 Practice Studio for Eastlake High School Data Structures Unit 1 Celebration of Skills (Java-to-Python, OOP, Debugging, unittest, and Wordle)." />
   <script src="auth-gate.js"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
@@ -59,27 +59,21 @@
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b0e14] text-slate-100 antialiased selection:bg-[#A6192E]/35 selection:text-rose-200">
 
-  <!-- TOP NAVIGATION BAR -->
+  <!-- TOP NAVIGATION BAR (1ST-LEVEL UNITS + 2ND-LEVEL UNIT 1 MODES) -->
   <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#111622]/95 backdrop-blur">
+    <!-- Row 1: Unified Portal Title + 1st-Level Unit Navigation -->
     <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Logo & Title -->
       <div class="flex items-center gap-3">
-        <button onclick="toggleSidebarDrawer()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition" title="Toggle 16-Problem Drawer">
-          <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <span class="hidden sm:inline">Problems</span>
-        </button>
-        <div class="w-9 h-9 rounded-lg ehs-crimson-bg border border-rose-400/40 flex items-center justify-center text-white font-extrabold text-sm shadow-md">
+        <a href="ehs_unit4_sorting_studio.html" class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#8B0000] to-[#DC143C] border border-rose-400/40 flex items-center justify-center text-white font-extrabold text-sm shadow-md shrink-0">
           🐺
-        </div>
+        </a>
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">
-              Eastlake Wolves DS-LeetCode: Unit 1 Celebration Prep
+              Eastlake HS • Data Structures
             </h1>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#8B0000]/40 text-rose-200 border border-[#A6192E]/60">
-              U1L1–U1L5
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-rose-950/80 text-rose-200 border border-rose-700/70">
+              Unit 1: Python, OOP &amp; Testing
             </span>
           </div>
           <p class="text-xs text-slate-400 hidden sm:block">
@@ -88,20 +82,23 @@
         </div>
       </div>
 
-      <!-- Mode Switcher Tabs -->
-      <nav class="flex items-center bg-[#0b0e14] p-1 rounded-lg border border-slate-800" aria-label="Main Modes">
-        <button id="tab-btn-arena" onclick="switchMainTab('arena')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-[#A6192E] text-white shadow-sm">
-          💻 Coding Problems (16)
-        </button>
-        <button id="tab-btn-study" onclick="switchMainTab('study')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
-          📘 Java-to-Python Cheat Sheet
-        </button>
-        <button id="tab-btn-quiz" onclick="switchMainTab('quiz')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
-          🧠 Concept Quiz (12)
-        </button>
+      <!-- 1st-Level Navigation Links: Unit 1 | Unit 2 | Unit 3 | Unit 4 -->
+      <nav class="flex items-center bg-[#090c12] p-1 rounded-xl border border-slate-700/80 gap-1 shadow-inner" aria-label="Unit Navigation">
+        <a href="ehs_unit1_celebration_studio.html" aria-current="page" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#DC143C] text-white shadow-sm ring-1 ring-rose-400/40 transition-all">
+          Unit 1
+        </a>
+        <a href="ehs_unit2_data_structures_studio.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/90 transition-all">
+          Unit 2
+        </a>
+        <a href="ehs_unit3_retake_exam.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/90 transition-all">
+          Unit 3
+        </a>
+        <a href="ehs_unit4_sorting_studio.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/90 transition-all">
+          Unit 4
+        </a>
       </nav>
 
-      <!-- Progress Bar, Engine Status & Unit Switcher -->
+      <!-- Progress Bar & Engine Status -->
       <div class="flex items-center gap-2 text-xs">
         <div class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">
           <span class="text-slate-400">Solved:</span>
@@ -114,21 +111,34 @@
           <span id="engine-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="engine-status-text">Initializing Python 3 Engine...</span>
         </div>
-        <!-- Cross-Unit Switcher Links -->
-        <div class="hidden xl:flex items-center gap-1">
-          <a href="ehs_unit4_sorting_studio.html" class="px-2.5 py-1 rounded bg-[#A6192E] hover:bg-[#8B0000] text-white border border-rose-500/50 transition font-bold" title="Open Unit 4 Sorting Algorithms Studio (MCQs, Pass Traces, FRQs & Cheat Sheet)">
-            🐺 U4 Sorting
-          </a>
-          <a href="ehs_unit3_retake_exam.html" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition font-semibold" title="Open Strict Unit 3 Retake Exam Simulator & Error Bank">
-            🎯 U3 Exam
-          </a>
-          <a href="ehs_unit2_data_structures_studio.html" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition font-medium" title="Switch to Unit 2 Studio (Stacks, Queues, Maps, Sets & Maze BFS)">
-            U2
-          </a>
-          <a href="ehs_unit3_frq_studio.html" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition font-medium" title="Switch to Unit 3 Studio (Big-O, Recursion & Backtracking)">
-            U3
-          </a>
+      </div>
+    </div>
+
+    <!-- Row 2: 2nd-Level Unit 1 Mode Tabs -->
+    <div class="border-t border-slate-800/75 bg-[#0b0e14]/90">
+      <div class="max-w-[1600px] mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleSidebarDrawer()" class="px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition" title="Toggle 16-Problem Drawer">
+            <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <span>Problems Drawer</span>
+          </button>
+          <nav class="flex flex-wrap items-center gap-1" aria-label="Main Modes">
+            <button id="tab-btn-arena" onclick="switchMainTab('arena')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-[#A6192E] text-white shadow-sm">
+              💻 Coding Problems (16)
+            </button>
+            <button id="tab-btn-study" onclick="switchMainTab('study')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+              📘 Java-to-Python Cheat Sheet
+            </button>
+            <button id="tab-btn-quiz" onclick="switchMainTab('quiz')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+              🧠 Concept Quiz (12)
+            </button>
+          </nav>
         </div>
+        <span class="hidden lg:inline-block text-[11px] text-slate-400 font-medium">
+          U1L1–U1L5 Celebration of Skills
+        </span>
       </div>
     </div>
   </header>

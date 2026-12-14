@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EHS Data Structures Unit 3 Studio — Complexity, Recursion & Backtracking</title>
+  <title>Eastlake HS Data Structures — Unit 3: Guided FRQ Studio &amp; Notes</title>
   <meta name="description" content="Interactive Python FRQ Practice Arena, Automated Style Grader, Big-O Verifier, and Mini-Celebration Quiz for Eastlake High School Data Structures Unit 3." />
   <script src="auth-gate.js"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
@@ -57,49 +57,52 @@
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b0f17] text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- TOP NAVIGATION BAR -->
+  <!-- TOP NAVIGATION BAR (1ST-LEVEL UNITS + 2ND-LEVEL UNIT 3 GUIDED MODES) -->
   <header class="sticky top-0 z-30 border-b border-slate-800 bg-[#0f1623]/95 backdrop-blur">
+    <!-- Row 1: Unified Portal Title + 1st-Level Unit Navigation -->
     <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Title -->
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 font-bold text-sm tracking-tighter shadow-inner">
-          EHS
-        </div>
+        <a href="ehs_unit4_sorting_studio.html" class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#8B0000] to-[#DC143C] border border-rose-400/40 flex items-center justify-center text-white font-extrabold text-sm shadow-md shrink-0">
+          🐺
+        </a>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-100">
-              Eastlake HS • Data Structures Unit 3 Studio
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">
+              Eastlake HS • Data Structures
             </h1>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-800 text-sky-300 border border-slate-700">
-              Decks 1–5
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-sky-950/80 text-sky-200 border border-sky-700/70">
+              Unit 3: Guided Practice &amp; Notes
             </span>
           </div>
           <p class="text-xs text-slate-400 hidden sm:block">
-            Computational Complexity (Big-O), Recursion, &amp; Backtracking FRQ Exam Prep
+            Computational Complexity (Big-O), Recursion &amp; Backtracking (Decks 1–5)
           </p>
         </div>
       </div>
 
-      <!-- Mode Navigation Tabs -->
-      <nav class="flex items-center bg-[#0b0f17] p-1 rounded-lg border border-slate-800" aria-label="Main Modes">
-        <button id="tab-btn-arena" onclick="switchMainTab('arena')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm">
-          1. FRQ Practice Arena (17)
-        </button>
-        <button id="tab-btn-quiz" onclick="switchMainTab('quiz')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
-          2. Mini-Celebration Quiz (10)
-        </button>
-        <button id="tab-btn-study" onclick="switchMainTab('study')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
-          3. Curriculum Knowledge Base
-        </button>
+      <!-- 1st-Level Navigation Links: Unit 1 | Unit 2 | Unit 3 | Unit 4 -->
+      <nav class="flex items-center bg-[#090c12] p-1 rounded-xl border border-slate-700/80 gap-1 shadow-inner" aria-label="Unit Navigation">
+        <a href="ehs_unit1_celebration_studio.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/90 transition-all">
+          Unit 1
+        </a>
+        <a href="ehs_unit2_data_structures_studio.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/90 transition-all">
+          Unit 2
+        </a>
+        <a href="ehs_unit3_retake_exam.html" aria-current="page" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#DC143C] text-white shadow-sm ring-1 ring-rose-400/40 transition-all">
+          Unit 3
+        </a>
+        <a href="ehs_unit4_sorting_studio.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/90 transition-all">
+          Unit 4
+        </a>
       </nav>
 
       <!-- Progress & Engine Status -->
-      <div class="flex items-center gap-2.5 text-xs">
+      <div class="flex items-center gap-2 text-xs">
         <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">
           <span class="text-slate-400">FRQs Solved:</span>
           <span id="nav-solved-count" class="font-mono-code font-bold text-emerald-400">0 / 17</span>
         </div>
-        <div class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">
+        <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">
           <span class="text-slate-400">Big-O Verified:</span>
           <span id="nav-bigo-count" class="font-mono-code font-bold text-sky-400">0 / 17</span>
         </div>
@@ -107,20 +110,26 @@
           <span id="engine-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="engine-status-text">Python 3 Engine Ready</span>
         </div>
-        <div class="hidden sm:flex items-center gap-1">
-          <a href="ehs_unit4_sorting_studio.html" class="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white border border-rose-400/50 transition font-bold" title="Open Unit 4 Sorting Algorithms Studio (MCQs, Pass Traces, FRQs & Cheat Sheet)">
-            🐺 U4 Sorting
-          </a>
-          <a href="ehs_unit3_retake_exam.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-rose-300 border border-slate-700 transition font-semibold" title="Open Strict Unit 3 Retake Exam Simulator & Error Bank">
-            🎯 U3 Exam
-          </a>
-          <a href="ehs_unit1_celebration_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition font-medium" title="Switch to Eastlake HS Unit 1 (Java-to-Python, OOP, Unittest & Wordle) Studio">
-            U1
-          </a>
-          <a href="ehs_unit2_data_structures_studio.html" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition font-medium" title="Switch to Eastlake HS Unit 2 (Stacks, Queues, Maps, Sets & Maze BFS) Studio">
-            U2
-          </a>
-        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: 2nd-Level Unit 3 Guided Studio Tabs + Exam Simulator Link -->
+    <div class="border-t border-slate-800/75 bg-[#0b0f17]/90">
+      <div class="max-w-[1600px] mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <nav class="flex flex-wrap items-center gap-1" aria-label="Main Modes">
+          <button id="tab-btn-arena" onclick="switchMainTab('arena')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-sky-600 text-white shadow-sm">
+            1. FRQ Practice Arena (17)
+          </button>
+          <button id="tab-btn-quiz" onclick="switchMainTab('quiz')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+            2. Mini-Celebration Quiz (10)
+          </button>
+          <button id="tab-btn-study" onclick="switchMainTab('study')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-300 hover:text-white">
+            3. Curriculum Knowledge Base
+          </button>
+        </nav>
+        <a href="ehs_unit3_retake_exam.html" class="px-2.5 py-1 rounded-md bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-700/70 text-xs font-semibold transition">
+          ← Switch to Unit 3 Retake Exam Simulator (45)
+        </a>
       </div>
     </div>
   </header>
